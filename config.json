@@ -1,0 +1,124 @@
+{
+  "_help": "Every owner value for the live site lives here. Replace each {{...}} value, then run: python -I -X utf8 landing/build.py --release (fails while anything the chosen phase needs is still missing). Plain build = preview (noindex, stand-in site URL).",
+  "phase": "prelaunch",
+  "_phase_help": "prelaunch (until the trial is public, 2027-05-18) | demo (trial public) | ea (Early Access on sale, 2027-10-12). One value switches every button, price line, email heading and JSON-LD availability.",
+  "direct_store_currency": "usd",
+  "_currency_help": "usd shows 'Our own store charges in US dollars'. local shows 'The price is the same on Steam and in our store'. Never both.",
+  "launch_offer_on": false,
+  "direct_store": false,
+  "_direct_help": "false (default): Steam-only sales. Every try/buy button points to links.steam. The direct store, license-key FAQ entries and activation limit text are hidden. true brings them back (needs links.download and links.polar_checkout).",
+  "email_in_ea": false,
+  "site_url": "https://hassma0k.github.io/vowkeepers-site/",
+  "links": {
+    "download": "{{DOWNLOAD_URL}}",
+    "steam": "{{STEAM_URL}}",
+    "discord": "{{DISCORD_URL}}",
+    "polar_checkout": "{{POLAR_CHECKOUT_URL}}",
+    "polar_supporter_checkout": "{{POLAR_SUPPORTER_CHECKOUT_URL}}",
+    "email_form_action": "{{EMAIL_FORM_ACTION}}",
+    "press_kit": "{{PRESS_KIT_URL}}",
+    "privacy": "{{PRIVACY_URL}}",
+    "terms": "{{TERMS_URL}}",
+    "refunds": "{{REFUNDS_URL}}",
+    "credits": "{{CREDITS_URL}}",
+    "direct_buy_url": "",
+    "_direct_buy_url_help": "Optional, later (Steam-key sales). Empty = hidden. The build does not render it yet."
+  },
+  "text": {
+    "download_size": "125 MB",
+    "activation_limit": "{{ACTIVATION_LIMIT}}",
+    "direct_refund_days": "14",
+    "direct_refund_terms": "{{DIRECT_REFUND_TERMS}}",
+    "sysreq_min": "{{SYSREQ_MIN}}",
+    "sysreq_rec": "{{SYSREQ_REC}}",
+    "price_ea": "16.99",
+    "price_v1": "19.99",
+    "price_gap": "3",
+    "price_supporter": "9.99",
+    "price_bundle_ea": "24.28",
+    "price_bundle_v1": "26.98",
+    "launch_discount": "10",
+    "download_size_ar": "125 ميغابايت",
+    "demo_month": "May 2027",
+    "demo_month_ar": "مايو 2027",
+    "price_ea_sar": "39.99",
+    "price_v1_sar": "46.49"
+  },
+  "buy_primary": {
+    "_help": "Which buy button is gold in the Full game card when phase is ea. First 30 days of Early Access: set en to steam (MONETIZATION_V2 1.4). Arabic starts on Steam.",
+    "en": "polar",
+    "ar": "steam"
+  },
+  "images": {
+    "_help": "Image IDs map to files in assets/img (made by tools/make_images.py). Alt text lives in content/ui_*.json under alts.",
+    "hero": {
+      "en": "hero-keyart",
+      "ar": "hero-keyart"
+    },
+    "feature_1": {
+      "en": "feature-team",
+      "ar": "feature-team-ar"
+    },
+    "feature_2": {
+      "en": "feature-fight",
+      "ar": "feature-fight-ar"
+    },
+    "feature_3": {
+      "en": "feature-loot",
+      "ar": "feature-loot"
+    },
+    "feature_4": {
+      "en": "feature-night",
+      "ar": "feature-night"
+    },
+    "feature_5": {
+      "en": "feature-arabic",
+      "ar": "feature-arabic"
+    },
+    "closing": "closing-bg",
+    "og": "og-share",
+    "gallery": {
+      "en": [
+        "gallery-gate",
+        "gallery-street",
+        "gallery-square",
+        "gallery-vane",
+        "gallery-creator",
+        "gallery-cliff"
+      ],
+      "ar": [
+        "gallery-gate",
+        "gallery-street",
+        "gallery-square",
+        "gallery-vane",
+        "gallery-torch",
+        "gallery-cliff"
+      ]
+    },
+    "feature_6": {
+      "en": "feature-paths",
+      "ar": "feature-paths-ar"
+    },
+    "feature_7": {
+      "en": "feature-zone2",
+      "ar": "feature-zone2"
+    },
+    "feature_8": {
+      "en": "feature-zone3",
+      "ar": "feature-zone3"
+    }
+  },
+  "trailer": {
+    "_help": "Leave video_mp4 empty and the trailer section is not rendered at all. Set a self-hosted path or https URL to an .mp4 (optional .webm and .vtt captions per language) to show it.",
+    "video_mp4": "",
+    "video_webm": "",
+    "captions_en": "",
+    "captions_ar": "",
+    "poster": {
+      "en": "feature-fight",
+      "ar": "feature-fight-ar"
+    }
+  },
+  "zone3_in_launch": true,
+  "_zone3_help": "true: Zone 3 (Ambercrag, Windscar Bastion, Clack, weather) is in the launch full game: block_8 shown, table/FAQ/price use the *_launch copy, the Coming box is hidden. false: back to a 'coming as a free update (our plan)' box."
+}
