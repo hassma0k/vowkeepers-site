@@ -53,11 +53,10 @@ def apply_pricing(cfg):
     with open(path, encoding="utf-8") as fh:
         cur = json.load(fh)["currencies"]
     usd, sar, t = cur["USD"], cur.get("SAR", {}), cfg["text"]
-    t["price_ea"], t["price_v1"] = "%.2f" % usd["ea"], "%.2f" % usd["v1"]
+    t["price_ea"] = "%.2f" % usd["ea"]
     t["price_supporter"] = "%.2f" % usd["supporter"]
-    t["price_gap"] = str(round(usd["v1"] - usd["ea"]))
     if sar:
-        t["price_ea_sar"], t["price_v1_sar"] = "%.2f" % sar["ea"], "%.2f" % sar["v1"]
+        t["price_ea_sar"] = "%.2f" % sar["ea"]
 
 
 apply_pricing(CFG)

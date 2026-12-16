@@ -1,7 +1,7 @@
 {
   "_help": "Every owner value for the live site lives here. Replace each {{...}} value, then run: python -I -X utf8 landing/build.py --release (fails while anything the chosen phase needs is still missing). Plain build = preview (noindex, stand-in site URL).",
   "phase": "prelaunch",
-  "_phase_help": "prelaunch (until the trial is public, 2027-05-18) | demo (trial public) | ea (Early Access on sale, 2027-10-12). One value switches every button, price line, email heading and JSON-LD availability.",
+  "_phase_help": "prelaunch (until the trial is public) | demo (trial public) | ea (Early Access on sale). One value switches every button, price line, email heading and JSON-LD availability.",
   "direct_store_currency": "usd",
   "_currency_help": "usd shows 'Our own store charges in US dollars'. local shows 'The price is the same on Steam and in our store'. Never both.",
   "launch_offer_on": false,
@@ -32,17 +32,11 @@
     "sysreq_min": "{{SYSREQ_MIN}}",
     "sysreq_rec": "{{SYSREQ_REC}}",
     "price_ea": "16.99",
-    "price_v1": "19.99",
-    "price_gap": "3",
     "price_supporter": "9.99",
     "price_bundle_ea": "24.28",
-    "price_bundle_v1": "26.98",
     "launch_discount": "10",
     "download_size_ar": "125 ميغابايت",
-    "demo_month": "May 2027",
-    "demo_month_ar": "مايو 2027",
-    "price_ea_sar": "39.99",
-    "price_v1_sar": "46.49"
+    "price_ea_sar": "39.99"
   },
   "buy_primary": {
     "_help": "Which buy button is gold in the Full game card when phase is ea. First 30 days of Early Access: set en to steam (MONETIZATION_V2 1.4). Arabic starts on Steam.",

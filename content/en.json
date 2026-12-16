@@ -4,11 +4,11 @@
     "dir": "ltr",
     "notes": [
       "Every value is player-facing copy. The page template reads keys only; never inline strings in HTML/JS.",
-      "Tokens in {braces} are filled by the build from config.json text.*: {download_size}, {activation_limit}, {direct_refund_days}, {discord_url}, {steam_url}, and the price tokens {price_ea}, {price_v1}, {price_gap}, {price_supporter}, {price_bundle_ea}, {price_bundle_v1}, {launch_discount}. Price tokens are bare numbers (no currency sign) so the dollar sign sits correctly in EN and AR. Never type a price into copy.",
+      "Tokens in {braces} are filled by the build from config.json text.*: {download_size}, {activation_limit}, {direct_refund_days}, {discord_url}, {steam_url}, and the price tokens {price_ea}, {price_supporter}, {price_bundle_ea}, {launch_discount}. Price tokens are bare numbers (no currency sign) so the dollar sign sits correctly in EN and AR. Never type a price into copy.",
       "MON2 (2026-12-12): Valve's Early Access rule says do not make specific promises about future events. Everything about the 1.0 price, Zone 3, 1.0 and any expansion is worded as a plan (\"planned\", \"our plan\"), with no firm dates. Never write \"will not go up\", \"never pay the difference\", \"within 10 weeks\" or \"nothing else to buy\". Source: docs/research/MONETIZATION_PLAN_2026.md sections 4 and 7.",
       "Page must show local-currency figures where the store provides them; re-pull non-USD prices in Steamworks before launch.",
       "VERIFY before publish: system requirements, download size, direct-store refund terms, activation limit, whether the trial needs any activation offline.",
-      "LP2 (2026-12-12): copy follows docs/design/LANDING_SPEC_LP1.md. Also tokens {demo_month}, {demo_month_ar}, {download_size_ar}, {price_ea_sar}. Keys a_specs, a_limit are shown only when every token in them is filled."
+      "LP2 (2026-12-12): copy follows docs/design/LANDING_SPEC_LP1.md. Also tokens {download_size_ar}, {price_ea_sar}. Keys a_specs, a_limit are shown only when every token in them is filled."
     ]
   },
   "seo": {
@@ -44,7 +44,7 @@
     "subline": "Pick tank, healer or damage. Three AI companions do the other jobs. No queue. No waiting for other players.",
     "eyebrow": "Solo action RPG for Windows PC",
     "price_line": "Free trial. Full game: ${price_ea}, one purchase. Your save carries over.",
-    "price_line_prelaunch": "Free trial in {demo_month}. Full game: ${price_ea}, one purchase. Your save carries over.",
+    "price_line_prelaunch": "The free trial is coming soon. Full game: ${price_ea}, one purchase. Your save carries over.",
     "trust_line": "Windows 10 and 11. {download_size}. No account. No card.",
     "trust_line_prelaunch": "Windows 10 and 11. No account. No card."
   },
@@ -154,7 +154,7 @@
       "name": "Full game",
       "price": "${price_ea}",
       "line_1": "One purchase. We plan free updates up to version 1.0.",
-      "line_2": "Planned price at version 1.0: ${price_v1}. Our plan is not to raise it after that.",
+      "line_2": "One purchase unlocks the full game.",
       "line_3": "No subscription. No seasons. No microtransactions.",
       "line_4": "Adds Zone 2 and Dungeon 2, level 18 and a fifth friend.",
       "launch_line": "Launch offer: {launch_discount} percent off for the first 14 days.",
@@ -168,7 +168,7 @@
       "price": "${price_supporter}",
       "line_1": "An art book, outfits for your hero and your companions, and wallpapers.",
       "line_2": "Looks only. It adds no power. You need the full game to use it.",
-      "line_3": "Game and pack together are 10 percent cheaper: ${price_bundle_ea} in Early Access, ${price_bundle_v1} at 1.0.",
+      "line_3": "Game and pack together are 10 percent cheaper: ${price_bundle_ea}.",
       "cta": "Add the Supporter Pack"
     },
     "tax_note": "Tax is added at checkout where it applies. Steam shows your final price before you pay.",
@@ -221,7 +221,7 @@
     },
     "q8": {
       "q": "How much does it cost? Will you sell more later?",
-      "a": "The trial is free. Early Access costs ${price_ea}. Our planned price at 1.0 is ${price_v1}. Our plan is not to raise it after that, and not to ask Early Access buyers to pay the difference. The full game is one purchase. We plan free updates up to and including 1.0. After 1.0 we may make one large expansion and sell it as one item. We would only sell it when it is finished, never before. There are no microtransactions."
+      "a": "The trial is free. Early Access costs ${price_ea}. The full game is one purchase. We plan free updates up to and including 1.0. After 1.0 we may make one large expansion and sell it as one item. We would only sell it when it is finished, never before. There are no microtransactions."
     },
     "q9": {
       "q": "Does the game use AI? Be straight with me.",
