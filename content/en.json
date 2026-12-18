@@ -3,28 +3,26 @@
     "locale": "en",
     "dir": "ltr",
     "notes": [
-      "Every value is player-facing copy. The page template reads keys only; never inline strings in HTML/JS.",
-      "Tokens in {braces} are filled by the build from config.json text.*: {download_size}, {activation_limit}, {direct_refund_days}, {discord_url}, {steam_url}, and the price tokens {price_ea}, {price_supporter}, {price_bundle_ea}, {launch_discount}. Price tokens are bare numbers (no currency sign) so the dollar sign sits correctly in EN and AR. Never type a price into copy.",
-      "MON2 (2026-12-12): Valve's Early Access rule says do not make specific promises about future events. Everything about the 1.0 price, Zone 3, 1.0 and any expansion is worded as a plan (\"planned\", \"our plan\"), with no firm dates. Never write \"will not go up\", \"never pay the difference\", \"within 10 weeks\" or \"nothing else to buy\". Source: docs/research/MONETIZATION_PLAN_2026.md sections 4 and 7.",
-      "Page must show local-currency figures where the store provides them; re-pull non-USD prices in Steamworks before launch.",
-      "VERIFY before publish: system requirements, download size, direct-store refund terms, activation limit, whether the trial needs any activation offline.",
-      "LP2 (2026-12-12): copy follows docs/design/LANDING_SPEC_LP1.md. Also tokens {download_size_ar}, {price_ea_sar}. Keys a_specs, a_limit are shown only when every token in them is filled."
+      "LAND2 visual rewrite (2026-12-17). Owner rules: keep it short and visual, no promises about price, updates or release timing, no other currencies or tiers.",
+      "Tokens in {braces} are filled by the build from config.json text.*. Price tokens are bare numbers. Never type a price into copy.",
+      "The free start is described in one general sentence on purpose: its scope is being redesigned. Do not list classes, levels, bosses or hours.",
+      "Keys a_specs, a_limit are shown only when every token in them is filled."
     ]
   },
   "seo": {
-    "title": "Vowkeepers: a solo MMO-style action RPG with AI party friends | Free trial",
-    "description": "Run dungeons solo with a party that always shows up. Play tank, healer or damage. AI companions do their jobs. Offline. No seasons, no microtransactions. Free trial that keeps your save. English and Arabic.",
-    "keywords": "single-player MMO, solo action RPG, AI companions, party RPG, dungeon crawler, offline RPG, Arabic RPG, free demo"
+    "title": "Vowkeepers: a solo MMO-style action RPG with AI party friends | Coming soon",
+    "description": "Run dungeons solo with a party that always shows up. Play tank, healer or damage. Dodge the red, beat big monsters, grab loot. English and Arabic. Coming soon to Windows PC.",
+    "keywords": "single-player MMO, solo action RPG, AI companions, party RPG, dungeon crawler, offline RPG, Arabic RPG"
   },
   "og": {
     "title": "Vowkeepers: dungeon runs, solo. Your party always shows up.",
-    "description": "A solo MMO-style action RPG. Three AI companions, real loot, no queues. Free trial. One purchase of ${price_ea} in Early Access.",
+    "description": "A solo MMO-style action RPG. Three AI party friends, big fights, real loot, no queues. Coming soon. One price: ${price_ea}.",
     "image_id": "img.og.share_card",
     "twitter_card": "summary_large_image"
   },
   "nav": {
     "features": "Features",
-    "trial": "Free trial",
+    "trial": "Free start",
     "pricing": "Price",
     "faq": "FAQ",
     "language": "العربية",
@@ -41,200 +39,93 @@
     "headline_pick": "a",
     "headline": "Dungeon runs, solo. Your party always shows up.",
     "tagline": "Your party never logs off.",
-    "subline": "Pick tank, healer or damage. Three AI companions do the other jobs. No queue. No waiting for other players.",
+    "subline": "Pick tank, healer or damage. Three AI friends do the other jobs. No queue.",
     "eyebrow": "Solo action RPG for Windows PC",
-    "price_line": "Free trial. Full game: ${price_ea}, one purchase. Your save carries over.",
-    "price_line_prelaunch": "The free trial is coming soon. Full game: ${price_ea}, one purchase. Your save carries over.",
-    "trust_line": "Windows 10 and 11. {download_size}. No account. No card.",
+    "soon_badge": "Coming soon",
+    "price_line": "One price unlocks the full game: ${price_ea}.",
+    "price_line_prelaunch": "One price unlocks the full game: ${price_ea}.",
+    "trust_line": "Windows 10 and 11. No account. No card.",
     "trust_line_prelaunch": "Windows 10 and 11. No account. No card."
   },
   "proof": {
     "p1": {
-      "title": "A full party, any time",
-      "line": "Your tank holds the boss. Your healer keeps you alive. They are ready when you are."
+      "title": "A full party, any time"
     },
     "p2": {
-      "title": "Try it free. Keep your save.",
-      "line": "About 3 hours of game. No account. No time limit."
+      "title": "Solo and offline. No queue."
     },
     "p3": {
-      "title": "Buy once. Play offline.",
-      "line": "No subscription. No seasons. No microtransactions."
+      "title": "Buy once. No subscription."
+    },
+    "p4": {
+      "title": "Play the start free"
+    },
+    "p5": {
+      "title": "English and Arabic"
     }
   },
   "features": {
-    "heading": "Why it feels like a full party",
+    "heading": "What you do",
     "block_1": {
-      "title": "Friends who carry the light",
-      "body": "Your healer heals. Your tank holds the boss. In dark dungeons they carry light. On the road they chat. After a big win they cheer. You never have to babysit them."
+      "title": "Fight with friends",
+      "body": "Your healer heals. Your tank holds the boss."
     },
     "block_2": {
-      "title": "Boss moments that say Open!",
-      "body": "Red areas on the floor show what is about to hurt. Move out. When a boss is open, you see Open! and your hits feel heavy. Hit back now."
+      "title": "Dodge the red",
+      "body": "Red floor areas show what hurts. Move, then hit back."
     },
     "block_3": {
       "title": "Loot that bursts out",
-      "body": "Big wins throw loot out in a fan. Each piece lands with a beam of light. The best one lands last. An Upgrade badge tells you what is better."
+      "body": "Big wins throw loot in a fan. A badge shows what is better."
     },
     "block_4": {
-      "title": "Gentle when it gets hard",
-      "body": "Beaten again and again? Lanterns top up your potions. The game offers an easier setting. The foe hits a little softer. You lose no XP and no loot. Close the game anywhere and your hero waits."
-    },
-    "block_5": {
-      "title": "English and Arabic, built in",
-      "body": "The whole game is in both languages, with a full right-to-left layout. Bigger text, colour-blind modes and controller support are in the free trial."
-    },
-    "block_6": {
-      "title": "Pick your path at level 10",
-      "body": "Each class has two paths. At level 10, pick one. Try each for 60 seconds first. A path gives you two new abilities and one boost. Then 120 small ability changes let you tune the rest.",
-      "list_1": "Bulwark: Bastion or Breaker",
-      "list_2": "Emberwright: Pyre or Rimewright",
-      "list_3": "Swiftblade: Gloamstalker or Gale",
-      "list_4": "Mender: Dawnmender or Duskmender"
-    },
-    "block_7": {
-      "title": "Zone 2: the Mirefen Barrows",
-      "body": "A wet land of reeds and old mounds, with the small town of Lowwater. Then go under the water into the Drowned Archive. It has three bosses: Lockkeeper Hale, the Keeper of Tides and the Archivist Unbound. Levels go up to 18. This is in Early Access. Plans can change."
-    },
-    "more": {
-      "heading": "Also in the full game",
-      "card_1": {
-        "title": "Second Path",
-        "body": "Save two builds. Swap between them at a lantern. When you change your job, your friends change theirs."
-      },
-      "card_2": {
-        "title": "Achievements",
-        "body": "Earn badges for bosses, secrets and more. They are saved to your profile, so the trial and the full game share them."
-      },
-      "card_3": {
-        "title": "Bonds with friends",
-        "body": "Your bond with each friend grows as you play."
-      }
-    },
-    "coming": {
-      "heading": "Coming next, as a free update (our plan)",
-      "c1": "Zone 3: the Ambercrag Highlands. Wind gusts and storms roll across it. Find shelter behind the rocks.",
-      "c2": "Dungeon 3: the Windscar Bastion.",
-      "c3": "A new friend: Clack. His mind is still his own, but he speaks in clicks. He can shoot, or heal with a lamp.",
-      "note": "Not in the game yet. Plans can change, and we will tell you when they do."
-    },
-    "block_8": {
-      "title": "Zone 3: the Ambercrag Highlands",
-      "body": "Golden hills where wind gusts and storms roll across the land. Find shelter behind the rocks. At the end, take on the Windscar Bastion dungeon. A new friend, Clack, joins you. He speaks in clicks. He can shoot, or heal with a lamp. Levels go up to 25.",
-      "_launch_only": true
+      "title": "Towns that glow at night",
+      "body": "Walk the lamp-lit streets of Wickhaven."
     }
   },
-  "trial": {
-    "heading": "Play free. Like it? Buy once.",
-    "step_1": {
-      "title": "Download and play",
-      "body": "One download. No account. No card. You are fighting in about a minute."
-    },
-    "step_2": {
-      "title": "Play about three hours",
-      "body": "Wickhaven, the first zone and the Hollow Vigil dungeon. All four classes up to level 10."
-    },
-    "step_3": {
-      "title": "Buy only if you want more",
-      "body": "Unlock the full game and keep your save. We will not nag you."
-    },
-    "note": "Your hero, companions and gear come with you when you buy. Nothing is reset."
-  },
   "pricing": {
-    "heading": "One price. Buy once.",
+    "heading": "One price",
     "trial": {
-      "name": "Free trial",
+      "name": "Free start",
       "price": "Free",
-      "line_1": "The first zone and the first dungeon.",
-      "line_2": "All 4 classes, up to level 10.",
-      "line_3": "No time limit.",
-      "line_4": "Your save moves to the full game."
+      "line_1": "Free trial: 2 classes, the first area, 2 bosses, up to level 6. Your save carries over when you buy."
     },
     "early_access": {
       "name": "Full game",
       "price": "${price_ea}",
-      "line_1": "One purchase. We plan free updates up to version 1.0.",
-      "line_2": "One purchase unlocks the full game.",
-      "line_3": "No subscription. No seasons. No microtransactions.",
-      "line_4": "Adds Zone 2 and Dungeon 2, level 18 and a fifth friend.",
-      "launch_line": "Launch offer: {launch_discount} percent off for the first 14 days.",
-      "soon_line": "Not on sale yet. The free trial comes first.",
+      "line_1": "One price unlocks the full game.",
+      "line_2": "No subscription. No microtransactions.",
+      "soon_line": "Coming soon.",
       "cta": "Buy on our store",
-      "cta_steam": "Buy on Steam",
-      "line_4_launch": "Adds Zones 2 and 3, Dungeons 2 and 3, level 25 and two more friends."
-    },
-    "supporter": {
-      "name": "Supporter Pack (optional)",
-      "price": "${price_supporter}",
-      "line_1": "An art book, outfits for your hero and your companions, and wallpapers.",
-      "line_2": "Looks only. It adds no power. You need the full game to use it.",
-      "line_3": "Game and pack together are 10 percent cheaper: ${price_bundle_ea}.",
-      "cta": "Add the Supporter Pack"
-    },
-    "tax_note": "Tax is added at checkout where it applies. Steam shows your final price before you pay.",
-    "same_price": "The price is the same on Steam and in our store.",
-    "usd_note": "Steam shows the price in your money. Our own store charges in US dollars.",
-    "refund_line": "Not happy? You can get a refund within 14 days.",
-    "ea_explain": "Early Access means the game is still growing. You can play now.",
-    "refund_word": "refund",
-    "refund_line_steam": "Not happy? You can get a refund from Steam within 14 days and under 2 hours of play."
+      "cta_steam": "Buy on Steam"
+    }
   },
   "faq": {
     "heading": "Questions",
     "q1": {
-      "q": "What do I need to play? Does it work with a controller?",
-      "a": "Windows 10 or 11, 64-bit. We aim for 60 FPS at 1080p on built-in graphics, so you do not need a gaming PC. Download size: {download_size}. Play with keyboard and mouse or an Xbox controller.",
+      "q": "What do I need to play?",
+      "a": "Windows 10 or 11, 64-bit. It is made to run on built-in graphics. Use a keyboard and mouse or an Xbox controller.",
       "a_specs": "Minimum and recommended specs: {sysreq_min} / {sysreq_rec}."
     },
     "q2": {
       "q": "Can I play offline?",
-      "a": "Yes. Vowkeepers is single-player. It has no servers and no queues. The free trial needs no account. You activate the full game once. After that it plays offline. It only checks your license quietly in the background when you are online.",
-      "a_steam": "Yes. Vowkeepers is single-player. It has no servers and no queues. You only need the internet to download and update it."
+      "a": "Yes. It is a single-player game with no servers and no queues."
     },
     "q3": {
-      "q": "What does the free trial include? Does my save carry over?",
-      "a": "The free trial is about three hours. It has the town of Wickhaven, the first zone, the first dungeon and its boss. You get all four classes up to level 10, four friends and harder Vigil levels up to 2. It has no time limit. The full game adds Zone 2 and Dungeon 2. It lifts the level cap from 10 to 18. At level 10 you pick one of two skill paths for your class. A fifth friend, Bruna, joins you. Vigil levels go up to 10. If you buy, the same hero, friends and gear carry on, one step past the cliffhanger. XP you earned past the cap is kept. Nothing is reset. On the same PC, you do not need to move any files.",
-      "a_steam": "The free demo is about three hours. It has the town of Wickhaven, the first zone, the first dungeon and its boss. You get all four classes up to level 10, four friends and harder Vigil levels up to 2. It has no time limit. The full game adds Zone 2 and Dungeon 2. It lifts the level cap from 10 to 18. At level 10 you pick one of two skill paths for your class. A fifth friend, Bruna, joins you. Vigil levels go up to 10. If you buy, the same hero, friends and gear carry on, one step past the cliffhanger. XP you earned past the cap is kept. Nothing is reset. On the same PC, you do not need to move any files.",
-      "a_launch": "The free trial is about three hours. It has the town of Wickhaven, the first zone, the first dungeon and its boss. You get all four classes up to level 10, four friends and harder Vigil levels up to 2. It has no time limit. The full game adds Zones 2 and 3 and Dungeons 2 and 3. It lifts the level cap from 10 to 25. At level 10 you pick one of two skill paths for your class. Two more friends, Bruna and Clack, join you. Vigil levels go up to 10. If you buy, the same hero, friends and gear carry on, one step past the cliffhanger. XP you earned past the cap is kept. Nothing is reset. On the same PC, you do not need to move any files.",
-      "a_steam_launch": "The free demo is about three hours. It has the town of Wickhaven, the first zone, the first dungeon and its boss. You get all four classes up to level 10, four friends and harder Vigil levels up to 2. It has no time limit. The full game adds Zones 2 and 3 and Dungeons 2 and 3. It lifts the level cap from 10 to 25. At level 10 you pick one of two skill paths for your class. Two more friends, Bruna and Clack, join you. Vigil levels go up to 10. If you buy, the same hero, friends and gear carry on, one step past the cliffhanger. XP you earned past the cap is kept. Nothing is reset. On the same PC, you do not need to move any files."
+      "q": "What about the free start?",
+      "a": "Play the start free. Your save carries over when you buy."
     },
     "q4": {
-      "q": "Can I get a refund?",
-      "a": "On Steam, the normal Steam refund rules apply: within 14 days of buying and under 2 hours played. On our own store, ask within {direct_refund_days} days and we give your money back. The free trial is there so you can decide before you pay.",
-      "a_steam": "Buy on Steam and the normal Steam refund rules apply: within 14 days of buying and under 2 hours played. The free demo is there so you can decide before you pay."
+      "q": "Is it in Arabic?",
+      "a": "Yes. The whole game is in English and Arabic, with a full right-to-left layout."
     },
     "q5": {
-      "q": "Is it available in Arabic?",
-      "a": "Yes. The whole game, trial included, is in English and Arabic. Arabic uses a full right-to-left layout. You can pick how the game speaks to your hero when you make your character."
-    },
-    "q6": {
-      "q": "Should I buy on Steam or directly?",
-      "a": "The price is the same. Steam gives you your Steam library, cloud saves where they work, and gifting. The direct store gives you a license key to enter in the game.",
-      "a_limit": "It works on up to {activation_limit} of your PCs.",
-      "a_end": "Either way, you get the same game and the same updates.",
-      "direct_only": true
-    },
-    "q7": {
-      "q": "What does Early Access include?",
-      "a": "At launch: the town, Zones 1 and 2, Dungeons 1 and 2, levels up to 18, two skill paths per class, crafting, harder Vigil dungeon levels up to 10, and five friends. Zone 2 is the Mirefen Barrows, a wet land of reeds and old mounds. It has seven areas, a small second town called Lowwater, and about 240 foes. Its big bosses are the Reedmother and the Last Wagonmaster. Dungeon 2 is the Drowned Archive. It has three bosses. In all, that is about six hours of new play the first time (our estimate). Our plan is a free update with Zone 3 and Dungeon 3 a few months after launch. Zone 4 and the ending are planned for 1.0. Plans can change, and we will tell you when they do. Our plan is that your purchase includes every update and 1.0.",
-      "a_launch": "At launch: the town, Zones 1, 2 and 3, Dungeons 1, 2 and 3, levels up to 25, two skill paths per class, crafting, harder Vigil dungeon levels up to 10, and six friends. Zone 2 is the Mirefen Barrows, a wet land of reeds and old mounds. It has seven areas, a small second town called Lowwater, and about 240 foes. Its big bosses are the Reedmother and the Last Wagonmaster. Dungeon 2 is the Drowned Archive. It has three bosses. Zone 3 is the Ambercrag Highlands, with wind gusts and storms. Dungeon 3 is the Windscar Bastion. Clack joins you there. Zone 4 and the ending are planned for 1.0. Plans can change, and we will tell you when they do. Our plan is that your purchase includes every update and 1.0."
-    },
-    "q8": {
-      "q": "How much does it cost? Will you sell more later?",
-      "a": "The trial is free. Early Access costs ${price_ea}. The full game is one purchase. We plan free updates up to and including 1.0. After 1.0 we may make one large expansion and sell it as one item. We would only sell it when it is finished, never before. There are no microtransactions."
-    },
-    "q9": {
       "q": "Does the game use AI? Be straight with me.",
       "a": "Your companions follow rules we wrote, like a good dungeon group. They are not chatbots. Nothing is made by AI while you play. While we built the game, we used AI tools to help with code and with first drafts of some text and translations. The team checked and edited all of it. Our Steam page says this in its AI disclosure section."
     },
-    "q10": {
-      "q": "Is there PvP, multiplayer or a battle pass?",
-      "a": "No. It is a solo game against the computer. No online mode, no seasons, no battle pass, no limited-time rewards and no microtransactions."
-    },
-    "q11": {
-      "q": "How do I unlock the full game?",
-      "a": "On Steam, buy the game and it unlocks. Your demo save carries over. You keep your hero, friends and gear. On the same PC, you do not need to move any files.",
-      "sort": 3.5
+    "q6": {
+      "q": "Is there PvP or a battle pass?",
+      "a": "No. It is a solo game. No online mode, no battle pass and no microtransactions."
     }
   },
   "email": {
@@ -243,12 +134,12 @@
     "consent": "I agree to receive the emails described above.",
     "success": "You are on the list. Check your inbox to confirm.",
     "error": "That address did not work. Please check it and try again.",
-    "heading_prelaunch": "Get one email when the free trial is out",
-    "heading_demo": "Get one email when Early Access opens",
+    "heading_prelaunch": "Get one email when the free start is out",
+    "heading_demo": "Get one email when the full game is out",
     "heading_ea": "Get one email for each big update",
-    "body_prelaunch": "One email when the free trial is out. Nothing else. You can leave at any time.",
-    "body_demo": "One email when Early Access opens. One more when the 1.0 date is set. Nothing else. You can leave at any time.",
-    "body_ea": "One email for each big update. About 4 emails a year. You can leave at any time."
+    "body_prelaunch": "One email when the free start is out. Nothing else. You can leave at any time.",
+    "body_demo": "One email when the full game is on sale. Nothing else. You can leave at any time.",
+    "body_ea": "One email for each big update. You can leave at any time."
   },
   "footer": {
     "tagline": "Your party never logs off.",
@@ -257,127 +148,21 @@
     "press": "Press kit",
     "privacy": "Privacy",
     "terms": "Terms",
-    "refunds": "Refund policy",
     "credits": "Credits and licenses",
     "studio_line": "Made by a small independent studio.",
-    "copyright": "© 2027 Vowkeepers. All rights reserved.",
-    "ai_note": "AI tools helped build the game. See the FAQ for details."
+    "copyright": "© Vowkeepers. All rights reserved.",
+    "ai_note": "AI tools helped build the game. See the FAQ for details.",
+    "music_credit": "Music by Kevin MacLeod (incompetech.com), CC BY 4.0. Other art and sounds are credited in the game."
   },
   "cta": {
     "wishlist": "Wishlist on Steam",
-    "notify": "Tell me when the trial is out",
-    "download": "Download the free trial",
+    "notify": "Tell me when it is out",
+    "download": "Download the free start",
     "buy": "Buy the full game: ${price_ea}",
-    "demo_steam": "Play the free demo on Steam",
+    "demo_steam": "Play the start free on Steam",
     "buy_steam": "Buy on Steam"
   },
   "closing": {
     "trust": "Made by a small independent studio. No ads. No tracking on this page."
-  },
-  "compare": {
-    "heading": "Free trial or full game",
-    "intro": "Play free. Like it? Buy once. Your save carries over.",
-    "col_feature": "What you get",
-    "col_trial": "Free trial",
-    "col_full": "Full game",
-    "yes_word": "Yes",
-    "no_word": "No",
-    "aria": "Free trial and full game side by side",
-    "r1": {
-      "label": "Towns and zones",
-      "trial": "Wickhaven and Zone 1",
-      "full": "Wickhaven, Zone 1 and Zone 2: the Mirefen Barrows"
-    },
-    "r2": {
-      "label": "Dungeons",
-      "trial": "The Hollow Vigil",
-      "full": "The Hollow Vigil and the Drowned Archive, with 3 bosses"
-    },
-    "r3": {
-      "label": "Classes and levels",
-      "trial": "All 4 classes, up to level 10",
-      "full": "All 4 classes, up to level 18"
-    },
-    "r4": {
-      "label": "Pick a path at level 10",
-      "trial": "-:You can see both paths. Picking one is in the full game.",
-      "full": "+:Two paths for each class (8 in all)"
-    },
-    "r5": {
-      "label": "Ability changes",
-      "trial": "A first taste: 1 change",
-      "full": "+:120 to choose from"
-    },
-    "r6": {
-      "label": "Second Path (two saved builds)",
-      "trial": "-:Not in the trial",
-      "full": "+:Yes"
-    },
-    "r7": {
-      "label": "Friends in your party",
-      "trial": "4 friends",
-      "full": "5 friends: Bruna joins you"
-    },
-    "r8": {
-      "label": "Bonds with friends",
-      "trial": "+:Yes",
-      "full": "+:Yes"
-    },
-    "r9": {
-      "label": "Achievements",
-      "trial": "+:Yes",
-      "full": "+:Yes, and more"
-    },
-    "r10": {
-      "label": "Harder dungeon runs (Vigil levels)",
-      "trial": "Up to level 2",
-      "full": "Up to level 10"
-    },
-    "r11": {
-      "label": "English and Arabic, bigger text, colour-blind modes, controller",
-      "trial": "+:Yes",
-      "full": "+:Yes"
-    },
-    "r12": {
-      "label": "Planned free update: Zone 3, Windscar Bastion and Clack",
-      "trial": "-:No",
-      "full": "+:Planned, free for you"
-    },
-    "r13": {
-      "label": "Price",
-      "trial": "Free. No time limit.",
-      "full": "${price_ea}. One purchase."
-    },
-    "r14": {
-      "label": "Your save",
-      "trial": "+:Carries over to the full game",
-      "full": "+:Same hero, friends and gear. XP past level 10 is kept."
-    },
-    "foot": "Nothing is reset when you buy. No account is needed for the trial.",
-    "r1_launch": {
-      "label": "Towns and zones",
-      "trial": "Wickhaven and Zone 1",
-      "full": "Wickhaven and Zones 1, 2 and 3: the Mirefen Barrows and the Ambercrag Highlands"
-    },
-    "r2_launch": {
-      "label": "Dungeons",
-      "trial": "The Hollow Vigil",
-      "full": "The Hollow Vigil, the Drowned Archive (3 bosses) and the Windscar Bastion"
-    },
-    "r3_launch": {
-      "label": "Classes and levels",
-      "trial": "All 4 classes, up to level 10",
-      "full": "All 4 classes, up to level 25"
-    },
-    "r7_launch": {
-      "label": "Friends in your party",
-      "trial": "4 friends",
-      "full": "6 friends: Bruna and Clack join you"
-    },
-    "r12_launch": {
-      "label": "Zone 3 weather: wind gusts and storms",
-      "trial": "-:No",
-      "full": "+:Yes"
-    }
   }
 }

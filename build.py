@@ -83,14 +83,16 @@ def esc(s):
 def rich(s):
     """Escape for body text: bidi markers become <bdi>."""
     out = html.escape(str(s), quote=True).replace(B1, "<bdi>").replace(B2, "</bdi>")
-    # keep "(16.99 دولارًا)" on one line
-    return re.sub(r"\(<bdi>([\d.]+)</bdi> دولارًا\)", r'<span class="nowrap">(<bdi>\1</bdi> دولارًا)</span>', out)
+    # keep "(حوالي 64 ريال)" on one line
+    return re.sub(r"\(حوالي <bdi>([\d.]+)</bdi> ريال\)", r'<span class="nowrap">(حوالي <bdi>\1</bdi> ريال)</span>', out)
 
 
 ICONS = {
     "p1": '<circle cx="16" cy="9" r="3.5"/><path d="M9.5 26v-4a6.5 6.5 0 0 1 13 0v4"/><circle cx="6" cy="12" r="2.5"/><path d="M2 24v-2.5a4 4 0 0 1 5-3.8"/><circle cx="26" cy="12" r="2.5"/><path d="M30 24v-2.5a4 4 0 0 0-5-3.8"/>',
-    "p2": '<path d="M16 4v14M10 13l6 6 6-6"/><path d="M5 21v4a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-4"/>',
+    "p2": '<path d="M16 4v11"/><path d="M9.5 8.5a11 11 0 1 0 13 0"/>',
     "p3": '<path d="M4 4h11.5L28 16.5 16.5 28 4 15.5z"/><circle cx="9.5" cy="9.5" r="1.6"/><path d="M15 17.5l2.2-1.4v7.4"/>',
+    "p4": '<path d="M16 4v14M10 13l6 6 6-6"/><path d="M5 21v4a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-4"/>',
+    "p5": '<circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4 16h24"/>',
 }
 
 
@@ -187,9 +189,7 @@ class Page:
     def price_line(self):
         key = "price_line_prelaunch" if PHASE == "prelaunch" else "price_line"
         txt = rich(self.c["hero"][key])
-        sar = CFG["text"].get("price_ea_sar", "")
-        needle = (re.escape(f"<bdi>{sar}</bdi> ريال على ستيم") if (self.rtl and sar) else
-                  re.escape(f"<bdi>{self.price}</bdi> دولارًا") if self.rtl else re.escape(f"${self.price}"))
+        needle = (re.escape(f"<bdi>{self.price}</bdi> دولار") if self.rtl else re.escape(f"${self.price}"))
         return re.sub(needle, lambda m: f'<strong class="price-inline">{m.group(0)}</strong>', txt, count=1)
 
     def img(self, iid, alt, sizes, eager=False, cls=""):
@@ -281,9 +281,8 @@ class Page:
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="{esc(ui['brand'])}">{esc(ui['brand'])}</a>
     <nav class="nav" aria-label="{esc(ui['nav_aria'])}">
-      <a href="#features">{esc(n['features'])}</a>
       <a href="#gallery">{esc(ui['nav_gallery'])}</a>
-      <a href="#trial">{esc(n['trial'])}</a>
+      <a href="#features">{esc(n['features'])}</a>
       <a href="#pricing">{esc(n['pricing'])}</a>
       <a href="#faq">{esc(n['faq'])}</a>
     </nav>
@@ -306,25 +305,26 @@ class Page:
         trust = h["trust_line_prelaunch"] if PHASE == "prelaunch" else h["trust_line"]
         tl = f'<p class="trailer-link"><a href="#trailer">{esc(ui["trailer_link"])}</a></p>' if self.trailer_on() else ""
         sec = self.btn(self.secondary, "btn-ghost")
+        badge = f'<p class="soon-badge"><span class="dot" aria-hidden="true"></span>{rich(h["soon_badge"])}</p>' if PHASE == "prelaunch" else ""
         return f"""<main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
-  <div class="wrap hero-grid">
-    <figure class="hero-media">{self.img(iid, ui['alts'][iid], HERO_SIZES, eager=True)}</figure>
+  <div class="hero-grid">
+    <figure class="hero-media">{self.img(iid, ui['alts'][iid], '100vw', eager=True)}</figure>
     <div class="hero-copy">
+      {badge}
       <p class="eyebrow">{rich(h['eyebrow'])}</p>
       <h1 id="h1">{rich(headline)}</h1>
       <p class="lede">{rich(h['subline'])}</p>
-      <div class="cta-row">{self.btn(self.primary, 'btn-primary btn-large')}</div>
+      <div class="cta-row">{self.btn(self.primary, 'btn-primary btn-large')}{sec}</div>
       <p class="price-line">{self.price_line()}</p>
       <p class="trust-line">{rich(trust)}</p>
-      {('<div class="cta-row cta-secondary">' + sec + '</div>') if sec else ''}
       {tl}
     </div>
   </div>
 </section>
 <section class="proof" aria-label="{esc(c['nav']['features'])}">
   <ul class="wrap proof-list">
-{chr(10).join(self.proof_item(i) for i in ('p1', 'p2', 'p3'))}
+{chr(10).join(self.proof_item(i) for i in ('p1', 'p2', 'p3', 'p4', 'p5'))}
   </ul>
 </section>
 """
@@ -332,7 +332,7 @@ class Page:
     def proof_item(self, k):
         p = self.c["proof"][k]
         svg = f'<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONS[k]}</svg>'
-        return f'    <li>{svg}<div><strong>{rich(p["title"])}</strong><span>{rich(p["line"])}</span></div></li>'
+        return f'    <li>{svg}<strong>{rich(p["title"])}</strong></li>'
 
     def kicker(self, key):
         return f'<p class="kicker">{esc(self.ui[key])}</p>'
@@ -354,53 +354,17 @@ class Page:
 """
 
     def features(self):
-        c, ui = self.c, self.ui
-        f = c["features"]
+        ui = self.ui
+        f = self.c["features"]
         out = [f'<section class="section" id="features" aria-labelledby="h-features"><div class="wrap">'
-               f'{self.kicker("kicker_features")}<h2 id="h-features">{rich(f["heading"])}</h2>']
-        for i in range(1, 9 if Z3 else 8):
+               f'<h2 id="h-features">{rich(f["heading"])}</h2><ul class="fcards">']
+        for i in range(1, 5):
             b = f[f"block_{i}"]
             iid = CFG["images"][f"feature_{i}"][self.lang]
-            items = [b[k] for k in sorted(b) if k.startswith("list_")]
-            lst = ('<ul class="paths-list">' + "".join(f"<li>{rich(x)}</li>" for x in items) + "</ul>") if items else ""
-            out.append(f"""<article class="feature-row">
-  <figure class="feature-media{' tall' if i == 6 else ''}">{self.img(iid, ui['alts'][iid], '(min-width: 900px) 46vw, 100vw')}</figure>
-  <div class="feature-text"><h3>{rich(b['title'])}</h3><p>{rich(b['body'])}</p>{lst}</div>
-</article>""")
-        m, cm = f["more"], f.get("coming", {})
-        cards = "".join(f'<li class="card"><h3>{rich(m[k]["title"])}</h3><p>{rich(m[k]["body"])}</p></li>' for k in ("card_1", "card_2", "card_3"))
-        soon = "".join(f"<li>{rich(cm[k])}</li>" for k in ("c1", "c2", "c3")) if cm else ""
-        coming = (f'<div class="coming"><h3>{rich(cm["heading"])}</h3><ul class="checks soon">{soon}</ul><p class="small-note">{rich(cm["note"])}</p></div>') if not Z3 else ""
-        out.append(f'''<div class="more"><h3 class="more-h">{rich(m["heading"])}</h3><ul class="cards">{cards}</ul>
-{coming}</div>''')
-        out.append("</div></section>")
+            out.append(f'''<li class="fcard"><figure>{self.img(iid, ui['alts'][iid], '(min-width: 900px) 46vw, 100vw')}</figure>
+  <div><h3>{rich(b['title'])}</h3><p>{rich(b['body'])}</p></div></li>''')
+        out.append("</ul></div></section>")
         return "\n".join(out)
-
-    def cell(self, v, cm):
-        mark = ""
-        if v[:2] in ("+:", "-:"):
-            yes = v[0] == "+"
-            mark = (f'<span class="mk {"yes" if yes else "no"}" aria-hidden="true">{"✓" if yes else "✕"}</span>'
-                    f'<span class="sr">{esc(cm["yes_word"] if yes else cm["no_word"])}: </span>')
-            v = v[2:]
-        return f"{mark}{rich(v)}"
-
-    def compare(self):
-        cm = self.c["compare"]
-        rows = "".join(
-            f'<tr><th scope="row">{rich(cm[k]["label"])}</th>'
-            f'<td data-label="{esc(cm["col_trial"])}">{self.cell(cm[k]["trial"], cm)}</td>'
-            f'<td data-label="{esc(cm["col_full"])}">{self.cell(cm[k]["full"], cm)}</td></tr>'
-            for k in sorted((k for k in cm if re.fullmatch(r"r\d+", k)), key=lambda k: int(k[1:])))
-        return f"""<section class="section" id="compare" aria-labelledby="h-compare"><div class="wrap">
-{self.kicker('kicker_compare')}<h2 id="h-compare">{rich(cm['heading'])}</h2>
-<p class="section-intro">{rich(cm['intro'])}</p>
-<div class="table-wrap"><table class="compare" aria-label="{esc(cm['aria'])}">
-<thead><tr><th scope="col">{rich(cm['col_feature'])}</th><th scope="col">{rich(cm['col_trial'])}</th><th scope="col" class="col-full">{rich(cm['col_full'])}</th></tr></thead>
-<tbody>{rows}</tbody></table></div>
-<p class="note">{rich(cm['foot'])}</p>
-<div class="cta-row">{self.btn(self.primary, 'btn-primary btn-large')}</div>
-</div></section>"""
 
     def gallery(self):
         ui = self.ui
@@ -415,7 +379,7 @@ class Page:
             lis.append(f'<li><a class="shot" href="{self.root}assets/img/{full["file"]}" data-w="{full["w"]}" data-h="{full["h"]}" '
                        f'data-alt="{esc(alt)}" aria-label="{esc(lbl)}">{thumb}</a></li>')
         return f"""<section class="section alt" id="gallery" aria-labelledby="h-gallery"><div class="wrap">
-{self.kicker('kicker_gallery')}<h2 id="h-gallery">{esc(ui['gallery_heading'])}</h2>
+<h2 id="h-gallery">{esc(ui['gallery_heading'])}</h2>
 <p class="section-intro"><span class="hint-tap">{esc(ui['gallery_intro'])}</span><span class="hint-swipe">{esc(ui['gallery_swipe'])}</span></p>
 <ul class="gallery">{''.join(lis)}</ul>
 <p class="small-note">{esc(ui['build_note'])}</p>
@@ -436,67 +400,34 @@ class Page:
         return (f'<div class="sticky-cta" role="region" aria-label="{esc(self.ui["sticky_aria"])}">'
                 f'{self.btn(self.primary, "btn-primary")}</div>')
 
-    def trial(self):
-        t = self.c["trial"]
-        steps = "\n".join(
-            f'<li class="step"><span class="step-n" aria-hidden="true"></span><div><h3>{rich(t[f"step_{i}"]["title"])}</h3>'
-            f'<p>{rich(t[f"step_{i}"]["body"])}</p></div></li>' for i in (1, 2, 3))
-        return f"""<section class="section alt" id="trial" aria-labelledby="h-trial"><div class="wrap">
-{self.kicker('kicker_trial')}<h2 id="h-trial">{rich(t['heading'])}</h2>
-<ol class="steps" aria-label="{esc(self.ui['flow_aria'])}">
-{steps}
-</ol>
-<p class="note">{rich(t['note'])}</p>
-<div class="cta-row center">{self.btn(self.primary, 'btn-primary btn-large')}</div>
-</div></section>"""
-
     def pricing(self):
         p = self.c["pricing"]
-        tr, ea, sp = p["trial"], p["early_access"], p["supporter"]
-        # trial card button
+        tr, ea = p["trial"], p["early_access"]
         if PHASE == "prelaunch":
             trial_btn = self.btn({"label": self.c["cta"]["notify"], "href": "#notify", "kind": "notify"}, "btn-ghost btn-block") if self.form_shown else ""
         elif not DIRECT:
             trial_btn = self.btn({"label": self.c["cta"]["demo_steam"], "href": self.link("steam"), "kind": "steam", "ext": True}, "btn-ghost btn-block") if self.link("steam") else ""
         else:
             trial_btn = self.btn({"label": self.c["cta"]["download"], "href": self.link("download"), "kind": "download", "ext": True}, "btn-ghost btn-block") if self.link("download") else ""
-        # full game card buttons
         steam, polar = self.link("steam"), self.link("polar_checkout")
         if PHASE == "ea":
             sb = {"label": ea["cta_steam"], "href": steam, "kind": "steam", "ext": True} if steam else None
             pb = {"label": ea["cta"], "href": polar, "kind": "buy", "ext": True} if (polar and DIRECT) else None
             first_steam = not DIRECT or CFG.get("buy_primary", {}).get(self.lang, "polar") == "steam"
-            order = [sb, pb] if first_steam else [pb, sb]
-            order = [b for b in order if b]
+            order = [b for b in ([sb, pb] if first_steam else [pb, sb]) if b]
             full_btns = "".join(self.btn(b, "btn-primary btn-block" if i == 0 else "btn-ghost btn-block") for i, b in enumerate(order))
             if not order:
                 PROBLEMS.append("phase ea needs links.steam or links.polar_checkout for the Full game card")
         else:
             wish = {"label": self.c["cta"]["wishlist"], "href": steam, "kind": "steam", "ext": True} if steam else None
             full_btns = self.btn(wish, "btn-primary btn-block")
-        full_lines = "".join(f"<li>{rich(ea[k])}</li>" for k in ("line_1", "line_2", "line_3", "line_4"))
-        if PHASE == "ea" and CFG.get("launch_offer_on"):
-            full_lines += f'<li>{rich(ea["launch_line"])}</li>'
-        explain = p["ea_explain"] if PHASE == "ea" else ""
-        soon = f'<p class="small-note soon-line">{rich(ea["soon_line"])}</p>' if PHASE != "ea" else ""
-        trial_lines = "".join(f"<li>{rich(tr[k])}</li>" for k in ("line_1", "line_2", "line_3", "line_4"))
-        supporter = ""
-        if PHASE == "ea":
-            spb = self.link("polar_supporter_checkout") if DIRECT else self.link("steam")
-            spbtn = self.btn({"label": sp["cta"], "href": spb, "kind": "buy-supporter", "ext": True}, "btn-ghost btn-small") if spb else ""
-            supporter = f"""<div class="supporter"><div><h3>{rich(sp['name'])}</h3><p>{rich(sp['line_1'])} {rich(sp['line_2'])}</p></div>
-  <div class="supporter-buy"><span class="sp-price">{rich(sp['price'])}</span>{spbtn}</div></div>"""
-        # notes (V15)
-        refund = rich(p["refund_line"] if DIRECT else p["refund_line_steam"])
-        word = html.escape(p["refund_word"])
-        refund = refund.replace(word, f'<a href="#faq-q4">{word}</a>', 1)
-        note2 = p["same_price"] if CFG.get("direct_store_currency") == "local" else p["usd_note"]
-        note2_li = f"<li>{rich(note2)}</li>" if DIRECT else ""
-        notes = f'<ul class="price-notes"><li>{refund}</li>{note2_li}<li>{rich(p["tax_note"])}</li></ul>'
-        grid_cls = "price-grid is-ea" if PHASE == "ea" else "price-grid"
-        return f"""<section class="section" id="pricing" aria-labelledby="h-pricing"><div class="wrap">
-{self.kicker('kicker_price')}<h2 id="h-pricing">{rich(p['heading'])}</h2>
-<div class="{grid_cls}">
+        full_lines = "".join(f"<li>{rich(ea[k])}</li>" for k in ("line_1", "line_2"))
+        trial_lines = "".join(f"<li>{rich(tr[k])}</li>" for k in ("line_1", "line_2") if k in tr)
+        soon_badge = f'<p class="soon-badge small"><span class="dot" aria-hidden="true"></span>{rich(self.c["hero"]["soon_badge"])}</p>' if PHASE == "prelaunch" else ""
+        sub = f'<p class="price-sub">{rich(ea["price_sub"])}</p>' if ea.get("price_sub") else ""
+        return f"""<section class="section alt" id="pricing" aria-labelledby="h-pricing"><div class="wrap">
+<h2 id="h-pricing">{rich(p['heading'])}</h2>
+<div class="price-grid">
   <article class="plan" aria-labelledby="pl-trial">
     <h3 id="pl-trial">{rich(tr['name'])}</h3>
     <p class="price">{rich(tr['price'])}</p>
@@ -504,15 +435,13 @@ class Page:
     {trial_btn}
   </article>
   <article class="plan plan-featured" aria-labelledby="pl-ea">
+    {soon_badge}
     <h3 id="pl-ea">{rich(ea['name'])}</h3>
-    <p class="price">{rich(ea['price'])}</p>{('<p class="price-sub">' + rich(ea['price_sub']) + '</p>') if ea.get('price_sub') else ''}
+    <p class="price">{rich(ea['price'])}</p>{sub}
     <ul class="checks">{full_lines}</ul>
-    {('<p class="small-note">' + rich(explain) + '</p>') if explain else ''}{soon}
     {full_btns}
   </article>
 </div>
-{supporter}
-{notes}
 </div></section>"""
 
     def faq(self):
@@ -591,7 +520,7 @@ class Page:
     def footer(self):
         f, ui = self.c["footer"], self.ui
         links = [("steam", f["steam"]), ("discord", f["discord"]), ("press_kit", f["press"]),
-                 ("privacy", f["privacy"]), ("terms", f["terms"]), ("refunds", f["refunds"]),
+                 ("privacy", f["privacy"]), ("terms", f["terms"]),
                  ("credits", f["credits"])]
         lis = ""
         for k, lbl in links:
@@ -605,6 +534,7 @@ class Page:
     <p>{rich(f['tagline'])}</p>
     <nav aria-label="{esc(ui['footer_nav_aria'])}"><ul class="foot-links">{lis}<li><a href="#{esc(ui['faq_q9_anchor'])}" data-open="{esc(ui['faq_q9_anchor'])}">{esc(ui['ai_link'])}</a></li></ul></nav>
     <p class="small">{rich(f['ai_note'])}</p>
+    <p class="small">{rich(f['music_credit'])}</p>
     <p class="small">{rich(f['studio_line'])} {rich(f['copyright'])}</p>
   </div>
 </footer>
@@ -615,8 +545,8 @@ class Page:
 """
 
     def build(self):
-        return (self.head() + self.header() + self.hero() + self.trailer() + self.features() + self.gallery()
-                + self.trial() + self.compare() + self.pricing() + self.faq() + self.closing() + self.footer())
+        return (self.head() + self.header() + self.hero() + self.trailer() + self.gallery()
+                + self.features() + self.pricing() + self.faq() + self.closing() + self.footer())
 
 
 def esc_plain(s):

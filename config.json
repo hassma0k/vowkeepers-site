@@ -19,28 +19,19 @@
     "press_kit": "{{PRESS_KIT_URL}}",
     "privacy": "{{PRIVACY_URL}}",
     "terms": "{{TERMS_URL}}",
-    "refunds": "{{REFUNDS_URL}}",
     "credits": "{{CREDITS_URL}}",
     "direct_buy_url": "",
     "_direct_buy_url_help": "Optional, later (Steam-key sales). Empty = hidden. The build does not render it yet."
   },
   "text": {
-    "download_size": "125 MB",
-    "activation_limit": "{{ACTIVATION_LIMIT}}",
-    "direct_refund_days": "14",
-    "direct_refund_terms": "{{DIRECT_REFUND_TERMS}}",
     "sysreq_min": "{{SYSREQ_MIN}}",
     "sysreq_rec": "{{SYSREQ_REC}}",
     "price_ea": "16.99",
-    "price_supporter": "9.99",
-    "price_bundle_ea": "24.28",
-    "launch_discount": "10",
-    "download_size_ar": "125 ميغابايت",
-    "price_ea_sar": "39.99"
+    "price_ea_sar_about": "64"
   },
   "buy_primary": {
     "_help": "Which buy button is gold in the Full game card when phase is ea. First 30 days of Early Access: set en to steam (MONETIZATION_V2 1.4). Arabic starts on Steam.",
-    "en": "polar",
+    "en": "steam",
     "ar": "steam"
   },
   "images": {
@@ -112,7 +103,5 @@
       "en": "feature-fight",
       "ar": "feature-fight-ar"
     }
-  },
-  "zone3_in_launch": true,
-  "_zone3_help": "true: Zone 3 (Ambercrag, Windscar Bastion, Clack, weather) is in the launch full game: block_8 shown, table/FAQ/price use the *_launch copy, the Coming box is hidden. false: back to a 'coming as a free update (our plan)' box."
+  }
 }

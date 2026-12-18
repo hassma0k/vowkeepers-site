@@ -52,7 +52,7 @@ for iid, (src, widths) in SOURCES.items():
         r = im.resize((w, h), Image.LANCZOS)
         name = f"{iid}-{w}.webp"
         r.save(os.path.join(OUT, name), "WEBP", quality=78, method=6)
-        # AVIF: PIL here has no encoder; add <source type=image/avif> in build.py img() if files appear.
+        # AVIF: this Pillow can decode but not encode AVIF (checked WEB2), so WebP only. Add a <source> in build.py img() if encoders appear.
         files.append({"file": name, "w": w, "h": h})
     manifest[iid] = {"source": src, "files": files}
     # tiny dominant colour for placeholder background
@@ -67,37 +67,9 @@ def font(name, size, wght=None):
             pass
     return f
 
-# --- OG card 1200x630: menu capture + dark gradient + logo text -------------
-with open(os.path.join(LANDING, "content", "en.json"), encoding="utf-8") as fh:
-    en = json.load(fh)
-with open(os.path.join(LANDING, "config.json"), encoding="utf-8") as fh:
-    _tok = json.load(fh)["text"]
-def tok(t):  # expand {token} from config.json text like build.py does
-    return re.sub(r"\{([a-z_0-9]+)\}", lambda m: _tok[m.group(1)], t)
-base = Image.open(os.path.join(ROOT, OG_SOURCE)).convert("RGB")
-# crop 1.905:1 region from the 16:9 capture (keep characters on the right)
-bg = base.resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652)).filter(ImageFilter.GaussianBlur(14))
-fg = base.resize((960, 540), Image.LANCZOS)
-fg = fg.crop((60, 0, 890, 540))
-blur = fg.filter(ImageFilter.GaussianBlur(24))
-bg.paste(fg, (370, 90))
-base = bg
-grad = Image.new("RGBA", (1200, 630))
-px = grad.load()
-for x in range(1200):
-    a = 252 if x < 480 else int(252 * max(0.0, 1 - (x - 480) / 170) ** 1.2)
-    for y in range(630):
-        px[x, y] = (10, 11, 15, min(245, a))
-base = Image.alpha_composite(base.convert("RGBA"), grad)
-d = ImageDraw.Draw(base)
-logo = font("Cinzel-VF.ttf", 72, 700)
-d.text((64, 190), "VOWKEEPERS", font=logo, fill="#E8B84B")
-d.line((64, 282, 470, 282), fill="#E8B84B", width=3)
-tag = font("Inter-VF.ttf", 32, 600)
-d.text((64, 312), tok(en["hero"]["tagline"]), font=tag, fill="#F4EFE4")
-sub = font("Inter-VF.ttf", 26, 500)
-d.text((64, 376), tok(en["pricing"]["trial"]["name"] + "  |  " + en["pricing"]["early_access"]["name"] + " " + en["pricing"]["early_access"]["price"]), font=sub, fill="#C2BCAE")
-base.convert("RGB").save(os.path.join(OUT, "og-share.jpg"), quality=86, optimize=True)
+# --- OG card 1200x630: WEB2 uses the CAP2 social card as it is (logo is already on it) ----------
+Image.open(os.path.join(ROOT, "marketing", "steam_assets", "social_card_1200x630.png")).convert("RGB").save(
+    os.path.join(OUT, "og-share.jpg"), quality=86, optimize=True, progressive=True)
 manifest["og-share"] = {"file": "og-share.jpg", "w": 1200, "h": 630}
 
 # --- favicons ---------------------------------------------------------------

@@ -291,3 +291,46 @@ body.lb-open{overflow:hidden}
   .compare td:last-child{background:none}
 }
 .feature-media.tall img,.feature-media.tall img{aspect-ratio:auto!important;height:auto}
+
+/* ---- LAND2 visual rewrite (2026-12-17): big hero, icon points, picture cards, one price card ---- */
+.hero{padding:0;background:var(--bg)}
+.hero-grid{display:grid;width:100%;grid-template-areas:"s"}
+.hero-media{grid-area:s;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden}
+.hero-media img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
+.hero-media::after{display:block;height:35%;background:linear-gradient(180deg,transparent,var(--bg))}
+.hero-copy{grid-area:s;align-self:end;position:relative;z-index:2;padding:0 var(--gut) 24px;max-width:none}
+.hero-copy h1,.hero-copy .lede,.hero-copy .eyebrow,.hero-copy .price-line,.hero-copy .trust-line{text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.hero-copy .lede{color:var(--text)}
+.hero-copy .trust-line{color:var(--text)}
+@media (max-width:899px){
+  .hero-grid{grid-template-areas:"m" "c"}
+  .hero-media{grid-area:m}.hero-copy{grid-area:c;align-self:start;padding-top:0;margin-top:-56px}
+  .hero-media img{aspect-ratio:16/10}
+}
+@media (min-width:900px){
+  .hero{padding:0}
+  .hero-grid.wrap,.hero-grid{width:100%;grid-template-columns:none}
+  .hero-media img{aspect-ratio:auto;min-height:620px;height:min(82vh,820px)}
+  .hero-media::after{height:100%;inset-block:0;background:linear-gradient(to right,rgba(10,11,15,.96) 0,rgba(10,11,15,.9) 30%,rgba(10,11,15,.35) 58%,transparent 80%)}
+  html:lang(ar) .hero-media::after{background:linear-gradient(to left,rgba(10,11,15,.96) 0,rgba(10,11,15,.9) 30%,rgba(10,11,15,.35) 58%,transparent 80%)}
+  .hero-copy{align-self:center;padding:0;width:min(100% - 2*var(--gut),var(--wrap));margin-inline:auto;max-width:var(--wrap)}
+  .hero-copy>*{max-width:32rem}
+  .hero-copy h1{font-size:clamp(2.5rem,1.2rem + 3vw,4rem)}
+}
+.soon-badge{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 14px;padding:.4rem 1rem;border:2px solid var(--accent);border-radius:999px;background:rgba(10,11,15,.88);color:var(--accent-hi);font:800 1rem/1.2 var(--f-body);text-shadow:none!important}
+.soon-badge .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);flex:none}
+.soon-badge.small{align-self:flex-start;margin:0}
+.proof-list{grid-template-columns:1fr 1fr;gap:20px 16px}
+.proof-list li{flex-direction:column;align-items:center;text-align:center;gap:8px}
+.proof-list svg{margin:0;width:40px;height:40px}
+.proof-list strong{font-size:1.0625rem;line-height:1.4}
+@media (min-width:760px){.proof-list{grid-template-columns:repeat(5,1fr);gap:24px}}
+.fcards{list-style:none;margin:0;padding:0;display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:700px){.fcards{grid-template-columns:1fr 1fr;gap:24px}}
+.fcard{background:var(--raised);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fcard figure{margin:0}.fcard img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.fcard div{padding:16px 20px 20px}.fcard p{margin:0;color:var(--text2)}
+#gallery .wrap>h2{margin-bottom:20px}
+.price-grid{max-width:760px}
+.plan .soon-badge{margin-bottom:4px}
+.price-sub{margin:0;color:var(--text2);font-size:1.125rem}
