@@ -1,6 +1,6 @@
 {
   "_help": "Every owner value for the live site lives here. Replace each {{...}} value, then run: python -I -X utf8 landing/build.py --release (fails while anything the chosen phase needs is still missing). Plain build = preview (noindex, stand-in site URL).",
-  "phase": "prelaunch",
+  "phase": "demo",
   "_phase_help": "prelaunch (until the trial is public) | demo (trial public) | ea (Early Access on sale). One value switches every button, price line, email heading and JSON-LD availability.",
   "direct_store_currency": "usd",
   "_currency_help": "usd shows 'Our own store charges in US dollars'. local shows 'The price is the same on Steam and in our store'. Never both.",
@@ -10,12 +10,17 @@
   "email_in_ea": false,
   "site_url": "https://hassma0k.github.io/vowkeepers-site/",
   "links": {
-    "download": "{{DOWNLOAD_URL}}",
+    "download": "https://github.com/hassma0k/vowkeepers-site/releases/download/trial-v1/Vowkeepers_Free_Trial_Setup.exe",
     "steam": "{{STEAM_URL}}",
     "discord": "{{DISCORD_URL}}",
     "polar_checkout": "{{POLAR_CHECKOUT_URL}}",
     "polar_supporter_checkout": "{{POLAR_SUPPORTER_CHECKOUT_URL}}",
     "email_form_action": "{{EMAIL_FORM_ACTION}}",
+    "_email_form_action_help": "Retired (WEB4): the old email signup is replaced by notify_endpoint below. Not read by the build.",
+    "notify_endpoint": "https://formsubmit.co/ajax/alhassan.mu@gmail.com",
+    "_notify_help": "FormSubmit AJAX endpoint for the Tell-me-when-it-is-out sign-up (JSON POST). Later swap the email for the random alias, same as feedback_form_action.",
+    "feedback_form_action": "https://formsubmit.co/alhassan.mu@gmail.com",
+    "_feedback_help": "FormSubmit.co endpoint. Later swap the email for the random alias FormSubmit sends after activation (https://formsubmit.co/<alias>) to hide the address from the page source.",
     "press_kit": "{{PRESS_KIT_URL}}",
     "privacy": "{{PRIVACY_URL}}",
     "terms": "{{TERMS_URL}}",
@@ -24,10 +29,12 @@
     "_direct_buy_url_help": "Optional, later (Steam-key sales). Empty = hidden. The build does not render it yet."
   },
   "text": {
-    "sysreq_min": "{{SYSREQ_MIN}}",
-    "sysreq_rec": "{{SYSREQ_REC}}",
+    "sysreq_min": "Windows 10 or 11 (64-bit), 8 GB RAM, integrated graphics such as Intel Arc or AMD Radeon 780M, 1 GB free space",
+    "sysreq_rec": "Windows 11 (64-bit), 16 GB RAM, a graphics card such as GeForce GTX 1650 or better, 1 GB free space",
     "price_ea": "16.99",
-    "price_ea_sar_about": "64"
+    "price_ea_sar_about": "64",
+    "trial_size": "about 130 MB",
+    "feedback_max_mb": "10"
   },
   "buy_primary": {
     "_help": "Which buy button is gold in the Full game card when phase is ea. First 30 days of Early Access: set en to steam (MONETIZATION_V2 1.4). Arabic starts on Steam.",

@@ -1,4 +1,4 @@
-/* Vowkeepers landing: progressive enhancement only. No third-party calls except the email form action you configure. */
+/* Vowkeepers landing: progressive enhancement only. No third-party calls except the notify endpoint and feedback form action you configure. */
 (function () {
   "use strict";
 
@@ -95,31 +95,46 @@
     if (/^#shot-(\d+)$/.test(location.hash)) { open(+RegExp.$1 - 1, null); }
   }
 
-  // Email form: submit with fetch when possible, fall back to a normal POST.
-  var form = document.querySelector("form.signup");
-  if (form && window.fetch && window.FormData) {
+  // Notify sign-up: POST JSON to the FormSubmit AJAX endpoint.
+  var form = document.getElementById("notify-form");
+  if (form && window.fetch) {
     var status = form.querySelector(".status");
+    var say = function (cls, key) { status.className = "status " + cls; status.textContent = form.dataset[key]; };
     form.addEventListener("submit", function (e) {
-      if (!form.checkValidity()) { return; }
-      var action = form.getAttribute("action") || "";
       e.preventDefault();
-      if (!action) { status.className = "status err"; status.textContent = form.dataset.preview; return; } // preview build: not connected yet
+      var name = form.elements.name.value.trim();
+      var email = form.elements.email.value.trim();
+      if (form.elements.website.value) { say("ok", "success"); return; } // honeypot: pretend success
+      if (name.length > 80 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("err", "invalid"); form.elements.email.focus(); return; }
       var btn = form.querySelector("button[type=submit]");
-      btn.disabled = true;
-      status.className = "status";
-      status.textContent = form.dataset.sending;
-      fetch(action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-        .then(function (r) {
-          if (!r.ok) { throw new Error("bad status"); }
-          status.className = "status ok";
-          status.textContent = form.dataset.success;
-          form.reset();
+      btn.disabled = true; say("", "sending");
+      fetch(form.dataset.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ name: name, email: email, lang: form.dataset.lang, source: "site",
+          _subject: "Vowkeepers: tell me when it's out", _template: "table", _honey: "" })
+      }).then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && String(d.success) === "true") { say("ok", "success"); form.reset(); }
+          else { throw new Error("not sent"); }
         })
-        .catch(function () {
-          status.className = "status err";
-          status.textContent = form.dataset.error;
-        })
+        .catch(function () { say("err", "error"); })
         .then(function () { btn.disabled = false; });
+    });
+  }
+
+  // Feedback form: plain multipart POST; only check the total picture size first.
+  var fb = document.getElementById("feedback-form");
+  if (fb) {
+    var files = fb.elements.screenshots, fs = document.getElementById("fb-shots-s");
+    var tooBig = function () {
+      var t = 0;
+      for (var i = 0; i < files.files.length; i++) { t += files.files[i].size; }
+      return t > (+fb.dataset.maxMb) * 1024 * 1024;
+    };
+    files.addEventListener("change", function () { fs.className = "status err"; fs.textContent = tooBig() ? fb.dataset.tooBig : ""; });
+    fb.addEventListener("submit", function (e) {
+      if (tooBig()) { e.preventDefault(); fs.className = "status err"; fs.textContent = fb.dataset.tooBig; files.focus(); }
     });
   }
 

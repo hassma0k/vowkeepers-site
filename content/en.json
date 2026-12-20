@@ -5,7 +5,7 @@
     "notes": [
       "LAND2 visual rewrite (2026-12-17). Owner rules: keep it short and visual, no promises about price, updates or release timing, no other currencies or tiers.",
       "Tokens in {braces} are filled by the build from config.json text.*. Price tokens are bare numbers. Never type a price into copy.",
-      "The free start is described in one general sentence on purpose: its scope is being redesigned. Do not list classes, levels, bosses or hours.",
+      "The free trial has 4 classes (tank, healer, melee, ranged), the first area, 2 bosses, up to level 6 (owner decision 2026-12-20). The full game stays 'Coming soon' with no date.",
       "Keys a_specs, a_limit are shown only when every token in them is filled."
     ]
   },
@@ -22,7 +22,7 @@
   },
   "nav": {
     "features": "Features",
-    "trial": "Free start",
+    "trial": "Free trial",
     "pricing": "Price",
     "faq": "FAQ",
     "language": "العربية",
@@ -45,7 +45,8 @@
     "price_line": "One price unlocks the full game: ${price_ea}.",
     "price_line_prelaunch": "One price unlocks the full game: ${price_ea}.",
     "trust_line": "Windows 10 and 11. No account. No card.",
-    "trust_line_prelaunch": "Windows 10 and 11. No account. No card."
+    "trust_line_prelaunch": "Windows 10 and 11. No account. No card.",
+    "price_line_demo": "The full game is coming soon. One price unlocks it: ${price_ea}."
   },
   "proof": {
     "p1": {
@@ -58,7 +59,7 @@
       "title": "Buy once. No subscription."
     },
     "p4": {
-      "title": "Play the start free"
+      "title": "Try it free"
     },
     "p5": {
       "title": "English and Arabic"
@@ -86,9 +87,9 @@
   "pricing": {
     "heading": "One price",
     "trial": {
-      "name": "Free start",
+      "name": "Free trial",
       "price": "Free",
-      "line_1": "Free trial: 2 classes, the first area, 2 bosses, up to level 6. Your save carries over when you buy."
+      "line_1": "Free trial: 4 classes (tank, healer, melee and ranged), the first area, 2 bosses, up to level 6. Your save carries over when you buy."
     },
     "early_access": {
       "name": "Full game",
@@ -112,8 +113,8 @@
       "a": "Yes. It is a single-player game with no servers and no queues."
     },
     "q3": {
-      "q": "What about the free start?",
-      "a": "Play the start free. Your save carries over when you buy."
+      "q": "What about the free trial?",
+      "a": "You can download the free trial now. It has 4 classes, the first area, 2 bosses and levels up to 6. Your save carries over when you buy the full game."
     },
     "q4": {
       "q": "Is it in Arabic?",
@@ -121,11 +122,15 @@
     },
     "q5": {
       "q": "Does the game use AI? Be straight with me.",
-      "a": "Your companions follow rules we wrote, like a good dungeon group. They are not chatbots. Nothing is made by AI while you play. While we built the game, we used AI tools to help with code and with first drafts of some text and translations. The team checked and edited all of it. Our Steam page says this in its AI disclosure section."
+      "a": "Your companions follow rules we wrote, like a good dungeon group. They are not chatbots. Nothing is made by AI while you play. While we built the game, we used AI tools to help with code and with first drafts of some text and translations. The team checked and edited all of it. Our store page will say this in its AI disclosure section."
     },
     "q6": {
       "q": "Is there PvP or a battle pass?",
       "a": "No. It is a solo game. No online mode, no battle pass and no microtransactions."
+    },
+    "q7": {
+      "q": "Windows says \"protected your PC\". Is that bad?",
+      "a": "No. The game is new and not signed yet, so Windows shows a blue box. Click \"More info\", then \"Run anyway\"."
     }
   },
   "email": {
@@ -157,12 +162,73 @@
   "cta": {
     "wishlist": "Wishlist on Steam",
     "notify": "Tell me when it is out",
-    "download": "Download the free start",
+    "download": "Download the free trial",
     "buy": "Buy the full game: ${price_ea}",
     "demo_steam": "Play the start free on Steam",
     "buy_steam": "Buy on Steam"
   },
   "closing": {
     "trust": "Made by a small independent studio. No ads. No tracking on this page."
+  },
+  "download": {
+    "heading": "Download the free trial",
+    "intro": "Play the first part of the game now. Then tell us what you think.",
+    "fact_1": "4 classes: tank, healer, melee and ranged.",
+    "fact_2": "The first area and 2 bosses. Up to level 6.",
+    "fact_3": "Free. No account. No card.",
+    "fact_4": "English and Arabic.",
+    "size_line": "Windows installer, {trial_size}. Windows 10 or 11, 64-bit.",
+    "warn_title": "Windows may show a blue box",
+    "warn_body": "You may see \"Windows protected your PC\". This is because the game is new and not signed yet. The file is safe to run.",
+    "warn_steps": "Click \"More info\". Then click \"Run anyway\".",
+    "sysreq": "What you need: {sysreq_min}.",
+    "feedback_link": "Found a bug or have an idea? Tell us here."
+  },
+  "notify": {
+    "heading": "Tell me when the full game is out",
+    "body": "The full game is coming soon. Leave your email and we will tell you when it is out.",
+    "name_label": "Name (optional)",
+    "email_label": "Email",
+    "button": "Send",
+    "privacy": "We only use your email to tell you when the game is out. Nothing else.",
+    "success": "Thank you. You are on the list.",
+    "exists": "You are already on the list.",
+    "error": "Something went wrong. Please try again in a moment.",
+    "invalid": "Please enter a valid email address.",
+    "sending": "Sending"
+  },
+  "feedback": {
+    "heading": "Tell us what happened",
+    "intro": "Found a bug? Something feels bad? Tell us. It helps us fix the game.",
+    "required": "(required)",
+    "what_label": "What happened?",
+    "what_hint": "Say what you did and what you saw. One idea per line is fine.",
+    "class_label": "Which class did you play?",
+    "class_none": "Choose one (optional)",
+    "class_bulwark": "Bulwark (tank)",
+    "class_mender": "Mender (healer)",
+    "class_swiftblade": "Swiftblade (melee)",
+    "class_emberwright": "Emberwright (ranged)",
+    "class_other": "Not sure",
+    "area_label": "Where were you? (optional)",
+    "area_hint": "For example: the first area, the town, a boss fight, a menu.",
+    "shots_label": "Screenshots (optional)",
+    "shots_hint": "You can add several pictures. PNG, JPG or WebP. Up to {feedback_max_mb} MB in total.",
+    "sys_label": "Your computer (optional)",
+    "win_label": "Windows version",
+    "win_ph": "Windows 11",
+    "gpu_label": "Graphics card",
+    "gpu_ph": "For example Intel Arc or GeForce GTX 1650",
+    "email_label": "Your email (optional)",
+    "email_hint": "Only fill this in if you want a reply.",
+    "button": "Send feedback",
+    "too_big": "These pictures are too big. Please keep them under {feedback_max_mb} MB in total.",
+    "subject": "Vowkeepers trial feedback (English page)",
+    "privacy": "We only use this to fix the game. Your email is optional. Please do not send personal information in screenshots."
+  },
+  "thanks": {
+    "title": "Thank you",
+    "body": "We got your message. It helps us fix the game.",
+    "back": "Back to the site"
   }
 }

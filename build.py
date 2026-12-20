@@ -97,9 +97,10 @@ ICONS = {
 
 
 class Page:
-    def __init__(self, lang):
+    def __init__(self, lang, depth=None):
         self.lang = lang
-        self.root = "../" if lang == "ar" else ""
+        d = (1 if lang == "ar" else 0) if depth is None else depth
+        self.root = "../" * d
         self.tokens = dict(CFG["text"])
         self.tokens["steam_url"] = CFG["links"]["steam"]
         self.tokens["discord_url"] = CFG["links"]["discord"]
@@ -108,9 +109,15 @@ class Page:
         self.rtl = self.c["_meta"]["dir"] == "rtl"
         self.price = CFG["text"]["price_ea"]
         self.base = CFG["site_url"] if filled(CFG["site_url"]) else PREVIEW_BASE
-        self.form_ok = filled(CFG["links"]["email_form_action"])
-        # the email form: shown when connected; in preview builds also shown so the page can be reviewed
-        self.form_shown = (self.form_ok or not RELEASE) and not (PHASE == "ea" and not CFG.get("email_in_ea"))
+        # WEB4: the one "tell me when it is out" sign-up posts (fetch, JSON) to the FormSubmit AJAX endpoint; hidden while it is a placeholder
+        L = CFG["links"]
+        self.form_ok = filled(L.get("notify_endpoint", ""))
+        if not self.form_ok:
+            MISSING.add(L.get("notify_endpoint", ""))
+        self.form_shown = self.form_ok and not (PHASE == "ea" and not CFG.get("email_in_ea"))
+        self.fb_action = L.get("feedback_form_action", "")
+        self.fb_ok = filled(self.fb_action) and PHASE != "prelaunch"
+        self.dl_on = filled(L["download"]) and PHASE == "demo"
         self.primary, self.secondary = self.phase_buttons()
 
     # ---- copy expansion ------------------------------------------------------------
@@ -163,6 +170,8 @@ class Page:
                 return notify, None
             PROBLEMS.append("phase prelaunch needs links.steam or links.email_form_action (no primary button possible)")
             return None, None
+        if PHASE == "demo" and dl:  # WEB4: the trial is a direct installer download; the full game stays "coming soon"
+            return {"label": cta["download"], "href": dl, "kind": "download", "ext": True}, notify
         if DIRECT and not dl:
             PROBLEMS.append(f"phase {PHASE} needs links.download (primary button)")
             return None, wish
@@ -187,7 +196,7 @@ class Page:
         return f'<a class="btn {cls}" href="{esc(b["href"])}"{rel} data-cta="{b["kind"]}"{extra}>{rich(b["label"])}{chev}</a>'
 
     def price_line(self):
-        key = "price_line_prelaunch" if PHASE == "prelaunch" else "price_line"
+        key = "price_line_prelaunch" if PHASE == "prelaunch" else ("price_line_demo" if PHASE == "demo" else "price_line")
         txt = rich(self.c["hero"][key])
         needle = (re.escape(f"<bdi>{self.price}</bdi> دولار") if self.rtl else re.escape(f"${self.price}"))
         return re.sub(needle, lambda m: f'<strong class="price-inline">{m.group(0)}</strong>', txt, count=1)
@@ -281,10 +290,12 @@ class Page:
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="{esc(ui['brand'])}">{esc(ui['brand'])}</a>
     <nav class="nav" aria-label="{esc(ui['nav_aria'])}">
+      {f'<a href="#download">{esc(ui["nav_download"])}</a>' if self.dl_on else ''}
       <a href="#gallery">{esc(ui['nav_gallery'])}</a>
       <a href="#features">{esc(n['features'])}</a>
       <a href="#pricing">{esc(n['pricing'])}</a>
       <a href="#faq">{esc(n['faq'])}</a>
+      {f'<a href="#feedback">{esc(ui["nav_feedback"])}</a>' if self.fb_ok else ''}
     </nav>
     <div class="bar-end">
       {self.btn(self.primary, 'btn-small btn-primary bar-cta')}
@@ -405,6 +416,8 @@ class Page:
         tr, ea = p["trial"], p["early_access"]
         if PHASE == "prelaunch":
             trial_btn = self.btn({"label": self.c["cta"]["notify"], "href": "#notify", "kind": "notify"}, "btn-ghost btn-block") if self.form_shown else ""
+        elif self.dl_on:
+            trial_btn = self.btn({"label": self.c["cta"]["download"], "href": self.link("download"), "kind": "download", "ext": True}, "btn-primary btn-block")
         elif not DIRECT:
             trial_btn = self.btn({"label": self.c["cta"]["demo_steam"], "href": self.link("steam"), "kind": "steam", "ext": True}, "btn-ghost btn-block") if self.link("steam") else ""
         else:
@@ -421,9 +434,11 @@ class Page:
         else:
             wish = {"label": self.c["cta"]["wishlist"], "href": steam, "kind": "steam", "ext": True} if steam else None
             full_btns = self.btn(wish, "btn-primary btn-block")
+            if not full_btns and self.form_shown:
+                full_btns = self.btn({"label": self.c["cta"]["notify"], "href": "#notify", "kind": "notify"}, "btn-ghost btn-block")
         full_lines = "".join(f"<li>{rich(ea[k])}</li>" for k in ("line_1", "line_2"))
         trial_lines = "".join(f"<li>{rich(tr[k])}</li>" for k in ("line_1", "line_2") if k in tr)
-        soon_badge = f'<p class="soon-badge small"><span class="dot" aria-hidden="true"></span>{rich(self.c["hero"]["soon_badge"])}</p>' if PHASE == "prelaunch" else ""
+        soon_badge = f'<p class="soon-badge small"><span class="dot" aria-hidden="true"></span>{rich(self.c["hero"]["soon_badge"])}</p>' if PHASE in ("prelaunch", "demo") else ""
         sub = f'<p class="price-sub">{rich(ea["price_sub"])}</p>' if ea.get("price_sub") else ""
         return f"""<section class="section alt" id="pricing" aria-labelledby="h-pricing"><div class="wrap">
 <h2 id="h-pricing">{rich(p['heading'])}</h2>
@@ -468,29 +483,6 @@ class Page:
     def closing(self):
         c, ui = self.c, self.ui
         e = c["email"]
-        form = ""
-        if self.form_shown:
-            action = CFG["links"]["email_form_action"]
-            act_attr = f' action="{esc(action)}"' if self.form_ok else ' data-unconfigured="1"'
-            priv = self.link("privacy")
-            priv_html = f' <a href="{esc(priv)}">{esc(ui["email_privacy_link"])}</a>' if priv else ""
-            h_, b_ = e[f"heading_{PHASE}"], e[f"body_{PHASE}"]
-            form = f"""<div class="notify" id="notify">
-<h3>{rich(h_)}</h3>
-<p class="notify-body">{rich(b_)}</p>
-<form class="signup" method="post"{act_attr} data-success="{esc(e['success'])}" data-error="{esc(e['error'])}" data-sending="{esc(ui['sending'])}" data-preview="{esc(ui['preview_msg'])}">
-  <label for="em">{esc(ui['email_label'])}</label>
-  <div class="signup-row">
-    <input id="em" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="{esc(e['placeholder'])}" dir="ltr">
-    <button class="btn btn-primary" type="submit">{esc(e['button'])}</button>
-  </div>
-  <label class="check"><input type="checkbox" name="consent" value="yes" required><span>{esc(e['consent'])}</span></label>
-  <input type="hidden" name="lang" value="{self.lang}">
-  <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-  <p class="status" role="status" aria-live="polite"></p>
-  <p class="small-note">{esc(ui['email_privacy'])}{priv_html}</p>
-</form>
-</div>"""
         page_url = self.abs_url("ar/" if self.lang == "ar" else "")
         txt, u = quote(ui["share_text"]), quote(page_url, safe="")
         disc = self.link("discord")
@@ -504,7 +496,6 @@ class Page:
 <h2 id="h-closing">{rich(c['footer']['tagline'])}</h2>
 <p class="price-line">{self.price_line()}</p>
 <div class="cta-row center">{self.btn(self.primary, 'btn-primary btn-large')}</div>
-{form}
 <div class="share-wrap"><div class="share-row" role="group" aria-label="{esc(ui['share_aria'])}" data-text="{esc(ui['share_text'])}" data-copied="{esc(ui['share_copied'])}">
   <button type="button" class="btn btn-small btn-ghost" data-share="native" hidden>{esc(ui['share_native'])}</button>
   <a class="btn btn-small btn-ghost" data-share="whatsapp" rel="noopener" href="https://wa.me/?text={txt}%20{u}">{esc(ui['share_whatsapp'])}</a>
@@ -532,7 +523,7 @@ class Page:
   <div class="wrap">
     <p class="foot-brand">{esc(ui['brand'])}</p>
     <p>{rich(f['tagline'])}</p>
-    <nav aria-label="{esc(ui['footer_nav_aria'])}"><ul class="foot-links">{lis}<li><a href="#{esc(ui['faq_q9_anchor'])}" data-open="{esc(ui['faq_q9_anchor'])}">{esc(ui['ai_link'])}</a></li></ul></nav>
+    <nav aria-label="{esc(ui['footer_nav_aria'])}"><ul class="foot-links">{lis}{f'<li><a href="#feedback">{esc(ui["nav_feedback"])}</a></li>' if self.fb_ok else ''}<li><a href="#{esc(ui['faq_q9_anchor'])}" data-open="{esc(ui['faq_q9_anchor'])}">{esc(ui['ai_link'])}</a></li></ul></nav>
     <p class="small">{rich(f['ai_note'])}</p>
     <p class="small">{rich(f['music_credit'])}</p>
     <p class="small">{rich(f['studio_line'])} {rich(f['copyright'])}</p>
@@ -544,9 +535,122 @@ class Page:
 </html>
 """
 
+    # ---- WEB4: trial download, notify sign-up, feedback form ----------------------------
+    def download(self):
+        if not self.dl_on:
+            return ""
+        d = self.c["download"]
+        btn = self.btn({"label": self.c["cta"]["download"], "href": self.link("download"), "kind": "download", "ext": True}, "btn-primary btn-large")
+        facts = "".join(f"<li>{rich(d[k])}</li>" for k in ("fact_1", "fact_2", "fact_3", "fact_4"))
+        fb = f'<p class="dl-feedback"><a href="#feedback">{rich(d["feedback_link"])}</a></p>' if self.fb_ok else ""
+        return f"""<section class="section" id="download" aria-labelledby="h-download"><div class="wrap narrow">
+<h2 id="h-download">{rich(d['heading'])}</h2>
+<p class="section-intro">{rich(d['intro'])}</p>
+<ul class="checks">{facts}</ul>
+<div class="cta-row">{btn}</div>
+<p class="small-note">{rich(d['size_line'])}</p>
+<div class="callout" role="note"><h3>{rich(d['warn_title'])}</h3><p>{rich(d['warn_body'])}</p><p>{rich(d['warn_steps'])}</p></div>
+<p class="small-note">{rich(d['sysreq'])}</p>
+{fb}
+</div></section>
+"""
+
+    def notify(self):
+        if not self.form_shown:
+            return ""
+        n, L = self.c["notify"], CFG["links"]
+        msgs = " ".join(f'data-{k}="{esc(n[k])}"' for k in ("success", "exists", "error", "invalid", "sending"))
+        return f"""<section class="section alt" id="notify" aria-labelledby="h-notify"><div class="wrap narrow">
+<p class="soon-badge"><span class="dot" aria-hidden="true"></span>{rich(self.c["hero"]["soon_badge"])}</p>
+<h2 id="h-notify">{rich(n['heading'])}</h2>
+<p class="section-intro">{rich(n['body'])}</p>
+<form class="signup form-stack" id="notify-form" novalidate data-endpoint="{esc(L['notify_endpoint'])}" data-lang="{self.lang}" {msgs}>
+  <div class="field"><label for="nf-name">{esc(n['name_label'])}</label>
+  <input id="nf-name" name="name" type="text" maxlength="80" autocomplete="name"></div>
+  <div class="field"><label for="nf-email">{esc(n['email_label'])}</label>
+  <input id="nf-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-required="true" maxlength="254" dir="ltr" placeholder="you@example.com"></div>
+  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div><button class="btn btn-primary" type="submit">{esc(n['button'])}</button></div>
+  <p class="status" role="status" aria-live="polite"></p>
+  <p class="small-note">{rich(n['privacy'])}</p>
+</form>
+</div></section>
+"""
+
+    def feedback(self):
+        if not self.fb_ok:
+            return ""
+        f = self.c["feedback"]
+        L = CFG["links"]
+        nxt = self.abs_url(("ar/" if self.lang == "ar" else "") + "thanks/")
+        opts = "".join(f'<option value="{esc(v)}">{esc(f[k])}</option>' for k, v in
+                       (("class_none", ""), ("class_bulwark", "Bulwark (tank)"), ("class_mender", "Mender (healer)"),
+                        ("class_swiftblade", "Swiftblade (melee)"), ("class_emberwright", "Emberwright (ranged)"), ("class_other", "Not sure")))
+        return f"""<section class="section" id="feedback" aria-labelledby="h-feedback"><div class="wrap narrow">
+<h2 id="h-feedback">{rich(f['heading'])}</h2>
+<p class="section-intro">{rich(f['intro'])}</p>
+<form class="form-stack" id="feedback-form" method="post" action="{esc(self.fb_action)}" enctype="multipart/form-data" data-max-mb="{esc(CFG['text']['feedback_max_mb'])}" data-too-big="{esc(f['too_big'])}">
+  <div class="field"><label for="fb-what">{esc(f['what_label'])} <span class="req">{esc(f['required'])}</span></label>
+  <textarea id="fb-what" name="what_happened" rows="6" required aria-required="true" maxlength="5000" aria-describedby="fb-what-h"></textarea>
+  <p class="hint" id="fb-what-h">{rich(f['what_hint'])}</p></div>
+  <div class="field"><label for="fb-class">{esc(f['class_label'])}</label>
+  <select id="fb-class" name="class">{opts}</select></div>
+  <div class="field"><label for="fb-area">{esc(f['area_label'])}</label>
+  <input id="fb-area" name="area" type="text" maxlength="200" aria-describedby="fb-area-h">
+  <p class="hint" id="fb-area-h">{rich(f['area_hint'])}</p></div>
+  <div class="field"><label for="fb-shots">{esc(f['shots_label'])}</label>
+  <input id="fb-shots" name="screenshots" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-describedby="fb-shots-h">
+  <p class="hint" id="fb-shots-h">{rich(f['shots_hint'])}</p>
+  <p class="status" id="fb-shots-s" role="alert"></p></div>
+  <fieldset class="field"><legend>{esc(f['sys_label'])}</legend>
+  <label for="fb-win">{esc(f['win_label'])}</label>
+  <input id="fb-win" name="windows_version" type="text" maxlength="100" placeholder="{esc(f['win_ph'])}">
+  <label for="fb-gpu">{esc(f['gpu_label'])}</label>
+  <input id="fb-gpu" name="graphics_card" type="text" maxlength="150" placeholder="{esc(f['gpu_ph'])}"></fieldset>
+  <div class="field"><label for="fb-email">{esc(f['email_label'])}</label>
+  <input id="fb-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" dir="ltr" aria-describedby="fb-email-h">
+  <p class="hint" id="fb-email-h">{rich(f['email_hint'])}</p></div>
+  <input type="hidden" name="page_language" value="{self.lang}">
+  <input type="hidden" name="_subject" value="{esc(f['subject'])}">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="{esc(nxt)}">
+  <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+  <div><button class="btn btn-primary" type="submit">{esc(f['button'])}</button></div>
+  <p class="small-note">{rich(f['privacy'])}</p>
+</form>
+</div></section>
+"""
+
+    def thanks(self):
+        t, ui = self.c["thanks"], self.ui
+        back = self.root if self.lang == "en" else self.root + "ar/"
+        return f"""<!doctype html>
+<html lang="{self.lang}" dir="{self.c['_meta']['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(t['title'])} | Vowkeepers</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0B0F">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="{self.root}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{self.root}assets/fonts/{'inter' if self.lang == 'en' else 'notokufiarabic'}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{self.root}assets/site.css">
+</head>
+<body>
+<main id="main"><section class="section" aria-labelledby="h1"><div class="wrap narrow center">
+<p class="brand">{esc(ui['brand'])}</p>
+<h1 id="h1">{rich(t['title'])}</h1>
+<p class="section-intro">{rich(t['body'])}</p>
+<p><a class="btn btn-primary" href="{esc(back)}">{rich(t['back'])}</a></p>
+</div></section></main>
+</body>
+</html>
+"""
+
     def build(self):
-        return (self.head() + self.header() + self.hero() + self.trailer() + self.gallery()
-                + self.features() + self.pricing() + self.faq() + self.closing() + self.footer())
+        return (self.head() + self.header() + self.hero() + self.trailer() + self.download() + self.gallery()
+                + self.features() + self.pricing() + self.notify() + self.faq() + self.feedback() + self.closing() + self.footer())
 
 
 def esc_plain(s):
@@ -593,6 +697,9 @@ def main():
         for p in sorted(set(PROBLEMS)):
             print("  -", p)
         sys.exit(1)
+    if any(Page(l).fb_ok for l in ("en", "ar")):
+        pages.append((os.path.join("thanks", "index.html"), Page("en", 1).thanks()))
+        pages.append((os.path.join("ar", "thanks", "index.html"), Page("ar", 2).thanks()))
     for out, page in pages:
         path = os.path.join(HERE, out)
         os.makedirs(os.path.dirname(path), exist_ok=True)

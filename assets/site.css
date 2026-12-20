@@ -334,3 +334,21 @@ body.lb-open{overflow:hidden}
 .price-grid{max-width:760px}
 .plan .soon-badge{margin-bottom:4px}
 .price-sub{margin:0;color:var(--text2);font-size:1.125rem}
+
+/* WEB4: download callout, notify and feedback forms */
+.callout{margin:24px 0;padding:20px 24px;background:var(--panel);border:1px solid var(--line-strong);border-inline-start:6px solid var(--focus);border-radius:12px}
+.callout h3{margin:0 0 8px}
+.callout p{margin:0 0 8px;color:var(--text)}
+.dl-feedback{margin-top:16px}
+.dl-feedback a{color:var(--focus);font-weight:600}
+.form-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:640px;position:relative}
+.form-stack .field{display:grid;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.form-stack label,.form-stack legend{font-weight:600;font-size:1rem;padding:0}
+.form-stack input[type=text],.form-stack input[type=email],.form-stack textarea,.form-stack select,.form-stack input[type=file]{width:100%;min-height:52px;padding:.6rem 1rem;background:var(--inset);color:var(--text);border:2px solid var(--line-strong);border-radius:var(--radius);font:400 1.05rem var(--f-body)}
+.form-stack textarea{resize:vertical;min-height:140px}
+.form-stack input:focus-visible,.form-stack textarea:focus-visible,.form-stack select:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--focus)}
+.form-stack ::placeholder{color:#A19D90;opacity:1}
+.form-stack .hint{color:var(--text2);font-size:1rem;margin:0}
+.form-stack .req{color:var(--text2);font-weight:400}
+.form-stack fieldset label{margin-top:8px}
+.form-stack input[type=file]{padding:.7rem 1rem}
