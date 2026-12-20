@@ -5,7 +5,7 @@
     "notes": [
       "LAND2 visual rewrite (2026-12-17). Owner rules: keep it short and visual, no promises about price, updates or release timing, no other currencies or tiers.",
       "Tokens in {braces} are filled by the build from config.json text.*. Price tokens are bare numbers. Never type a price into copy.",
-      "The free trial has 4 classes (tank, healer, melee, ranged), the first area, 2 bosses, up to level 6 (owner decision 2026-12-20). The full game stays 'Coming soon' with no date.",
+      "The free trial has 4 classes (tank, healer, melee, ranged), the first area, 2 bosses, up to level 10 (owner decision 2026-12-20). The full game stays 'Coming soon' with no date.",
       "Keys a_specs, a_limit are shown only when every token in them is filled."
     ]
   },
@@ -89,7 +89,7 @@
     "trial": {
       "name": "Free trial",
       "price": "Free",
-      "line_1": "Free trial: 4 classes (tank, healer, melee and ranged), the first area, 2 bosses, up to level 6. Your save carries over when you buy."
+      "line_1": "Free trial: 4 classes (tank, healer, melee and ranged), the first area, 2 bosses, up to level 10. Your save carries over when you buy."
     },
     "early_access": {
       "name": "Full game",
@@ -114,7 +114,7 @@
     },
     "q3": {
       "q": "What about the free trial?",
-      "a": "You can download the free trial now. It has 4 classes, the first area, 2 bosses and levels up to 6. Your save carries over when you buy the full game."
+      "a": "You can download the free trial now. It has 4 classes, the first area, 2 bosses and levels up to 10. Your save carries over when you buy the full game."
     },
     "q4": {
       "q": "Is it in Arabic?",
@@ -174,7 +174,7 @@
     "heading": "Download the free trial",
     "intro": "Play the first part of the game now. Then tell us what you think.",
     "fact_1": "4 classes: tank, healer, melee and ranged.",
-    "fact_2": "The first area and 2 bosses. Up to level 6.",
+    "fact_2": "The first area and 2 bosses. Up to level 10.",
     "fact_3": "Free. No account. No card.",
     "fact_4": "English and Arabic.",
     "size_line": "Windows installer, {trial_size}. Windows 10 or 11, 64-bit.",
