@@ -470,7 +470,7 @@ class Page:
                 continue
             if not DIRECT and it.get("a_steam"):
                 it = dict(it, a=it["a_steam"])
-            parts = [it["a"]] + [it[x] for x in ("a_specs", "a_limit", "a_end") if it.get(x)]
+            parts = [it.get("a_prelaunch", it["a"]) if PHASE == "prelaunch" else it["a"]] + [it[x] for x in ("a_specs", "a_limit", "a_end") if it.get(x)]
             if DIRECT and k == "q6":  # keep the sentence order: answer, activation limit, closing line
                 parts = [it["a"]] + ([it["a_limit"]] if it.get("a_limit") else []) + [it["a_end"]]
             body = " ".join(parts)

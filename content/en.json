@@ -10,8 +10,8 @@
     ]
   },
   "seo": {
-    "title": "Vowkeepers: a solo MMO-style action RPG with AI party friends | Coming soon",
-    "description": "Run dungeons solo with a party that always shows up. Play tank, healer or damage. Dodge the red, beat big monsters, grab loot. English and Arabic. Coming soon to Windows PC.",
+    "title": "Vowkeepers: a solo MMO-style action RPG with AI party friends | Free trial",
+    "description": "Run dungeons solo with a party that always shows up. Play tank, healer or damage. Dodge the red, beat big monsters, grab loot. English and Arabic. Free trial for Windows PC.",
     "keywords": "single-player MMO, solo action RPG, AI companions, party RPG, dungeon crawler, offline RPG, Arabic RPG"
   },
   "og": {
@@ -114,7 +114,7 @@
     },
     "q3": {
       "q": "What about the free trial?",
-      "a": "The free trial is coming soon. It has 4 classes, the first area, 2 bosses and levels up to 10. Your save carries over when you buy the full game."
+      "a": "You can download the free trial now. It has 4 classes, the first area, 2 bosses and levels up to 10. Your save carries over when you buy the full game."
     },
     "q4": {
       "q": "Is it in Arabic?",
@@ -127,6 +127,10 @@
     "q6": {
       "q": "Is there PvP or a battle pass?",
       "a": "No. It is a solo game. No online mode, no battle pass and no microtransactions."
+    },
+    "q7": {
+      "q": "Windows says \"protected your PC\". Is that bad?",
+      "a": "No. The game is new and not signed yet, so Windows shows a blue box. Click \"More info\", then \"Run anyway\"."
     }
   },
   "email": {
