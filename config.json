@@ -1,6 +1,6 @@
 {
   "_help": "Every owner value for the live site lives here. Replace each {{...}} value, then run: python -I -X utf8 landing/build.py --release (fails while anything the chosen phase needs is still missing). Plain build = preview (noindex, stand-in site URL).",
-  "phase": "demo",
+  "phase": "prelaunch",
   "_phase_help": "prelaunch (until the trial is public) | demo (trial public) | ea (Early Access on sale). One value switches every button, price line, email heading and JSON-LD availability.",
   "direct_store_currency": "usd",
   "_currency_help": "usd shows 'Our own store charges in US dollars'. local shows 'The price is the same on Steam and in our store'. Never both.",
@@ -10,7 +10,7 @@
   "email_in_ea": false,
   "site_url": "https://hassma0k.github.io/vowkeepers-site/",
   "links": {
-    "download": "https://github.com/hassma0k/vowkeepers-site/releases/download/trial-v1/Vowkeepers_Free_Trial_Setup.exe",
+    "download": "{{DOWNLOAD_URL}}",
     "steam": "{{STEAM_URL}}",
     "discord": "{{DISCORD_URL}}",
     "polar_checkout": "{{POLAR_CHECKOUT_URL}}",
