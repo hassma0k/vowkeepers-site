@@ -85,7 +85,7 @@
   },
   "trailer": {
     "_help": "Leave video_mp4 empty and the trailer section is not rendered at all. Set a self-hosted path or https URL to an .mp4 (optional .webm and .vtt captions per language) to show it.",
-    "video_mp4": "",
+    "video_mp4": {"en": "assets/video/web_trailer_en.mp4", "ar": "assets/video/web_trailer_ar.mp4"},
     "video_webm": "",
     "captions_en": "",
     "captions_ar": "",

@@ -235,7 +235,7 @@ class Page:
         if PHASE == "ea":
             ld["offers"] = {"@type": "Offer", "price": self.price, "priceCurrency": "USD",
                             "availability": "https://schema.org/InStock", "url": self.abs_url(page_path)}
-        tv = CFG["trailer"]["video_mp4"]
+        tv = self.trailer_file()
         if tv:
             vurl = tv if tv.startswith("http") else self.abs_url(tv)
             ld["trailer"] = {"@type": "VideoObject", "name": esc_plain(c["seo"]["title"]), "description": esc_plain(c["seo"]["description"]),
@@ -306,8 +306,12 @@ class Page:
 </header>
 """
 
+    def trailer_file(self):
+        v = CFG["trailer"]["video_mp4"]   # one file for both pages, or {"en": ..., "ar": ...}
+        return v.get(self.lang, "") if isinstance(v, dict) else v
+
     def trailer_on(self):
-        return bool(CFG["trailer"]["video_mp4"])
+        return bool(self.trailer_file())
 
     def hero(self):
         c, ui = self.c, self.ui
@@ -358,7 +362,8 @@ class Page:
             return ""
         ui, T = self.ui, CFG["trailer"]
         pid = T["poster"][self.lang]
-        mp4 = T["video_mp4"]
+        mp4 = self.trailer_file()
+        mp4 = mp4 if mp4.startswith("http") else self.root + mp4
         webm = f'<source src="{esc(T["video_webm"])}" type="video/webm">' if T["video_webm"] else ""
         cap = T.get(f"captions_{self.lang}", "")
         track = f'<track kind="captions" src="{esc(cap)}" srclang="{self.lang}" label="{esc(self.lang.upper())}" default>' if cap else ""
