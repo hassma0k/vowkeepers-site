@@ -2,7 +2,7 @@
 """Plays the finished Mac trial like a player, with real mouse clicks and keys, and keeps pictures and numbers.
   python3 mac_play.py <Vowkeepers.app> <output folder> [starts]
 1. several first starts, each with an empty home folder  2. new game into the first area, quit with Cmd+Q  3. start again, Continue, quit with Cmd+Q"""
-import ctypes, glob, os, pty, re, signal, subprocess, sys, threading, time
+import ctypes, glob, os, pty, re, shutil, signal, subprocess, sys, threading, time
 
 APP, OUT, STARTS = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 5
 BIN = APP + "/Contents/MacOS/Vowkeepers"
@@ -136,13 +136,60 @@ if os.uname().machine != "arm64":          # an Intel Mac: what does macOS say w
     r.kill()
     note("Intel, open says: " + (r.communicate()[0] or "nothing"))
     sys.exit(0)
+
+
+def area_check(g):
+    """No ground collision = the hero falls through the world. Slow reads from the graphics chip are the cause and are repeated by the game."""
+    bad = [l for _, l in g.lines if "Failed to build Jolt" in l or "VK_GROUND MISSING" in l or "VK_GPU_READ never good" in l]
+    ok = [l for _, l in g.lines if "VK_GROUND ok" in l]
+    if not ok:
+        bad.append("no VK_GROUND ok line: the area was never entered")
+    for l in ok + bad:
+        note("     " + l[:200])
+    slow = [l for _, l in g.lines if "VK_GPU_READ" in l]
+    note("   ground: " + ("BAD" if bad else "there") + ", slow reads repeated: %d" % len(slow))
+    for l in slow[:6]:
+        note("     " + l)
+    if bad:
+        FAILS.append(g.name + ": the area is not whole")
+
+
+def check_end(g, m):
+    if not m:
+        FAILS.append(g.name + " never reached the menu")
+
+
+FAILS = []
 for i in range(1, STARTS + 1):
     g = Game("first_start_%d" % i, "s%d" % i)
     m = g.wait_line("VK_BOOT main_menu_ready", 90)
-    g.wait(18)
+    g.wait(35 if i == 1 else 22)           # the very first start on a machine fades in slowly
     g.shot("menu")
     note("   menu frames: " + g.ms((m or 0) + 10))
     g.finish("INT", m)
+    check_end(g, m)
+
+
+def in_area(g, m, swings):
+    """Waits for the area, takes pictures, walks, fights, looks around, quits with Cmd+Q."""
+    t = g.wait_line("VK_GROUND", 200)
+    g.wait(9)
+    g.shot("area")
+    walk = time.time() - g.t0
+    key(13, 2.6)                           # W: walk north
+    g.shot("walked")
+    for i in range(swings):                # swing the sword
+        click(512, 400)
+        if i % 8 == 7:
+            g.shot("fight")
+    g.wait(8)
+    g.shot("end")
+    note("   area after %s s, frames there: %s" % ("%.0f" % t if t else "NEVER", g.ms(walk)))
+    area_check(g)
+    g.finish("cmd_q", m)
+    check_end(g, m)
+
+
 g = Game("new_game", "play")
 m = g.wait_line("VK_BOOT main_menu_ready", 90)
 g.wait(22)
@@ -151,24 +198,20 @@ click(175, 245)                            # New Game
 g.wait(14)
 g.shot("hero")
 click(240, 710)                            # Begin
-for i in range(20):                        # loading, then the first area
-    g.wait(10)
-    g.shot("area")
-walk = time.time() - g.t0
-key(13, 3.0)                               # W: walk
-g.shot("walked")
-g.wait(25)
-g.shot("end")
-note("   frames in the first area: " + g.ms(walk))
-g.finish("cmd_q", m)
-note("   saved files: " + ", ".join(sorted(os.path.relpath(f, g.home) for f in glob.glob(g.home + "/Library/Application Support/Vowkeepers/saves/**/*", recursive=True) if os.path.isfile(f))[:12]))
-g = Game("second_start_with_save", "play")
-m = g.wait_line("VK_BOOT main_menu_ready", 90)
-g.wait(22)
-g.shot("menu")
-click(279, 261)                            # Continue, on the card of the saved hero
-for i in range(9):
-    g.wait(10)
-    g.shot("area")
-note("   frames after Continue: " + g.ms(time.time() - g.t0 - 20))
-g.finish("cmd_q", m)
+in_area(g, m, 8)
+note("   saved files: %d" % len([f for f in glob.glob(g.home + "/Library/Application Support/Vowkeepers/saves/**/*", recursive=True) if os.path.isfile(f)]))
+# Continue: twice the game just saved, then three test heroes further into the trial (woods with two friends, and both bosses)
+SAVES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "saves")
+for name in ("continue_1", "continue_2", "woods", "wolf_boss", "root_boss"):
+    home = "play" if name.startswith("continue") else name
+    if home != "play":
+        d = os.path.join(HOMES, home, "Library/Application Support/Vowkeepers/saves")
+        os.makedirs(d)
+        shutil.copytree(os.path.join(SAVES, name), d + "/slot_0")
+    g = Game(name, home)
+    m = g.wait_line("VK_BOOT main_menu_ready", 90)
+    g.wait(20)
+    g.shot("menu")
+    click(279, 261)                        # Continue, on the card of the saved hero
+    in_area(g, m, 24 if name.endswith("boss") else 8)
+note("RESULT: " + ("; ".join(FAILS) if FAILS else "all good"))

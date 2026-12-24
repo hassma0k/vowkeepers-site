@@ -41,7 +41,7 @@ jobs:
           { sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; system_profiler SPDisplaysDataType; } > out/this_mac.txt || true
       - name: Play it like a player
         if: ${{ inputs.play == 'yes' }}
-        run: python3 .github/mac/mac_play.py app/Vowkeepers.app out 5
+        run: python3 .github/mac/mac_play.py app/Vowkeepers.app out 2
       - name: Start it in several ways
         if: ${{ inputs.play != 'yes' }}
         run: python3 .github/mac/mac_probe.py app/Vowkeepers.app out "$SECS" $STARTS

@@ -1,0 +1,18 @@
+{
+ "area_id": "zone1_fernwick",
+ "auto_next": 1,
+ "build_origin": "demo",
+ "character_name": "woods",
+ "checksums": {
+  "main.json": "7141f0f97e37b015d331d2cb7f741fab4ec7053e10f19fb25edb301613318153"
+ },
+ "class_id": "bulwark",
+ "created_unix": 1798004253,
+ "last_file": "main.json",
+ "level": 6,
+ "playtime_s": 3600,
+ "save_version": 1,
+ "saved_unix": 1798004253,
+ "seq": 2,
+ "slot": 0
+}

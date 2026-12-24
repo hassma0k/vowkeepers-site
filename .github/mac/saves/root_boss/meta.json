@@ -1,0 +1,18 @@
+{
+ "area_id": "zone1_fernwick",
+ "auto_next": 1,
+ "build_origin": "demo",
+ "character_name": "root_boss",
+ "checksums": {
+  "main.json": "79a691188a979b8b08a0e6eaf13887698b7782223ad5ee6be574d179b16e26eb"
+ },
+ "class_id": "bulwark",
+ "created_unix": 1798004253,
+ "last_file": "main.json",
+ "level": 9,
+ "playtime_s": 5400,
+ "save_version": 1,
+ "saved_unix": 1798004253,
+ "seq": 2,
+ "slot": 0
+}

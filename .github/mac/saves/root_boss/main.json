@@ -1,0 +1,271 @@
+{
+ "address_form": "m",
+ "blueprints": {
+  "built": {},
+  "known": [],
+  "version": 1
+ },
+ "bond": {
+  "choices": {},
+  "day": -1,
+  "day_xp": {},
+  "quests": [
+   "z1_tams_shortcut"
+  ],
+  "rank": {
+   "tam": 2
+  },
+  "scenes": {},
+  "version": 1,
+  "xp": {
+   "tam": 60
+  }
+ },
+ "build_origin": "demo",
+ "character": {
+  "address_form": "m",
+  "appearance": {
+   "accessories": [
+    "knight_helmet"
+   ],
+   "back": "",
+   "body": "knight",
+   "cape": "knight",
+   "hair": "",
+   "hair_color": "4a2e1c",
+   "head": "knight",
+   "primary": "58c8ff",
+   "secondary": "d9701e",
+   "skin": "f2b891",
+   "weapon_l": "shield_badge",
+   "weapon_r": "sword_1handed"
+  },
+  "class_id": "bulwark",
+  "level": 9,
+  "name": "l9_hollow",
+  "xp": 12260
+ },
+ "created_unix": 1798004253,
+ "difficulty": "standard",
+ "game_version": "0.1.0",
+ "inventory": {
+  "capacity": 40,
+  "gold": 212,
+  "items": [
+   {
+    "affixes": [
+     {
+      "id": "elite_dmg",
+      "v": 0.084
+     }
+    ],
+    "count": 1,
+    "def": "copper_band",
+    "fb": 0,
+    "ilvl": 9,
+    "mark": 0,
+    "rarity": 1,
+    "seed": 113,
+    "v": 1
+   },
+   {
+    "affixes": [],
+    "count": 1,
+    "def": "ember_draught",
+    "fb": 0,
+    "ilvl": 9,
+    "mark": 0,
+    "rarity": 1,
+    "seed": 114,
+    "v": 1
+   }
+  ],
+  "pouch_gold": 0,
+  "pouch_n": 0,
+  "v": 1
+ },
+ "loot_state": {
+  "equipment": {
+   "1": {
+    "affixes": [
+     {
+      "id": "companion_heal",
+      "v": 0.063
+     }
+    ],
+    "count": 1,
+    "def": "splintered_buckler",
+    "fb": 0,
+    "ilvl": 9,
+    "mark": 0,
+    "rarity": 1,
+    "seed": 110,
+    "v": 1
+   },
+   "2": {
+    "affixes": [
+     {
+      "id": "haste",
+      "v": 0.084
+     }
+    ],
+    "count": 1,
+    "def": "patched_cap",
+    "fb": 0,
+    "ilvl": 9,
+    "mark": 0,
+    "rarity": 1,
+    "seed": 111,
+    "v": 1
+   },
+   "3": {
+    "affixes": [
+     {
+      "id": "health_on_kill",
+      "v": 4.303
+     }
+    ],
+    "count": 1,
+    "def": "gnashfang_vest",
+    "fb": 0,
+    "ilvl": 9,
+    "mark": 0,
+    "rarity": 1,
+    "seed": 109,
+    "v": 1
+   }
+  },
+  "roller": {
+   "dry_fired": 0,
+   "last_upgrade_s": 0.0,
+   "log": [],
+   "rng_seed": "7",
+   "rng_state": "-675120422737357875",
+   "v": 1
+  },
+  "v": 1
+ },
+ "modtree": {
+  "class": "bulwark",
+  "picks": {
+   "bulwark.shield_slam.1a": 1
+  },
+  "seen": 0,
+  "version": 1
+ },
+ "party": {
+  "hero_hp": 0.9,
+  "members": [
+   "tam",
+   "nessa"
+  ],
+  "states": {
+   "nessa": {
+    "hp": 0.8,
+    "level": 9
+   },
+   "tam": {
+    "hp": 0.8,
+    "level": 9
+   }
+  },
+  "version": 1
+ },
+ "paths": {
+  "active": 0,
+  "paths": [
+   {
+    "gear": {},
+    "hotbar": [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "name": "",
+    "party": [],
+    "picks": {
+     "bulwark.shield_slam.1a": 1
+    },
+    "role": "",
+    "spec": "",
+    "stances": {},
+    "started": true
+   },
+   {
+    "gear": {},
+    "hotbar": [],
+    "name": "",
+    "party": [],
+    "picks": {},
+    "role": "",
+    "spec": "",
+    "stances": {},
+    "started": false
+   }
+  ],
+  "unlocked": false,
+  "version": 1
+ },
+ "quests": {
+  "active": {
+   "side_kettle_leaves": {
+    "counts": [
+     0
+    ]
+   }
+  },
+  "completed": [
+   "m2_last_muster",
+   "z1_flour_fury",
+   "z1_tams_shortcut"
+  ],
+  "order": [
+   "side_kettle_leaves"
+  ],
+  "untracked": [],
+  "version": 1
+ },
+ "reward_flow": {
+  "queue": [],
+  "shown": [],
+  "version": 1
+ },
+ "save_seq": 1,
+ "save_version": 1,
+ "saved_unix": 1798004253,
+ "spec": {
+  "class_id": "",
+  "slots": {},
+  "spec": "",
+  "version": 2
+ },
+ "stats": {
+  "exit": "quit",
+  "playtime_s": 5400
+ },
+ "town": {},
+ "world": {
+  "area_id": "zone1_fernwick",
+  "checkpoint_id": "",
+  "cleared_packs": [],
+  "deaths": 0,
+  "facing_y": 3.14159,
+  "has_position": true,
+  "milestones": [
+   "elite_down",
+   "lantern_relit",
+   "tam_joined",
+   "hub_visited",
+   "z1_gnashfang_slain",
+   "br8_cleared"
+  ],
+  "pos": [
+   278.0,
+   -4.05,
+   -394.0
+  ],
+  "version": 1
+ }
+}
