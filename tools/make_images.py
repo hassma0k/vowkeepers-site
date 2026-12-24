@@ -14,30 +14,30 @@ os.makedirs(OUT, exist_ok=True)
 
 # id -> (source capture relative to repo root, widths)
 SOURCES = {
-    # LP2 (2026-12-12): image set from docs/design/LANDING_SPEC_LP1.md section 2 (each picture used once)
-    "hero-keyart":    ("marketing/steam_assets/_plates/plate_tight_3840x2160.png", [640, 960, 1440, 1920]),
-    "feature-team":   ("marketing/screenshots/v2/02_party_combat.png", [480, 800, 1200, 1920]),
-    "feature-team-ar": ("marketing/screenshots/v2/16_arabic_combat.png", [480, 800, 1200, 1920]),
-    "feature-fight":  ("marketing/screenshots/v2/03_boss_vane_cleave.png", [480, 800, 1200, 1920]),
-    "feature-fight-ar": ("marketing/screenshots/v2/15_arabic_boss_hud.png", [480, 800, 1200, 1920]),
-    "feature-loot":   ("marketing/screenshots/v2/05_loot_rare_upgrade.png", [480, 800, 1200, 1920]),
-    "feature-night":  ("marketing/screenshots/v2/09_wickhaven_night.png", [480, 800, 1200, 1920]),
-    "feature-arabic": ("marketing/screenshots/v2/13_character_creator_ar.png", [480, 800, 1200, 1920]),
+    # 2026-12-24: game pictures show only what the free trial has (sources in marketing/launch_kit/screenshots)
+    # CAP3b key art (tools/cap3_build.sh, see its last lines). Desktop: party + boss in the right 55%, the page text covers the left.
+    # Arabic text sits on the right, so the Arabic desktop picture is the same plate mirrored (FLIP). Phones get their own 16:10 picture.
+    "hero-keyart":    ("marketing/steam_assets/_plates/cap3_site_2880x1310.png", [960, 1200, 1440, 1920]),
+    "hero-keyart-ar": ("marketing/steam_assets/_plates/cap3_site_2880x1310.png", [960, 1200, 1440, 1920]),
+    "hero-phone":     ("marketing/steam_assets/_plates/cap3_phone_1560x975.png", [480, 780, 1170]),
+    "feature-team": ("marketing/launch_kit/screenshots/09_party_fight_in_the_vale.png", [480, 800, 1200, 1920]),
+    "feature-team-ar": ("marketing/launch_kit/screenshots/ar_02_party_fight_in_the_vale.png", [480, 800, 1200, 1920]),
+    "feature-fight": ("marketing/launch_kit/screenshots/05_boss_old_mossback.png", [480, 800, 1200, 1920]),
+    "feature-fight-ar": ("marketing/launch_kit/screenshots/trial/trial_boss_ar.png", [480, 800, 1200, 1920]),
+    "feature-loot": ("marketing/launch_kit/screenshots/trial/trial_loot_en.png", [480, 800, 1200, 1920]),
+    "feature-night": ("marketing/launch_kit/screenshots/06_town_wickhaven_evening.png", [480, 800, 1200, 1920]),
     "gallery-gate":   ("marketing/screenshots/v2/01_hero_party_gate.png", [480, 800, 1200, 1920]),
-    "gallery-street": ("marketing/screenshots/v2/08_wickhaven_street.png", [480, 800, 1200, 1920]),
-    "gallery-square": ("marketing/screenshots/v2/18_wickhaven_life_square.png", [480, 800, 1200, 1920]),
-    "gallery-vane":   ("marketing/screenshots/v2/04_boss_vane_last_muster.png", [480, 800, 1200, 1920]),
-    "gallery-creator": ("marketing/screenshots/v2/13_character_creator.png", [480, 800, 1200, 1920]),
-    "gallery-torch":  ("marketing/screenshots/v2/10_dungeon_torchlight.png", [480, 800, 1200, 1920]),
-    "gallery-cliff":  ("marketing/screenshots/v2/11_cliffhanger_valley.png", [480, 800, 1200, 1920]),
-    # LAND2 (2026-12-13): paths + Zone 2 (crops: l, t, r, b in source pixels; see CROPS)
-    "feature-paths":    ("build/shots/sp10b/choice_en_1.png", [480, 800, 1040]),
-    "feature-paths-ar": ("build/shots/sp10b/choice_ar_1.png", [480, 800, 1040]),
-    "feature-zone2":    ("docs/captures/da2/keeper_flow.png", [480, 800, 1200, 1920]),
-    "feature-zone3":    ("docs/captures/look2/fight_calm.png", [480, 800, 1200, 1920]),
+    "gallery-street": ("marketing/launch_kit/screenshots/site/site_street.png", [480, 800, 1200, 1920]),
+    "gallery-square": ("marketing/launch_kit/screenshots/site/site_square.png", [480, 800, 1200, 1920]),
+    "gallery-creator": ("marketing/launch_kit/screenshots/08_character_creator.png", [480, 800, 1200, 1920]),
+    "feature-loot-ar": ("marketing/launch_kit/screenshots/trial/trial_loot_ar.png", [480, 800, 1200, 1920]),
+    "gallery-creator-ar": ("marketing/launch_kit/screenshots/ar_04_character_creator.png", [480, 800, 1200, 1920]),
+    "gallery-bridge": ("marketing/launch_kit/screenshots/02_view_mill_bridge.png", [480, 800, 1200, 1920]),
     "closing-bg":     ("marketing/steam_assets/page_background_1438x810.png", [720, 1438]),
 }
-CROPS = {"feature-paths": (48, 100, 1088, 980), "feature-paths-ar": (832, 68, 1872, 1012)}
+CROPS = {}   # id -> (l, t, r, b) in source pixels
+FLIP = {"hero-keyart-ar"}   # mirrored left-right
+MAX_KB = {"hero-keyart": {1200: 150}, "hero-keyart-ar": {1200: 150}, "hero-phone": {480: 60, 780: 60, 1170: 60}}   # first-picture weight limits
 OG_SOURCE = "marketing/screenshots/v2/01_hero_party_gate.png"
 
 manifest = {}
@@ -45,13 +45,20 @@ for iid, (src, widths) in SOURCES.items():
     im = Image.open(os.path.join(ROOT, src)).convert("RGB")
     if iid in CROPS:
         im = im.crop(CROPS[iid])
+    if iid in FLIP:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
     w0, h0 = im.size
     files = []
     for w in widths:
         h = round(h0 * w / w0)
         r = im.resize((w, h), Image.LANCZOS)
         name = f"{iid}-{w}.webp"
-        r.save(os.path.join(OUT, name), "WEBP", quality=78, method=6)
+        q = 78
+        r.save(os.path.join(OUT, name), "WEBP", quality=q, method=6)
+        limit = MAX_KB.get(iid, {}).get(w)
+        while limit and os.path.getsize(os.path.join(OUT, name)) > limit * 1024 and q > 40:
+            q -= 4
+            r.save(os.path.join(OUT, name), "WEBP", quality=q, method=6)
         # AVIF: this Pillow can decode but not encode AVIF (checked WEB2), so WebP only. Add a <source> in build.py img() if encoders appear.
         files.append({"file": name, "w": w, "h": h})
     manifest[iid] = {"source": src, "files": files}

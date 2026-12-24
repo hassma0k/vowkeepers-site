@@ -43,4 +43,9 @@ Only `index.html`, `ar/`, `assets/`, `favicon.ico` are needed in production; `to
 
 ## LAND2 additions (2026-12-13)
 - Steam is the only launch store. `links.direct_buy_url` is an optional empty slot for later Steam-key sales (not rendered). A link left as `{{...}}` hides its button.
-- `content/*.json`: `features.block_6/7`, `features.more`, `features.coming`, `compare` (rows `r1..rN`; cell prefix `+:` tick, `-:` cross), FAQ `sort` field. Images feature_6/7 in config. `make_images.py` `CROPS` crops a source before resizing.
+- `content/*.json`: `compare` (rows `r1..rN`; cell prefix `+:` tick, `-:` cross), FAQ `sort` field. `make_images.py` `CROPS` crops a source before resizing.
+
+## 2026-12-24
+- Game pictures come from `marketing/launch_kit/screenshots/` and show only what the free trial has. When one of those files changes, run `make_images.py`, then `build.py --release`.
+- `hero.phone_note` shows on phones only (`.phone-note` in `site.css`).
+- Trailer: `ui_*.json` `trailer_link` + `trailer_heading`; set `trailer.upload_date` in `config.json` to the real date.

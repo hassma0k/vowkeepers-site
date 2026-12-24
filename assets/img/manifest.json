@@ -1,32 +1,79 @@
 {
  "hero-keyart": {
-  "source": "marketing/steam_assets/_plates/plate_tight_3840x2160.png",
+  "source": "marketing/steam_assets/_plates/cap3_site_2880x1310.png",
   "files": [
-   {
-    "file": "hero-keyart-640.webp",
-    "w": 640,
-    "h": 360
-   },
    {
     "file": "hero-keyart-960.webp",
     "w": 960,
-    "h": 540
+    "h": 437
+   },
+   {
+    "file": "hero-keyart-1200.webp",
+    "w": 1200,
+    "h": 546
    },
    {
     "file": "hero-keyart-1440.webp",
     "w": 1440,
-    "h": 810
+    "h": 655
    },
    {
     "file": "hero-keyart-1920.webp",
     "w": 1920,
-    "h": 1080
+    "h": 873
    }
   ],
-  "avg": "#987363"
+  "avg": "#463d50"
+ },
+ "hero-keyart-ar": {
+  "source": "marketing/steam_assets/_plates/cap3_site_2880x1310.png",
+  "files": [
+   {
+    "file": "hero-keyart-ar-960.webp",
+    "w": 960,
+    "h": 437
+   },
+   {
+    "file": "hero-keyart-ar-1200.webp",
+    "w": 1200,
+    "h": 546
+   },
+   {
+    "file": "hero-keyart-ar-1440.webp",
+    "w": 1440,
+    "h": 655
+   },
+   {
+    "file": "hero-keyart-ar-1920.webp",
+    "w": 1920,
+    "h": 873
+   }
+  ],
+  "avg": "#463d50"
+ },
+ "hero-phone": {
+  "source": "marketing/steam_assets/_plates/cap3_phone_1560x975.png",
+  "files": [
+   {
+    "file": "hero-phone-480.webp",
+    "w": 480,
+    "h": 300
+   },
+   {
+    "file": "hero-phone-780.webp",
+    "w": 780,
+    "h": 488
+   },
+   {
+    "file": "hero-phone-1170.webp",
+    "w": 1170,
+    "h": 731
+   }
+  ],
+  "avg": "#564a54"
  },
  "feature-team": {
-  "source": "marketing/screenshots/v2/02_party_combat.png",
+  "source": "marketing/launch_kit/screenshots/09_party_fight_in_the_vale.png",
   "files": [
    {
     "file": "feature-team-480.webp",
@@ -49,10 +96,10 @@
     "h": 1080
    }
   ],
-  "avg": "#949666"
+  "avg": "#968863"
  },
  "feature-team-ar": {
-  "source": "marketing/screenshots/v2/16_arabic_combat.png",
+  "source": "marketing/launch_kit/screenshots/ar_02_party_fight_in_the_vale.png",
   "files": [
    {
     "file": "feature-team-ar-480.webp",
@@ -75,10 +122,10 @@
     "h": 1080
    }
   ],
-  "avg": "#929565"
+  "avg": "#8d845a"
  },
  "feature-fight": {
-  "source": "marketing/screenshots/v2/03_boss_vane_cleave.png",
+  "source": "marketing/launch_kit/screenshots/05_boss_old_mossback.png",
   "files": [
    {
     "file": "feature-fight-480.webp",
@@ -101,10 +148,10 @@
     "h": 1080
    }
   ],
-  "avg": "#5d4b41"
+  "avg": "#415e51"
  },
  "feature-fight-ar": {
-  "source": "marketing/screenshots/v2/15_arabic_boss_hud.png",
+  "source": "marketing/launch_kit/screenshots/trial/trial_boss_ar.png",
   "files": [
    {
     "file": "feature-fight-ar-480.webp",
@@ -127,10 +174,10 @@
     "h": 1080
    }
   ],
-  "avg": "#5d4b41"
+  "avg": "#495541"
  },
  "feature-loot": {
-  "source": "marketing/screenshots/v2/05_loot_rare_upgrade.png",
+  "source": "marketing/launch_kit/screenshots/trial/trial_loot_en.png",
   "files": [
    {
     "file": "feature-loot-480.webp",
@@ -153,10 +200,10 @@
     "h": 1080
    }
   ],
-  "avg": "#867162"
+  "avg": "#4f7869"
  },
  "feature-night": {
-  "source": "marketing/screenshots/v2/09_wickhaven_night.png",
+  "source": "marketing/launch_kit/screenshots/06_town_wickhaven_evening.png",
   "files": [
    {
     "file": "feature-night-480.webp",
@@ -179,33 +226,7 @@
     "h": 1080
    }
   ],
-  "avg": "#68556a"
- },
- "feature-arabic": {
-  "source": "marketing/screenshots/v2/13_character_creator_ar.png",
-  "files": [
-   {
-    "file": "feature-arabic-480.webp",
-    "w": 480,
-    "h": 270
-   },
-   {
-    "file": "feature-arabic-800.webp",
-    "w": 800,
-    "h": 450
-   },
-   {
-    "file": "feature-arabic-1200.webp",
-    "w": 1200,
-    "h": 675
-   },
-   {
-    "file": "feature-arabic-1920.webp",
-    "w": 1920,
-    "h": 1080
-   }
-  ],
-  "avg": "#756a4d"
+  "avg": "#5e5154"
  },
  "gallery-gate": {
   "source": "marketing/screenshots/v2/01_hero_party_gate.png",
@@ -234,7 +255,7 @@
   "avg": "#a4a49a"
  },
  "gallery-street": {
-  "source": "marketing/screenshots/v2/08_wickhaven_street.png",
+  "source": "marketing/launch_kit/screenshots/site/site_street.png",
   "files": [
    {
     "file": "gallery-street-480.webp",
@@ -257,10 +278,10 @@
     "h": 1080
    }
   ],
-  "avg": "#897c71"
+  "avg": "#a99580"
  },
  "gallery-square": {
-  "source": "marketing/screenshots/v2/18_wickhaven_life_square.png",
+  "source": "marketing/launch_kit/screenshots/site/site_square.png",
   "files": [
    {
     "file": "gallery-square-480.webp",
@@ -283,36 +304,10 @@
     "h": 1080
    }
   ],
-  "avg": "#847362"
- },
- "gallery-vane": {
-  "source": "marketing/screenshots/v2/04_boss_vane_last_muster.png",
-  "files": [
-   {
-    "file": "gallery-vane-480.webp",
-    "w": 480,
-    "h": 270
-   },
-   {
-    "file": "gallery-vane-800.webp",
-    "w": 800,
-    "h": 450
-   },
-   {
-    "file": "gallery-vane-1200.webp",
-    "w": 1200,
-    "h": 675
-   },
-   {
-    "file": "gallery-vane-1920.webp",
-    "w": 1920,
-    "h": 1080
-   }
-  ],
-  "avg": "#503754"
+  "avg": "#9f8c7e"
  },
  "gallery-creator": {
-  "source": "marketing/screenshots/v2/13_character_creator.png",
+  "source": "marketing/launch_kit/screenshots/08_character_creator.png",
   "files": [
    {
     "file": "gallery-creator-480.webp",
@@ -335,153 +330,85 @@
     "h": 1080
    }
   ],
-  "avg": "#736448"
+  "avg": "#726b4d"
  },
- "gallery-torch": {
-  "source": "marketing/screenshots/v2/10_dungeon_torchlight.png",
+ "feature-loot-ar": {
+  "source": "marketing/launch_kit/screenshots/trial/trial_loot_ar.png",
   "files": [
    {
-    "file": "gallery-torch-480.webp",
+    "file": "feature-loot-ar-480.webp",
     "w": 480,
     "h": 270
    },
    {
-    "file": "gallery-torch-800.webp",
+    "file": "feature-loot-ar-800.webp",
     "w": 800,
     "h": 450
    },
    {
-    "file": "gallery-torch-1200.webp",
+    "file": "feature-loot-ar-1200.webp",
     "w": 1200,
     "h": 675
    },
    {
-    "file": "gallery-torch-1920.webp",
+    "file": "feature-loot-ar-1920.webp",
     "w": 1920,
     "h": 1080
    }
   ],
-  "avg": "#323038"
+  "avg": "#4f7968"
  },
- "gallery-cliff": {
-  "source": "marketing/screenshots/v2/11_cliffhanger_valley.png",
+ "gallery-creator-ar": {
+  "source": "marketing/launch_kit/screenshots/ar_04_character_creator.png",
   "files": [
    {
-    "file": "gallery-cliff-480.webp",
+    "file": "gallery-creator-ar-480.webp",
     "w": 480,
     "h": 270
    },
    {
-    "file": "gallery-cliff-800.webp",
+    "file": "gallery-creator-ar-800.webp",
     "w": 800,
     "h": 450
    },
    {
-    "file": "gallery-cliff-1200.webp",
+    "file": "gallery-creator-ar-1200.webp",
     "w": 1200,
     "h": 675
    },
    {
-    "file": "gallery-cliff-1920.webp",
+    "file": "gallery-creator-ar-1920.webp",
     "w": 1920,
     "h": 1080
    }
   ],
-  "avg": "#867c6b"
+  "avg": "#716a4d"
  },
- "feature-paths": {
-  "source": "build/shots/sp10b/choice_en_1.png",
+ "gallery-bridge": {
+  "source": "marketing/launch_kit/screenshots/02_view_mill_bridge.png",
   "files": [
    {
-    "file": "feature-paths-480.webp",
-    "w": 480,
-    "h": 406
-   },
-   {
-    "file": "feature-paths-800.webp",
-    "w": 800,
-    "h": 677
-   },
-   {
-    "file": "feature-paths-1040.webp",
-    "w": 1040,
-    "h": 880
-   }
-  ],
-  "avg": "#333335"
- },
- "feature-paths-ar": {
-  "source": "build/shots/sp10b/choice_ar_1.png",
-  "files": [
-   {
-    "file": "feature-paths-ar-480.webp",
-    "w": 480,
-    "h": 436
-   },
-   {
-    "file": "feature-paths-ar-800.webp",
-    "w": 800,
-    "h": 726
-   },
-   {
-    "file": "feature-paths-ar-1040.webp",
-    "w": 1040,
-    "h": 944
-   }
-  ],
-  "avg": "#303034"
- },
- "feature-zone2": {
-  "source": "docs/captures/da2/keeper_flow.png",
-  "files": [
-   {
-    "file": "feature-zone2-480.webp",
+    "file": "gallery-bridge-480.webp",
     "w": 480,
     "h": 270
    },
    {
-    "file": "feature-zone2-800.webp",
+    "file": "gallery-bridge-800.webp",
     "w": 800,
     "h": 450
    },
    {
-    "file": "feature-zone2-1200.webp",
+    "file": "gallery-bridge-1200.webp",
     "w": 1200,
     "h": 675
    },
    {
-    "file": "feature-zone2-1920.webp",
+    "file": "gallery-bridge-1920.webp",
     "w": 1920,
     "h": 1080
    }
   ],
-  "avg": "#233241"
- },
- "feature-zone3": {
-  "source": "docs/captures/look2/fight_calm.png",
-  "files": [
-   {
-    "file": "feature-zone3-480.webp",
-    "w": 480,
-    "h": 270
-   },
-   {
-    "file": "feature-zone3-800.webp",
-    "w": 800,
-    "h": 450
-   },
-   {
-    "file": "feature-zone3-1200.webp",
-    "w": 1200,
-    "h": 675
-   },
-   {
-    "file": "feature-zone3-1920.webp",
-    "w": 1920,
-    "h": 1080
-   }
-  ],
-  "avg": "#8b6a35"
+  "avg": "#9d8367"
  },
  "closing-bg": {
   "source": "marketing/steam_assets/page_background_1438x810.png",
@@ -497,7 +424,7 @@
     "h": 810
    }
   ],
-  "avg": "#4b343e"
+  "avg": "#251c33"
  },
  "og-share": {
   "file": "og-share.jpg",

@@ -10,13 +10,13 @@
     ]
   },
   "seo": {
-    "title": "Vowkeepers: a solo MMO-style action RPG with AI party friends | Free trial",
+    "title": "Vowkeepers: a solo action RPG with a full party | Free trial",
     "description": "Run dungeons solo with a party that always shows up. Play tank, healer or damage. Dodge the red, beat big monsters, grab loot. English and Arabic. Free trial for Windows PC.",
-    "keywords": "single-player MMO, solo action RPG, AI companions, party RPG, dungeon crawler, offline RPG, Arabic RPG"
+    "keywords": "single-player MMO, solo action RPG, party members, party RPG, dungeon crawler, offline RPG, Arabic RPG"
   },
   "og": {
     "title": "Vowkeepers: dungeon runs, solo. Your party always shows up.",
-    "description": "A solo MMO-style action RPG. Three AI party friends, big fights, real loot, no queues. Coming soon. One price: ${price_ea}.",
+    "description": "A solo action RPG in the style of an online RPG. Three party members, played by the game. Big fights, real loot, no queues. Free trial out now. Full game coming soon: ${price_ea}.",
     "image_id": "img.og.share_card",
     "twitter_card": "summary_large_image"
   },
@@ -39,12 +39,13 @@
     "headline_pick": "a",
     "headline": "Dungeon runs, solo. Your party always shows up.",
     "tagline": "Your party never logs off.",
-    "subline": "Pick tank, healer or damage. Three AI friends do the other jobs. No queue.",
+    "subline": "Pick tank, healer or damage. The game plays your three party members. No queue.",
+    "phone_note": "On a phone? The game needs a Windows PC. Open this page on your PC to download it.",
     "eyebrow": "Solo action RPG for Windows PC",
     "soon_badge": "Coming soon",
     "price_line": "One price unlocks the full game: ${price_ea}.",
     "price_line_prelaunch": "One price unlocks the full game: ${price_ea}.",
-    "trust_line": "Windows 10 and 11. No account. No card.",
+    "trust_line": "Free trial: Windows 10 or 11. No account. No card.",
     "trust_line_prelaunch": "Windows 10 and 11. No account. No card.",
     "price_line_demo": "The full game is coming soon. One price unlocks it: ${price_ea}."
   },
@@ -69,7 +70,7 @@
     "heading": "What you do",
     "block_1": {
       "title": "Fight with friends",
-      "body": "Your healer heals. Your tank holds the boss."
+      "body": "Your healer heals. Your tank keeps the boss busy."
     },
     "block_2": {
       "title": "Dodge the red",
@@ -77,7 +78,7 @@
     },
     "block_3": {
       "title": "Loot that bursts out",
-      "body": "Big wins throw loot in a fan. A badge shows what is better."
+      "body": "Big wins drop loot in tall beams of light. A badge shows what is better."
     },
     "block_4": {
       "title": "Towns that glow at night",
@@ -89,7 +90,7 @@
     "trial": {
       "name": "Free trial",
       "price": "Free",
-      "line_1": "Free trial: 4 classes (tank, healer, melee and ranged), the first area, 2 bosses, up to level 10. Your save carries over when you buy."
+      "line_1": "4 classes (tank, healer, melee and ranged), the first area, 2 bosses, up to level 10. Your hero stays when you get the full game on the same PC."
     },
     "early_access": {
       "name": "Full game",
@@ -106,23 +107,23 @@
     "q1": {
       "q": "What do I need to play?",
       "a": "Windows 10 or 11, 64-bit. It is made to run on built-in graphics. Use a keyboard and mouse or an Xbox controller.",
-      "a_specs": "Minimum and recommended specs: {sysreq_min} / {sysreq_rec}."
+      "a_specs": "Minimum: {sysreq_min}. Recommended: {sysreq_rec}."
     },
     "q2": {
       "q": "Can I play offline?",
-      "a": "Yes. It is a single-player game with no servers and no queues."
+      "a": "Yes. It is a single-player game. You need the internet to download it. The full game will be on Steam, and you can use Steam's offline mode."
     },
     "q3": {
       "q": "What about the free trial?",
-      "a": "You can download the free trial now. It has 4 classes, the first area, 2 bosses and levels up to 10. Your save carries over when you buy the full game."
+      "a": "You can download the free trial now. It has 4 classes, the first area, 2 bosses and levels 1 to 10. Your hero stays when you get the full game on the same PC."
     },
     "q4": {
       "q": "Is it in Arabic?",
       "a": "Yes. The whole game is in English and Arabic, with a full right-to-left layout."
     },
     "q5": {
-      "q": "Does the game use AI? Be straight with me.",
-      "a": "Your companions follow rules we wrote, like a good dungeon group. They are not chatbots. Nothing is made by AI while you play. While we built the game, we used AI tools to help with code and with first drafts of some text and translations. The team checked and edited all of it. Our store page will say this in its AI disclosure section."
+      "q": "Does the game use AI?",
+      "a": "Yes, AI tools helped us make it. They helped write code, including code that builds some of our textures, models, icons and sounds. They also helped with first drafts of some text and translations. We check this work before it goes out. The character and world art packs and the music were made by people. Nothing is made by AI while you play. Your party members are played by the game. They follow rules written for the game. They are not chatbots."
     },
     "q6": {
       "q": "Is there PvP or a battle pass?",
@@ -161,7 +162,7 @@
   },
   "cta": {
     "wishlist": "Wishlist on Steam",
-    "notify": "Tell me when it is out",
+    "notify": "Tell me when the full game is out",
     "download": "Download the free trial",
     "buy": "Buy the full game: ${price_ea}",
     "demo_steam": "Play the start free on Steam",

@@ -219,10 +219,11 @@ class Page:
         pre = "\n".join(
             f'<link rel="preload" href="{self.root}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>'
             for f in (["cinzel", "inter"] if self.lang == "en" else ["notokufiarabic"]))
-        hero_id = CFG["images"]["hero"][self.lang]
-        hero_srcset = ", ".join(f"{self.root}assets/img/{f['file']} {f['w']}w" for f in IMGS[hero_id]["files"])
-        pre += (f'\n<link rel="preload" as="image" type="image/webp" imagesrcset="{hero_srcset}" '
-                f'imagesizes="{HERO_SIZES}" fetchpriority="high">')
+        # the hero is a <picture>: a wide picture from 900 px up, its own picture on phones; preload the one that will show
+        for hero_id, media in ((CFG["images"]["hero"][self.lang], "(min-width: 900px)"), (CFG["images"]["hero_phone"], "(max-width: 899px)")):
+            hero_srcset = ", ".join(f"{self.root}assets/img/{f['file']} {f['w']}w" for f in IMGS[hero_id]["files"])
+            pre += (f'\n<link rel="preload" as="image" type="image/webp" media="{media}" imagesrcset="{hero_srcset}" '
+                    f'imagesizes="100vw" fetchpriority="high">')
         ld = {
             "@context": "https://schema.org", "@type": "VideoGame", "name": "Vowkeepers",
             "url": self.abs_url(page_path), "image": og_img,
@@ -231,9 +232,9 @@ class Page:
             "genre": ["Action RPG"], "playMode": "SinglePlayer", "gamePlatform": "PC",
             "availableLanguage": ["en", "ar"],
         }
-        ld["offers"] = {"@type": "Offer", "price": self.price, "priceCurrency": "USD",
-                        "availability": "https://schema.org/InStock" if PHASE == "ea" else "https://schema.org/PreOrder",
-                        "url": self.abs_url(page_path)}
+        if PHASE == "ea":
+            ld["offers"] = {"@type": "Offer", "price": self.price, "priceCurrency": "USD",
+                            "availability": "https://schema.org/InStock", "url": self.abs_url(page_path)}
         tv = CFG["trailer"]["video_mp4"]
         if tv:
             vurl = tv if tv.startswith("http") else self.abs_url(tv)
@@ -313,6 +314,9 @@ class Page:
         h = c["hero"]
         headline = h["headline_options"][h["headline_pick"]]
         iid = CFG["images"]["hero"][self.lang]
+        pf = IMGS[CFG["images"]["hero_phone"]]["files"]
+        phone_src = ('<source media="(max-width: 899px)" type="image/webp" sizes="100vw" width="%d" height="%d" srcset="%s">'
+                     % (pf[-1]["w"], pf[-1]["h"], ", ".join(f"{self.root}assets/img/{f['file']} {f['w']}w" for f in pf)))
         trust = h["trust_line_prelaunch"] if PHASE == "prelaunch" else h["trust_line"]
         tl = f'<p class="trailer-link"><a href="#trailer">{esc(ui["trailer_link"])}</a></p>' if self.trailer_on() else ""
         sec = self.btn(self.secondary, "btn-ghost")
@@ -320,12 +324,13 @@ class Page:
         return f"""<main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
   <div class="hero-grid">
-    <figure class="hero-media">{self.img(iid, ui['alts'][iid], '100vw', eager=True)}</figure>
+    <figure class="hero-media"><picture>{phone_src}{self.img(iid, ui['alts']['hero-keyart'], '100vw', eager=True)}</picture></figure>
     <div class="hero-copy">
       {badge}
       <p class="eyebrow">{rich(h['eyebrow'])}</p>
       <h1 id="h1">{rich(headline)}</h1>
       <p class="lede">{rich(h['subline'])}</p>
+      <p class="phone-note">{rich(h['phone_note'])}</p>
       <div class="cta-row">{self.btn(self.primary, 'btn-primary btn-large')}{sec}</div>
       <p class="price-line">{self.price_line()}</p>
       <p class="trust-line">{rich(trust)}</p>

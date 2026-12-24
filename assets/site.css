@@ -352,3 +352,16 @@ body.lb-open{overflow:hidden}
 .form-stack .req{color:var(--text2);font-weight:400}
 .form-stack fieldset label{margin-top:8px}
 .form-stack input[type=file]{padding:.7rem 1rem}
+
+/* ---- 2026-12-24: phone note + five-picture gallery (wide first row, no empty cell) ---- */
+.phone-note{display:none}
+@media (max-width:719px),(pointer:coarse){.phone-note{display:block;margin:12px 0 0;padding:.6rem .8rem;border:2px solid var(--accent);border-radius:8px;background:rgba(10,11,15,.88);color:var(--text);font-weight:700}}
+@media (min-width:600px) and (max-width:999px){.gallery>li:first-child:nth-last-child(5){grid-column:1/-1}}
+@media (min-width:1000px){
+  .gallery:has(>li:first-child:nth-last-child(5)){grid-template-columns:repeat(6,1fr)}
+  .gallery>li:first-child:nth-last-child(5),.gallery>li:first-child:nth-last-child(5)+li{grid-column:span 3}
+  .gallery>li:first-child:nth-last-child(5)+li~li{grid-column:span 2}
+}
+/* ---- 2026-12-24 CAP3b hero: <picture> (own phone picture); on desktop keep the fight on the side the text does not cover ---- */
+.hero-media picture{display:block}
+@media (min-width:900px){.hero-media img{object-position:72% 40%}html:lang(ar) .hero-media img{object-position:28% 40%}}

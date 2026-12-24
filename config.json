@@ -45,8 +45,9 @@
     "_help": "Image IDs map to files in assets/img (made by tools/make_images.py). Alt text lives in content/ui_*.json under alts.",
     "hero": {
       "en": "hero-keyart",
-      "ar": "hero-keyart"
+      "ar": "hero-keyart-ar"
     },
+    "hero_phone": "hero-phone",
     "feature_1": {
       "en": "feature-team",
       "ar": "feature-team-ar"
@@ -57,47 +58,29 @@
     },
     "feature_3": {
       "en": "feature-loot",
-      "ar": "feature-loot"
+      "ar": "feature-loot-ar"
     },
     "feature_4": {
       "en": "feature-night",
       "ar": "feature-night"
     },
-    "feature_5": {
-      "en": "feature-arabic",
-      "ar": "feature-arabic"
-    },
     "closing": "closing-bg",
     "og": "og-share",
     "gallery": {
       "en": [
+        "gallery-bridge",
+        "gallery-creator",
         "gallery-gate",
         "gallery-street",
-        "gallery-square",
-        "gallery-vane",
-        "gallery-creator",
-        "gallery-cliff"
+        "gallery-square"
       ],
       "ar": [
+        "gallery-bridge",
+        "gallery-creator-ar",
         "gallery-gate",
         "gallery-street",
-        "gallery-square",
-        "gallery-vane",
-        "gallery-torch",
-        "gallery-cliff"
+        "gallery-square"
       ]
-    },
-    "feature_6": {
-      "en": "feature-paths",
-      "ar": "feature-paths-ar"
-    },
-    "feature_7": {
-      "en": "feature-zone2",
-      "ar": "feature-zone2"
-    },
-    "feature_8": {
-      "en": "feature-zone3",
-      "ar": "feature-zone3"
     }
   },
   "trailer": {
@@ -109,6 +92,7 @@
     "poster": {
       "en": "feature-fight",
       "ar": "feature-fight-ar"
-    }
+    },
+    "upload_date": "2026-12-24"
   }
 }
