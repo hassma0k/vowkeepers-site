@@ -7,6 +7,12 @@ on:
       seconds:
         description: How long the first start stays open
         default: "240"
+      machines:
+        description: Which Macs, as a list
+        default: '["macos-15", "macos-26", "macos-15-intel"]'
+      starts:
+        description: Names of the starts, empty = all
+        default: ""
 permissions:
   contents: write   # needed only to read the unpublished (draft) test release
 jobs:
@@ -14,12 +20,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26, macos-15-intel]
+        os: ${{ fromJSON(inputs.machines) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
       SECS: ${{ inputs.seconds }}
+      STARTS: ${{ inputs.starts }}
     steps:
       - uses: actions/checkout@v4
       - name: Get the test file
@@ -30,7 +37,7 @@ jobs:
           ditto -x -k dl/*.zip app
           { sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; system_profiler SPDisplaysDataType; } > out/this_mac.txt || true
       - name: Start it in several ways
-        run: python3 .github/mac/mac_probe.py app/Vowkeepers.app out "$SECS"
+        run: python3 .github/mac/mac_probe.py app/Vowkeepers.app out "$SECS" $STARTS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
