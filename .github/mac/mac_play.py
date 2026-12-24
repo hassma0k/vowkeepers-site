@@ -127,6 +127,9 @@ class Game:
 subprocess.run(["defaults", "write", "com.apple.CrashReporter", "DialogType", "none"])
 note(subprocess.run("sw_vers -productVersion; sysctl -n machdep.cpu.brand_string hw.ncpu; codesign --verify --deep --strict '%s' && echo signature whole; lipo -archs '%s'" % (APP, BIN), shell=True, capture_output=True, text=True).stdout.replace("\n", " | "))
 if os.uname().machine != "arm64":          # an Intel Mac: what does macOS say when a player opens it?
+    subprocess.Popen(["osascript", "-e", 'tell application "Finder" to open (POSIX file "%s" as alias)' % APP])   # like a double click
+    time.sleep(12)
+    subprocess.run(["screencapture", "-x", "-t", "jpg", OUT + "/intel_double_click.jpg"], timeout=30)
     r = subprocess.Popen(["open", APP], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     time.sleep(8)
     subprocess.run(["screencapture", "-x", "-t", "jpg", OUT + "/intel_message.jpg"], timeout=30)
