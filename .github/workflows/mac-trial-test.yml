@@ -1,0 +1,55 @@
+# Opens the Mac version of the free trial on real Mac computers and reports what happened.
+# Runs only when started by hand. It changes nothing on the website.
+name: Test the Mac trial
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: How long the game stays open
+        default: "60"
+permissions:
+  contents: write   # needed only to read the unpublished (draft) test release
+jobs:
+  open:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SECS: ${{ inputs.seconds }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the test file
+        run: |
+          mkdir -p dl out
+          gh release download mac-test -R "$GITHUB_REPOSITORY" -p 'Vowkeepers_Trial_Mac*.zip' -D dl
+          shasum -a 256 dl/*.zip | tee out/sha256.txt
+      - name: Start without a window
+        if: always()
+        run: bash .github/mac/mac_smoke.sh dl/*.zip --headless --seconds 20 2>&1 | tee out/headless.txt; exit ${PIPESTATUS[0]}
+      - name: Start with a window
+        if: always()
+        run: bash .github/mac/mac_smoke.sh dl/*.zip --seconds "$SECS" 2>&1 | tee out/window.txt; exit ${PIPESTATUS[0]}
+      - name: Take pictures of the menu
+        if: always()
+        run: |
+          mkdir -p app && ditto -x -k dl/*.zip app
+          mkdir -p "$RUNNER_TEMP/home/Library/Application Support"
+          HOME="$RUNNER_TEMP/home" app/Vowkeepers.app/Contents/MacOS/Vowkeepers > out/picture_run.log 2>&1 &
+          P=$!
+          for n in 1 2 3; do sleep 20; screencapture -x "out/screen_$n.png" || true; done
+          kill -INT $P || true; sleep 8; kill -9 $P 2>/dev/null || true
+      - name: Keep the logs
+        if: always()
+        run: |
+          n=0; for f in "${TMPDIR:-/tmp}"/vkmac.*/game.log; do n=$((n+1)); cp "$f" "out/game_$n.log" 2>/dev/null || true; done
+          system_profiler SPDisplaysDataType > out/graphics.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.os }}
+          path: out
+          retention-days: 5
