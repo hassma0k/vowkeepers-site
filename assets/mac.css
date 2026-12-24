@@ -1,0 +1,26 @@
+/* Two downloads (Windows + Mac). Linked only when links.download_mac is set. */
+.dl-pair.cta-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px 12px;align-items:start;margin:24px 0 8px}
+.dl-os{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:center}
+.dl-os .btn{width:100%;padding-inline:12px;margin-bottom:4px}
+.dl-need{margin:0;font-size:1rem;line-height:1.5;color:var(--text)}
+html:lang(ar) .dl-need{line-height:1.7}
+.dl-how{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.dl-same{margin:0 0 16px;font-weight:600;color:var(--text)}
+.hero-copy .dl-need,.hero-copy .dl-same{text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.plan .dl-pair.cta-row{grid-template-columns:minmax(0,1fr);margin-top:8px}
+.plan .dl-same{margin-bottom:0;text-align:center}
+.closing .dl-pair.cta-row{max-width:38rem;margin-inline:auto}
+.mac-start{border-inline-start-color:var(--accent)}
+.mac-start ol{margin:0 0 8px;padding-inline-start:1.5rem}
+.mac-start li{margin-bottom:8px}
+/* two buttons make the hero text taller than before: the picture grows with it, and the spacing is tighter */
+@media (min-width:900px){
+  .hero-media{position:relative;min-height:max(620px,min(82vh,820px))}
+  .hero-media img{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+  .hero-copy{padding-block:24px}
+  .hero-copy .cta-row{margin:16px 0 8px}
+  .hero-copy .dl-same{margin-bottom:8px}
+}
+/* phone or tablet (by screen, or as detected); a detected computer never sees the line */
+html.os-mobile .phone-note{display:block;margin:12px 0 0;padding:.6rem .8rem;border:2px solid var(--accent);border-radius:8px;background:rgba(10,11,15,.88);color:var(--text);font-weight:700}
+html.os-win .phone-note,html.os-mac .phone-note{display:none}

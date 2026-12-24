@@ -75,6 +75,26 @@ def filled(v):
     return bool(v) and "{{" not in v
 
 
+# Mac free trial: off (and the pages unchanged) until links.download_mac is set; texts in content/mac_<lang>.json
+MAC = (PHASE == "demo" and filled(CFG["links"]["download"]) and filled(CFG["links"].get("download_mac", "")))
+if MAC:
+    if not CFG["links"]["download_mac"].startswith("https://"):
+        sys.exit("BUILD FAILED: links.download_mac must be a full https:// address")
+    if not filled(str(CFG.get("mac_size", "")).strip()):
+        sys.exit("BUILD FAILED: links.download_mac is set, so mac_size is needed (for example 176 MB)")
+    if not isinstance(CFG.get("mac_checked_by_apple"), bool):
+        sys.exit("BUILD FAILED: mac_checked_by_apple must be true or false")
+elif CFG["links"].get("download_mac"):
+    print("NOTE: links.download_mac is set but not shown (needs phase demo, a filled link and links.download)")
+# runs before first paint and sends nothing: marks the visitor's system; vkOs() puts its button first (DOM order = tab order)
+OS_JS = ("""(function(){var n=navigator,u=n.userAgent||"",t=n.maxTouchPoints||0,"""
+         """o=/Android|iPhone|iPad|iPod|Mobi/i.test(u)||(/Macintosh/.test(u)&&t>1)?"mobile":/Windows NT/.test(u)?"win":/Macintosh|Mac OS X/.test(u)?"mac":"other";"""
+         """document.documentElement.className+=" os-"+o;"""
+         """window.vkOs=function(){var l=document.querySelectorAll(".dl-pair:not([data-done])"),i,p,m,c,j,b;for(i=0;i<l.length;i++){p=l[i];p.setAttribute("data-done","");"""
+         """m=p.querySelector('[data-os="'+o+'"]');if(!m)continue;p.insertBefore(m,p.firstElementChild);c=p.children;"""
+         """for(j=0;j<c.length;j++){b=c[j].querySelector(".btn");b.classList.toggle("btn-primary",c[j]===m);b.classList.toggle("btn-ghost",c[j]!==m);}}};})();""")
+
+
 def esc(s):
     """Escape for attributes and plain text: bidi markers are dropped."""
     return html.escape(str(s).replace(B1, "").replace(B2, ""), quote=True)
@@ -85,6 +105,21 @@ def rich(s):
     out = html.escape(str(s), quote=True).replace(B1, "<bdi>").replace(B2, "</bdi>")
     # keep "(حوالي 64 ريال)" on one line
     return re.sub(r"\(حوالي <bdi>([\d.]+)</bdi> ريال\)", r'<span class="nowrap">(حوالي <bdi>\1</bdi> ريال)</span>', out)
+
+
+def merge(base, over):
+    """dictionaries merge key by key; anything else is replaced"""
+    for k, v in over.items():
+        if isinstance(v, dict) and isinstance(base.get(k), dict):
+            merge(base[k], v)
+        else:
+            base[k] = v
+    return base
+
+
+def bold(s):
+    """**name** in a step becomes a strong name"""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", rich(s))
 
 
 ICONS = {
@@ -104,8 +139,13 @@ class Page:
         self.tokens = dict(CFG["text"])
         self.tokens["steam_url"] = CFG["links"]["steam"]
         self.tokens["discord_url"] = CFG["links"]["discord"]
-        self.c = self.expand(apply_launch(load("content", f"{lang}.json")))
-        self.ui = load("content", f"ui_{lang}.json")
+        copy, self.ui = load("content", f"{lang}.json"), load("content", f"ui_{lang}.json")
+        if MAC:
+            self.tokens["mac_size"] = str(CFG["mac_size"]).strip()
+            mac = load("content", f"mac_{lang}.json")
+            merge(copy, mac["content"])
+            merge(self.ui, mac["ui"])
+        self.c = self.expand(apply_launch(copy))
         self.rtl = self.c["_meta"]["dir"] == "rtl"
         self.price = CFG["text"]["price_ea"]
         self.base = CFG["site_url"] if filled(CFG["site_url"]) else PREVIEW_BASE
@@ -195,6 +235,34 @@ class Page:
         chev = '<span class="chev" aria-hidden="true"></span>' if "btn-large" in cls else ""
         return f'<a class="btn {cls}" href="{esc(b["href"])}"{rel} data-cta="{b["kind"]}"{extra}>{rich(b["label"])}{chev}</a>'
 
+    def bar_button(self):
+        """header and sticky bar: with two systems they jump to the two buttons, so nobody gets the wrong file"""
+        if MAC and self.primary:
+            return {"label": self.primary["label"], "href": "#download", "kind": "download-choose"}
+        return self.primary
+
+    def os_pair(self):
+        m = self.c["mac"]
+        cols = []
+        for os_id, link, needs, size in (("win", "download", m["win_need"], m["win_size"]),
+                                         ("mac", "download_mac", m["mac_need"], m["size"])):
+            lines = "".join(f'<p class="dl-need">{rich(x)}</p>' for x in (needs if isinstance(needs, list) else [needs]))
+            b = self.btn({"label": m[f"button_{os_id}"], "href": self.link(link), "kind": "download", "ext": True},
+                         "btn-primary btn-large")
+            how = f'<p class="dl-need"><a class="dl-how" href="#mac-start">{rich(m["start_heading"])}</a></p>' if os_id == "mac" else ""
+            cols.append(f'<div class="dl-os" data-os="{os_id}">{b}{lines}'
+                        f'<p class="dl-need">{rich(size)}</p>{how}</div>')
+        return (f'<div class="cta-row dl-pair">{"".join(cols)}</div><script>vkOs()</script>'
+                f'<p class="dl-same">{rich(m["same"])}</p>')
+
+    def mac_start(self):
+        m = self.c["mac"]
+        v = m["start_checked"] if CFG["mac_checked_by_apple"] else m["start_unchecked"]
+        intro = f'<p>{bold(v["intro"])}</p>' if v.get("intro") else ""
+        outro = f'<p>{bold(v["outro"])}</p>' if v.get("outro") else ""
+        steps = "".join(f"<li>{bold(x)}</li>" for x in v["steps"])
+        return f'<div class="callout mac-start" id="mac-start"><h3>{rich(m["start_heading"])}</h3>{intro}<ol>{steps}</ol>{outro}</div>'
+
     def price_line(self):
         key = "price_line_prelaunch" if PHASE == "prelaunch" else ("price_line_demo" if PHASE == "demo" else "price_line")
         txt = rich(self.c["hero"][key])
@@ -228,8 +296,8 @@ class Page:
             "@context": "https://schema.org", "@type": "VideoGame", "name": "Vowkeepers",
             "url": self.abs_url(page_path), "image": og_img,
             "description": esc_plain(c["seo"]["description"]), "inLanguage": self.lang,
-            "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "Game",
-            "genre": ["Action RPG"], "playMode": "SinglePlayer", "gamePlatform": "PC",
+            "operatingSystem": "Windows 10, Windows 11" + (", macOS" if MAC else ""), "applicationCategory": "Game",
+            "genre": ["Action RPG"], "playMode": "SinglePlayer", "gamePlatform": ["PC", "Mac"] if MAC else "PC",
             "availableLanguage": ["en", "ar"],
         }
         if PHASE == "ea":
@@ -242,6 +310,9 @@ class Page:
                              "thumbnailUrl": og_img, "contentUrl": vurl, "uploadDate": CFG["trailer"].get("upload_date", "2026-01-01")}
         ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
         noindex = "" if filled(CFG["site_url"]) else '<meta name="robots" content="noindex, nofollow">\n'
+        mac_head = f'\n<link rel="stylesheet" href="{self.root}assets/mac.css">\n<script>{OS_JS}</script>' if MAC else ""
+        if MAC and self.lang == "ar":   # the system names are Latin: load Inter early so their lines do not move
+            mac_head = f'\n<link rel="preload" href="{self.root}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>' + mac_head
         return f"""<!doctype html>
 <html lang="{self.lang}" dir="{c['_meta']['dir']}">
 <head>
@@ -275,7 +346,7 @@ class Page:
 <link rel="icon" href="{self.root}favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="{self.root}assets/apple-touch-icon.png">
 {pre}
-<link rel="stylesheet" href="{self.root}assets/site.css">
+<link rel="stylesheet" href="{self.root}assets/site.css">{mac_head}
 <script type="application/ld+json">{ld_json}</script>
 </head>
 """
@@ -299,7 +370,7 @@ class Page:
       {f'<a href="#feedback">{esc(ui["nav_feedback"])}</a>' if self.fb_ok else ''}
     </nav>
     <div class="bar-end">
-      {self.btn(self.primary, 'btn-small btn-primary bar-cta')}
+      {self.btn(self.bar_button(), 'btn-small btn-primary bar-cta')}
       <a class="lang" data-lang-switch href="{other_href}" hreflang="{other_lang}" lang="{other_lang}" aria-label="{esc(ui['lang_switch_aria'])}">{esc(n['language'])}</a>
     </div>
   </div>
@@ -324,6 +395,9 @@ class Page:
         trust = h["trust_line_prelaunch"] if PHASE == "prelaunch" else h["trust_line"]
         tl = f'<p class="trailer-link"><a href="#trailer">{esc(ui["trailer_link"])}</a></p>' if self.trailer_on() else ""
         sec = self.btn(self.secondary, "btn-ghost")
+        row = f'<div class="cta-row">{self.btn(self.primary, 'btn-primary btn-large')}{sec}</div>'
+        if MAC:
+            row = self.os_pair() + (f'<div class="cta-row">{sec}</div>' if sec else "")
         badge = f'<p class="soon-badge"><span class="dot" aria-hidden="true"></span>{rich(h["soon_badge"])}</p>' if PHASE == "prelaunch" else ""
         return f"""<main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
@@ -335,7 +409,7 @@ class Page:
       <h1 id="h1">{rich(headline)}</h1>
       <p class="lede">{rich(h['subline'])}</p>
       <p class="phone-note">{rich(h['phone_note'])}</p>
-      <div class="cta-row">{self.btn(self.primary, 'btn-primary btn-large')}{sec}</div>
+      {row}
       <p class="price-line">{self.price_line()}</p>
       <p class="trust-line">{rich(trust)}</p>
       {tl}
@@ -419,7 +493,7 @@ class Page:
         if not self.primary:
             return ""
         return (f'<div class="sticky-cta" role="region" aria-label="{esc(self.ui["sticky_aria"])}">'
-                f'{self.btn(self.primary, "btn-primary")}</div>')
+                f'{self.btn(self.bar_button(), "btn-primary")}</div>')
 
     def pricing(self):
         p = self.c["pricing"]
@@ -432,6 +506,8 @@ class Page:
             trial_btn = self.btn({"label": self.c["cta"]["demo_steam"], "href": self.link("steam"), "kind": "steam", "ext": True}, "btn-ghost btn-block") if self.link("steam") else ""
         else:
             trial_btn = self.btn({"label": self.c["cta"]["download"], "href": self.link("download"), "kind": "download", "ext": True}, "btn-ghost btn-block") if self.link("download") else ""
+        if MAC:
+            trial_btn = self.os_pair()
         steam, polar = self.link("steam"), self.link("polar_checkout")
         if PHASE == "ea":
             sb = {"label": ea["cta_steam"], "href": steam, "kind": "steam", "ext": True} if steam else None
@@ -496,6 +572,9 @@ class Page:
         page_url = self.abs_url("ar/" if self.lang == "ar" else "")
         txt, u = quote(ui["share_text"]), quote(page_url, safe="")
         disc = self.link("discord")
+        row = f'<div class="cta-row center">{self.btn(self.primary, 'btn-primary btn-large')}</div>'
+        if MAC:
+            row = self.os_pair()
         disc_html = f'<a class="btn btn-small btn-ghost" href="{esc(disc)}" rel="noopener" data-cta="discord">{esc(c["footer"]["discord"])}</a>' if disc else ""
         bg = CFG["images"]["closing"]
         bgf = IMGS[bg]["files"]
@@ -505,7 +584,7 @@ class Page:
 <div class="wrap narrow center closing-in">
 <h2 id="h-closing">{rich(c['footer']['tagline'])}</h2>
 <p class="price-line">{self.price_line()}</p>
-<div class="cta-row center">{self.btn(self.primary, 'btn-primary btn-large')}</div>
+{row}
 <div class="share-wrap"><div class="share-row" role="group" aria-label="{esc(ui['share_aria'])}" data-text="{esc(ui['share_text'])}" data-copied="{esc(ui['share_copied'])}">
   <button type="button" class="btn btn-small btn-ghost" data-share="native" hidden>{esc(ui['share_native'])}</button>
   <a class="btn btn-small btn-ghost" data-share="whatsapp" rel="noopener" href="https://wa.me/?text={txt}%20{u}">{esc(ui['share_whatsapp'])}</a>
@@ -553,13 +632,18 @@ class Page:
         btn = self.btn({"label": self.c["cta"]["download"], "href": self.link("download"), "kind": "download", "ext": True}, "btn-primary btn-large")
         facts = "".join(f"<li>{rich(d[k])}</li>" for k in ("fact_1", "fact_2", "fact_3", "fact_4"))
         fb = f'<p class="dl-feedback"><a href="#feedback">{rich(d["feedback_link"])}</a></p>' if self.fb_ok else ""
+        row = f'''<div class="cta-row">{btn}</div>
+<p class="small-note">{rich(d['size_line'])}</p>'''
+        start = ""
+        if MAC:
+            row = f'<p class="phone-note">{rich(self.c["hero"]["phone_note"])}</p>\n{self.os_pair()}'
+            start = "\n" + self.mac_start()
         return f"""<section class="section" id="download" aria-labelledby="h-download"><div class="wrap narrow">
 <h2 id="h-download">{rich(d['heading'])}</h2>
 <p class="section-intro">{rich(d['intro'])}</p>
 <ul class="checks">{facts}</ul>
-<div class="cta-row">{btn}</div>
-<p class="small-note">{rich(d['size_line'])}</p>
-<div class="callout" role="note"><h3>{rich(d['warn_title'])}</h3><p>{rich(d['warn_body'])}</p><p>{rich(d['warn_steps'])}</p></div>
+{row}
+<div class="callout" role="note"><h3>{rich(d['warn_title'])}</h3><p>{rich(d['warn_body'])}</p><p>{rich(d['warn_steps'])}</p></div>{start}
 <p class="small-note">{rich(d['sysreq'])}</p>
 {fb}
 </div></section>
@@ -614,7 +698,7 @@ class Page:
   <p class="status" id="fb-shots-s" role="alert"></p></div>
   <fieldset class="field"><legend>{esc(f['sys_label'])}</legend>
   <label for="fb-win">{esc(f['win_label'])}</label>
-  <input id="fb-win" name="windows_version" type="text" maxlength="100" placeholder="{esc(f['win_ph'])}">
+  <input id="fb-win" name="{'system_version' if MAC else 'windows_version'}" type="text" maxlength="100" placeholder="{esc(f['win_ph'])}">
   <label for="fb-gpu">{esc(f['gpu_label'])}</label>
   <input id="fb-gpu" name="graphics_card" type="text" maxlength="150" placeholder="{esc(f['gpu_ph'])}"></fieldset>
   <div class="field"><label for="fb-email">{esc(f['email_label'])}</label>

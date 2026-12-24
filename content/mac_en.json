@@ -1,0 +1,76 @@
+{
+  "content": {
+    "seo": {
+      "description": "Run dungeons solo with a party that always shows up. Play tank, healer or damage. Dodge the red, beat big monsters, grab loot. English and Arabic. Free trial for Windows and Mac."
+    },
+    "hero": {
+      "eyebrow": "Solo action RPG. Free trial for Windows and Mac",
+      "phone_note": "Open this page on your computer to download.",
+      "trust_line": "Free trial: Windows 10 or 11, or a Mac with an Apple chip. No account. No card."
+    },
+    "pricing": {
+      "trial": {
+        "line_1": "4 classes (tank, healer, melee and ranged), the first area, 2 bosses, up to level 10. Your hero stays when you get the full game on the same computer."
+      }
+    },
+    "download": {
+      "sysreq": "What you need on Windows: {sysreq_min}."
+    },
+    "faq": {
+      "q1": {
+        "a": "For the free trial: a Windows PC or a Mac. Windows 10 or 11, 64-bit. Mac with an Apple chip (M1 or newer) and macOS 15 or newer. Macs with an Intel chip cannot run it. Use a keyboard and mouse or an Xbox controller.",
+        "a_specs": "On Windows, minimum: {sysreq_min}. Recommended: {sysreq_rec}."
+      },
+      "q3": {
+        "a": "You can download the free trial now. It has 4 classes, the first area, 2 bosses and levels 1 to 10. Your hero stays when you get the full game on the same computer."
+      },
+      "q8": {
+        "q": "Is my save the same on Windows and Mac?",
+        "a": "Not with the trial from this page: each computer keeps its own save."
+      },
+      "q9": {
+        "q": "The F keys change my sound or light. What now?",
+        "a": "You do not need them. On a Mac, U opens photo mode and Y takes a picture. You can change keys in Settings."
+      }
+    },
+    "feedback": {
+      "win_label": "Windows or macOS version",
+      "win_ph": "Windows 11 or macOS 15",
+      "gpu_ph": "For example Intel Arc, GeForce GTX 1650 or Apple M1"
+    },
+    "mac": {
+      "button_win": "Download for Windows",
+      "button_mac": "Download for Mac",
+      "win_need": "Windows 10 or 11, 64-bit",
+      "win_size": "Size: {trial_size}",
+      "mac_need": [
+        "Apple chip (M1 or newer).",
+        "macOS 15 or newer. Not for Intel Macs."
+      ],
+      "size": "Size: {mac_size}",
+      "same": "The free trial is the same on both.",
+      "start_heading": "How to start on a Mac",
+      "start_checked": {
+        "steps": [
+          "Open the file you downloaded. You now see Vowkeepers.",
+          "Move Vowkeepers to your Applications folder.",
+          "Open it. If your Mac asks, click **Open**."
+        ]
+      },
+      "start_unchecked": {
+        "intro": "Apple has not checked this version yet. So your Mac will stop it the first time. That is normal for a new app. Only go on if you got the file from this page.",
+        "steps": [
+          "Open the file you downloaded. Move Vowkeepers to your Applications folder.",
+          "Open Vowkeepers. Your Mac says it cannot check it. Click **Done**.",
+          "Open the Apple menu, then **System Settings**, then **Privacy & Security**.",
+          "Scroll down to **Security**. Next to Vowkeepers, click **Open Anyway**. You see this button for about one hour after step 2.",
+          "Type your Mac password and confirm. Next time it opens like any other app."
+        ],
+        "outro": "Do not want to do this? That is fine. Wait for the checked version. We will put it on this page."
+      }
+    }
+  },
+  "ui": {
+    "share_text": "Vowkeepers: a solo action RPG with a full party. Free trial for Windows and Mac."
+  }
+}

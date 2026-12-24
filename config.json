@@ -11,6 +11,8 @@
   "site_url": "https://hassma0k.github.io/vowkeepers-site/",
   "links": {
     "download": "https://github.com/hassma0k/vowkeepers-site/releases/download/trial-v1/Vowkeepers_Free_Trial_Setup.exe",
+    "download_mac": "https://github.com/hassma0k/vowkeepers-site/releases/download/trial-v1/Vowkeepers_Free_Trial_Mac.zip",
+    "_download_mac_help": "Mac free trial (phase demo). Empty = nothing about Mac appears on the page. When set, also fill mac_size and set mac_checked_by_apple.",
     "steam": "{{STEAM_URL}}",
     "discord": "{{DISCORD_URL}}",
     "polar_checkout": "{{POLAR_CHECKOUT_URL}}",
@@ -36,6 +38,9 @@
     "trial_size": "134 MB",
     "feedback_max_mb": "10"
   },
+  "mac_size": "145 MB",
+  "_mac_help": "mac_size: size of the Mac file, for example 176 MB. mac_checked_by_apple: true only after Apple has checked (notarized) the uploaded file and it opened on a real Mac.",
+  "mac_checked_by_apple": false,
   "buy_primary": {
     "_help": "Which buy button is gold in the Full game card when phase is ea. First 30 days of Early Access: set en to steam (MONETIZATION_V2 1.4). Arabic starts on Steam.",
     "en": "steam",
