@@ -16,6 +16,16 @@ RUNS = [  # name, home folder, seconds, arguments, extra environment
     ("4_gl_compatibility", "c", 90, ["--rendering-method", "gl_compatibility"], {}),
     ("5_gl_small", "d", 240, SMALL + ["--rendering-method", "gl_compatibility"], {}),
     ("6_driver_vulkan", "e", 45, ["--rendering-driver", "vulkan"], {}),
+    ("w1_walk", "w1", 420, [], {"VK_DIAG_WALK": "1"}),     # test builds only: makes a hero and walks into the first area
+    ("w2_walk_gl", "w2", 300, ["--rendering-method", "gl_compatibility"], {"VK_DIAG_WALK": "1"}),
+    ("m1_first_start", "m1", 60, [], {}),   # the same first start again: the stop was a matter of luck
+    ("m2_first_start", "m2", 60, [], {}),   # the same first start again: the stop was a matter of luck
+    ("m3_first_start", "m3", 60, [], {}),   # the same first start again: the stop was a matter of luck
+    ("m4_first_start", "m4", 60, [], {}),   # the same first start again: the stop was a matter of luck
+    ("m5_first_start", "m5", 60, [], {}),   # the same first start again: the stop was a matter of luck
+    ("m6_first_start", "m6", 60, [], {}),   # the same first start again: the stop was a matter of luck
+    ("m7_first_start", "m7", 60, [], {}),   # the same first start again: the stop was a matter of luck
+    ("m8_first_start", "m8", 60, [], {}),   # the same first start again: the stop was a matter of luck
     ("7_vulkan_no_argbuf", "f", 90, SMALL + ["--verbose", "--rendering-driver", "vulkan"], {"MVK_CONFIG_USE_METAL_ARGUMENT_BUFFERS": "0"}),
 ]
 
@@ -98,5 +108,5 @@ def run(name, home, secs, args, more):
 os.makedirs(OUT, exist_ok=True)
 subprocess.run(["defaults", "write", "com.apple.CrashReporter", "DialogType", "none"])   # no "quit unexpectedly" box over the pictures
 for r in RUNS:
-    if not ONLY or r[0] in ONLY:
+    if r[0] in ONLY or (not ONLY and r[0][0].isdigit()):
         run(*r)
