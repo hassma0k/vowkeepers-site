@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Plays the finished Mac trial like a player, with real mouse clicks and keys, and keeps pictures and numbers.
-  python3 mac_play.py <Vowkeepers.app> <output folder> [starts]
+  python3 mac_play.py <Vowkeepers.app> <output folder> [starts] [more loads] [busy]
 1. several first starts, each with an empty home folder  2. new game into the first area, quit with Cmd+Q  3. start again, Continue, quit with Cmd+Q"""
 import ctypes, glob, os, pty, re, shutil, signal, subprocess, sys, threading, time
 
 APP, OUT, STARTS = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 5
+MORE, BUSY = int(sys.argv[4] or 0) if len(sys.argv) > 4 else 0, "busy" in sys.argv[5:]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mac_picture
 BIN = APP + "/Contents/MacOS/Vowkeepers"
 HOMES = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "play")
 REPORTS = os.path.expanduser("~/Library/Logs/DiagnosticReports")
@@ -140,15 +143,24 @@ if os.uname().machine != "arm64":          # an Intel Mac: what does macOS say w
 
 def area_check(g):
     """No ground collision = the hero falls through the world. Slow reads from the graphics chip are the cause and are repeated by the game."""
-    bad = [l for _, l in g.lines if "Failed to build Jolt" in l or "VK_GROUND MISSING" in l or "VK_GPU_READ never good" in l]
+    bad = [l for _, l in g.lines if "Failed to build Jolt" in l or "VK_GROUND MISSING" in l or "VK_GPU_READ never good" in l or "VK_UPLOAD DAMAGED" in l]
     ok = [l for _, l in g.lines if "VK_GROUND ok" in l]
     if not ok:
         bad.append("no VK_GROUND ok line: the area was never entered")
     for l in ok + bad:
         note("     " + l[:200])
+    up = [l for _, l in g.lines if "VK_UPLOAD checked" in l]
+    for l in up:
+        note("     " + l)
+    for f in sorted(glob.glob(g.dir + "/*.jpg")):      # the picture itself: is there ground in it, or does the sky show through?
+        if os.path.basename(f).split("_")[0] in ("area", "walked", "fight", "end"):
+            s = mac_picture.bare_share(f)
+            if s > mac_picture.LIMIT:
+                bad.append("NO GROUND IN THE PICTURE %s (%.2f)" % (os.path.basename(f), s))
+                note("     " + bad[-1])
     slow = [l for _, l in g.lines if "VK_GPU_" in l]
     note("   ground: " + ("BAD" if bad else "there") + ", slow reads repeated: %d" % len(slow))
-    for l in slow[:6]:
+    for l in slow[:14]:
         note("     " + l)
     if bad:
         FAILS.append(g.name + ": the area is not whole")
@@ -160,6 +172,8 @@ def check_end(g, m):
 
 
 FAILS = []
+if BUSY:
+    subprocess.run(["swiftc", "-O", os.path.join(os.path.dirname(os.path.abspath(__file__)), "busy.swift"), "-o", "/tmp/busy"], check=True)
 for i in range(1, STARTS + 1):
     g = Game("first_start_%d" % i, "s%d" % i)
     m = g.wait_line("VK_BOOT main_menu_ready", 90)
@@ -202,7 +216,10 @@ in_area(g, m, 8)
 note("   saved files: %d" % len([f for f in glob.glob(g.home + "/Library/Application Support/Vowkeepers/saves/**/*", recursive=True) if os.path.isfile(f)]))
 # Continue: twice the game just saved, then three test heroes further into the trial (woods with two friends, and both bosses)
 SAVES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "saves")
-for name in ("continue_1", "continue_2", "woods", "wolf_boss", "root_boss"):
+if BUSY:
+    hog = subprocess.Popen(["/tmp/busy", "2.0", "1.0"], stdout=open(OUT + "/busy.txt", "w"), stderr=subprocess.STDOUT)
+    note("The graphics chip is kept busy from now on")
+for name in ["continue_1", "continue_2", "woods", "wolf_boss", "root_boss"] + ["continue_%d" % (i + 3) for i in range(MORE)]:
     home = "play" if name.startswith("continue") else name
     if home != "play":
         d = os.path.join(HOMES, home, "Library/Application Support/Vowkeepers/saves")
@@ -218,4 +235,6 @@ for name in ("continue_1", "continue_2", "woods", "wolf_boss", "root_boss"):
     g.shot("menu")
     click(279, 261)                        # Continue, on the card of the saved hero
     in_area(g, m, 24 if name.endswith("boss") else 8)
+if BUSY:
+    hog.kill()
 note("RESULT: " + ("; ".join(FAILS) if FAILS else "all good"))
