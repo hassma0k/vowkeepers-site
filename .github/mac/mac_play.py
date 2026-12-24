@@ -166,7 +166,7 @@ g = Game("second_start_with_save", "play")
 m = g.wait_line("VK_BOOT main_menu_ready", 90)
 g.wait(22)
 g.shot("menu")
-click(175, 245)                            # Continue is the first button now
+click(279, 261)                            # Continue, on the card of the saved hero
 for i in range(9):
     g.wait(10)
     g.shot("area")
