@@ -8,7 +8,7 @@ ONLY = sys.argv[4:]
 BIN = os.path.join(os.path.abspath(APP), "Contents/MacOS/Vowkeepers")
 HOMES = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "homes")
 REPORTS = os.path.expanduser("~/Library/Logs/DiagnosticReports")
-SMALL = ["--windowed", "--resolution", "640x360"]
+SMALL = ["--windowed", "--resolution", "640x360"]     # plus a settings file: see "small" in run()
 RUNS = [  # name, home folder, seconds, arguments, extra environment
     ("1_first_start", "a", LONG, [], {}),
     ("2_second_start", "a", 60, [], {}),
@@ -25,6 +25,11 @@ def run(name, home, secs, args, more):
     os.makedirs(d, exist_ok=True)
     h = os.path.join(HOMES, home)
     os.makedirs(os.path.join(h, "Library", "Application Support"), exist_ok=True)
+    if "--windowed" in args:               # the same choices a player can make in Settings: small window, lowest graphics
+        cfg = os.path.join(h, "Library", "Application Support", "Vowkeepers", "settings.cfg")
+        os.makedirs(os.path.dirname(cfg), exist_ok=True)
+        with open(cfg, "w") as f:
+            f.write('[video]\n\nwindow_mode="windowed"\nwindow_size="640x360"\nquality="low"\nquality_auto=false\n')
     before = set(glob.glob(REPORTS + "/*"))
     master, slave = pty.openpty()          # a terminal, so every line comes at once and not only when the game closes
     t0 = time.time()
