@@ -38,9 +38,9 @@
     "trial_size": "134 MB",
     "feedback_max_mb": "10"
   },
-  "mac_size": "145 MB",
+  "mac_size": "144 MB",
   "_mac_help": "mac_size: size of the Mac file, for example 176 MB. mac_checked_by_apple: true only after Apple has checked (notarized) the uploaded file and it opened on a real Mac.",
-  "mac_checked_by_apple": false,
+  "mac_checked_by_apple": true,
   "buy_primary": {
     "_help": "Which buy button is gold in the Full game card when phase is ea. First 30 days of Early Access: set en to steam (MONETIZATION_V2 1.4). Arabic starts on Steam.",
     "en": "steam",
