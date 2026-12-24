@@ -217,7 +217,7 @@ note("   saved files: %d" % len([f for f in glob.glob(g.home + "/Library/Applica
 # Continue: twice the game just saved, then three test heroes further into the trial (woods with two friends, and both bosses)
 SAVES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "saves")
 if BUSY:
-    hog = subprocess.Popen(["/tmp/busy", "2.0", "1.0"], stdout=open(OUT + "/busy.txt", "w"), stderr=subprocess.STDOUT)
+    hog = subprocess.Popen(["/tmp/busy", "1.3", "0.4"], stdout=open(OUT + "/busy.txt", "w"), stderr=subprocess.STDOUT)
     note("The graphics chip is kept busy from now on")
 for name in ["continue_1", "continue_2", "woods", "wolf_boss", "root_boss"] + ["continue_%d" % (i + 3) for i in range(MORE)]:
     home = "play" if name.startswith("continue") else name

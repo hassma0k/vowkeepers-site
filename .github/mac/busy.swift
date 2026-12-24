@@ -2,7 +2,8 @@
 import Foundation
 import Metal
 let want = Double(CommandLine.arguments[1])!, pause = Double(CommandLine.arguments[2])!
-let dev = MTLCreateSystemDefaultDevice()!, q = dev.makeCommandQueue()!
+let dev = MTLCreateSystemDefaultDevice()!
+var q = dev.makeCommandQueue()!, bad = 0
 let src = """
 #include <metal_stdlib>
 using namespace metal;
@@ -19,6 +20,10 @@ while true {
   e.endEncoding(); let t = Date(); c.commit(); c.waitUntilCompleted()
   let took = Date().timeIntervalSince(t)
   print(String(format: "%.0f burst %.2f s n=%d %@", Date().timeIntervalSince1970, took, n, c.error == nil ? "" : "\(c.error!)")); fflush(stdout)
-  n = UInt32(min(4.0e7, max(100, Double(n) * min(4, max(0.3, want / max(0.001, took))))))
+  if c.error != nil {                      // macOS cut a burst off: rest, start gently again, give up after 20 times
+    bad += 1; if bad > 20 { exit(1) }
+    q = dev.makeCommandQueue()!; n = 20000; Thread.sleep(forTimeInterval: 3); continue
+  }
+  n = UInt32(min(6.0e5, max(100, Double(n) * min(4, max(0.3, want / max(0.001, took))))))
   if took > want * 0.5 { Thread.sleep(forTimeInterval: pause) }
 }
