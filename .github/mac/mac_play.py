@@ -158,7 +158,7 @@ def area_check(g):
             if s > mac_picture.LIMIT:
                 bad.append("NO GROUND IN THE PICTURE %s (%.2f)" % (os.path.basename(f), s))
                 note("     " + bad[-1])
-    slow = [l for _, l in g.lines if "VK_GPU_" in l]
+    slow = [l for _, l in g.lines if "VK_GPU_" in l or "VK_GROUND_RAYS" in l]
     note("   ground: " + ("BAD" if bad else "there") + ", slow reads repeated: %d" % len(slow))
     for l in slow[:14]:
         note("     " + l)
@@ -186,7 +186,7 @@ for i in range(1, STARTS + 1):
 
 def in_area(g, m, swings):
     """Waits for the area, takes pictures, walks, fights, looks around, quits with Cmd+Q."""
-    t = g.wait_line("VK_GROUND", 150)
+    t = g.wait_line("VK_GROUND ", 150)
     g.wait(9)
     g.shot("area")
     walk = time.time() - g.t0
@@ -238,3 +238,4 @@ for name in ["continue_1", "continue_2", "woods", "wolf_boss", "root_boss"] + ["
 if BUSY:
     hog.kill()
 note("RESULT: " + ("; ".join(FAILS) if FAILS else "all good"))
+sys.exit(1 if FAILS else 0)                # a bad area makes the whole run red
