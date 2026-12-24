@@ -13,6 +13,9 @@ on:
       starts:
         description: Names of the starts, empty = all
         default: ""
+      play:
+        description: yes = play the finished trial with mouse and keys instead of the probe
+        default: "no"
 permissions:
   contents: write   # needed only to read the unpublished (draft) test release
 jobs:
@@ -36,7 +39,11 @@ jobs:
           shasum -a 256 dl/*.zip | tee out/sha256.txt
           ditto -x -k dl/*.zip app
           { sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; system_profiler SPDisplaysDataType; } > out/this_mac.txt || true
+      - name: Play it like a player
+        if: ${{ inputs.play == 'yes' }}
+        run: python3 .github/mac/mac_play.py app/Vowkeepers.app out 5
       - name: Start it in several ways
+        if: ${{ inputs.play != 'yes' }}
         run: python3 .github/mac/mac_probe.py app/Vowkeepers.app out "$SECS" $STARTS
       - uses: actions/upload-artifact@v4
         if: always()
