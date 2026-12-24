@@ -146,7 +146,7 @@ def area_check(g):
         bad.append("no VK_GROUND ok line: the area was never entered")
     for l in ok + bad:
         note("     " + l[:200])
-    slow = [l for _, l in g.lines if "VK_GPU_READ" in l]
+    slow = [l for _, l in g.lines if "VK_GPU_" in l]
     note("   ground: " + ("BAD" if bad else "there") + ", slow reads repeated: %d" % len(slow))
     for l in slow[:6]:
         note("     " + l)
@@ -172,7 +172,7 @@ for i in range(1, STARTS + 1):
 
 def in_area(g, m, swings):
     """Waits for the area, takes pictures, walks, fights, looks around, quits with Cmd+Q."""
-    t = g.wait_line("VK_GROUND", 200)
+    t = g.wait_line("VK_GROUND", 150)
     g.wait(9)
     g.shot("area")
     walk = time.time() - g.t0
@@ -211,6 +211,10 @@ for name in ("continue_1", "continue_2", "woods", "wolf_boss", "root_boss"):
     g = Game(name, home)
     m = g.wait_line("VK_BOOT main_menu_ready", 90)
     g.wait(20)
+    if home != "play":                     # an older save: the game first shows what changed since then
+        g.shot("news")
+        key(53)                            # Esc
+        g.wait(3)
     g.shot("menu")
     click(279, 261)                        # Continue, on the card of the saved hero
     in_area(g, m, 24 if name.endswith("boss") else 8)
