@@ -95,7 +95,11 @@
     if (/^#shot-(\d+)$/.test(location.hash)) { open(+RegExp.$1 - 1, null); }
   }
 
-  // Notify sign-up: POST JSON to the FormSubmit AJAX endpoint.
+  // Where the visitor came from: ?from=itch or an itch.io link.
+  var cameFrom = (/[?&]from=([a-z0-9-]{1,20})/.exec(location.search) || [])[1] ||
+    (/^https:\/\/([a-z0-9-]+\.)*itch\.(io|zone)\//.test(document.referrer) ? "itch" : "site");
+
+  // Notify sign-up: adds one row to our own private list. Answers "ok", "invalid" or "busy".
   var form = document.getElementById("notify-form");
   if (form && window.fetch) {
     var status = form.querySelector(".status");
@@ -110,12 +114,12 @@
       btn.disabled = true; say("", "sending");
       fetch(form.dataset.endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ name: name, email: email, lang: form.dataset.lang, source: "site",
-          _subject: "Vowkeepers: tell me when it's out", _template: "table", _honey: "" })
+        headers: { "Content-Type": "application/json", "Accept": "application/json", "apikey": form.dataset.key },
+        body: JSON.stringify({ p_email: email, p_name: name, p_lang: form.dataset.lang, p_source: cameFrom, p_test: form.elements.test.checked })
       }).then(function (r) { return r.json(); })
         .then(function (d) {
-          if (d && String(d.success) === "true") { say("ok", "success"); form.reset(); }
+          if (d === "ok") { say("ok", "success"); form.reset(); }
+          else if (d === "invalid") { say("err", "invalid"); }
           else { throw new Error("not sent"); }
         })
         .catch(function () { say("err", "error"); })
@@ -123,18 +127,27 @@
     });
   }
 
-  // Feedback form: plain multipart POST; only check the total picture size first.
+  // Feedback form: adds one row to our own private list, same way as the sign-up.
   var fb = document.getElementById("feedback-form");
-  if (fb) {
-    var files = fb.elements.screenshots, fs = document.getElementById("fb-shots-s");
-    var tooBig = function () {
-      var t = 0;
-      for (var i = 0; i < files.files.length; i++) { t += files.files[i].size; }
-      return t > (+fb.dataset.maxMb) * 1024 * 1024;
-    };
-    files.addEventListener("change", function () { fs.className = "status err"; fs.textContent = tooBig() ? fb.dataset.tooBig : ""; });
+  if (fb && window.fetch) {
+    var fs = fb.querySelector(".status");
+    var tell = function (cls, key) { fs.className = "status " + cls; fs.textContent = fb.dataset[key]; };
     fb.addEventListener("submit", function (e) {
-      if (tooBig()) { e.preventDefault(); fs.className = "status err"; fs.textContent = fb.dataset.tooBig; files.focus(); }
+      e.preventDefault();
+      var el = fb.elements, v = function (n) { return el[n].value.trim(); };
+      if (el._honey.value) { tell("ok", "success"); return; } // honeypot: pretend success
+      if (!v("what_happened")) { tell("err", "empty"); el.what_happened.focus(); return; }
+      var btn = fb.querySelector("button[type=submit]");
+      btn.disabled = true; tell("", "sending");
+      fetch(fb.dataset.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json", "apikey": fb.dataset.key },
+        body: JSON.stringify({ p: { what: v("what_happened"), stopped: v("area"), liked: v("like"), party: v("party"), keep: v("keep"),
+          class: v("class"), system: v("system_version"), gpu: v("graphics_card"), email: v("email"), lang: fb.dataset.lang, source: cameFrom } })
+      }).then(function (r) { return r.json(); })
+        .then(function (d) { if (d !== "ok") { throw new Error("not sent"); } tell("ok", "success"); fb.reset(); })
+        .catch(function () { tell("err", "error"); })
+        .then(function () { btn.disabled = false; });
     });
   }
 

@@ -16,7 +16,7 @@
   },
   "og": {
     "title": "Vowkeepers: dungeon runs, solo. Your party always shows up.",
-    "description": "A solo action RPG in the style of an online RPG. Three party members, played by the game. Big fights, real loot, no queues. Free trial out now. Full game coming soon: ${price_ea}.",
+    "description": "A solo action RPG in the style of an online RPG. Three party members, played by the game. Big fights, real loot, no queues. Free trial out now. Full game coming soon to Steam: ${price_ea}.",
     "image_id": "img.og.share_card",
     "twitter_card": "summary_large_image"
   },
@@ -42,12 +42,12 @@
     "subline": "Pick tank, healer or damage. The game plays your three party members. No queue.",
     "phone_note": "On a phone? The game needs a Windows PC. Open this page on your PC to download it.",
     "eyebrow": "Solo action RPG for Windows PC",
-    "soon_badge": "Coming soon",
+    "soon_badge": "Coming soon to Steam",
     "price_line": "One price unlocks the full game: ${price_ea}.",
     "price_line_prelaunch": "One price unlocks the full game: ${price_ea}.",
     "trust_line": "Free trial: Windows 10 or 11. No account. No card.",
     "trust_line_prelaunch": "Windows 10 and 11. No account. No card.",
-    "price_line_demo": "The full game is coming soon. One price unlocks it: ${price_ea}."
+    "price_line_demo": "The full game is coming soon to Steam. One price unlocks it: ${price_ea}."
   },
   "proof": {
     "p1": {
@@ -97,7 +97,7 @@
       "price": "${price_ea}",
       "line_1": "One price unlocks the full game.",
       "line_2": "No subscription. No microtransactions.",
-      "soon_line": "Coming soon.",
+      "soon_line": "Coming soon to Steam.",
       "cta": "Buy on our store",
       "cta_steam": "Buy on Steam"
     }
@@ -185,13 +185,24 @@
     "sysreq": "What you need: {sysreq_min}.",
     "feedback_link": "Found a bug or have an idea? Tell us here."
   },
+  "join": {
+    "heading": "The full game is coming soon to Steam",
+    "body": "Three things you can do today.",
+    "c1": "Play the free trial",
+    "c1b": "Download it on your computer. No account, no card.",
+    "c2": "Get one email when it is on Steam",
+    "c2b": "Leave your email. We only write about this game.",
+    "c3": "Tell us what you think",
+    "c3b": "Good or bad, your words help us fix the game."
+  },
   "notify": {
+    "test_label": "I want to help test the game",
     "heading": "Tell me when the full game is out",
-    "body": "The full game is coming soon. Leave your email and we will tell you when it is out.",
+    "body": "The full game is coming soon to Steam. Leave your email and we will tell you when it is there.",
     "name_label": "Name (optional)",
     "email_label": "Email",
     "button": "Send",
-    "privacy": "We only use your email to tell you when the game is out. Nothing else.",
+    "privacy": "We only write about Vowkeepers: when it is on Steam, when it is out, and testing if you tick the box. We never share your email. Want to be removed? Tell us in the feedback form below.",
     "success": "Thank you. You are on the list.",
     "exists": "You are already on the list.",
     "error": "Something went wrong. Please try again in a moment.",
@@ -199,11 +210,11 @@
     "sending": "Sending"
   },
   "feedback": {
-    "heading": "Tell us what happened",
-    "intro": "Found a bug? Something feels bad? Tell us. It helps us fix the game.",
+    "heading": "Tell us what you think",
+    "intro": "A few short questions. Only the first one is needed. Good or bad, it helps us fix the game.",
     "required": "(required)",
-    "what_label": "What happened?",
-    "what_hint": "Say what you did and what you saw. One idea per line is fine.",
+    "what_label": "What went wrong, or what confused you?",
+    "what_hint": "Say what you did and what you saw. If all was fine, write \"nothing\".",
     "class_label": "Which class did you play?",
     "class_none": "Choose one (optional)",
     "class_bulwark": "Bulwark (tank)",
@@ -211,25 +222,45 @@
     "class_swiftblade": "Swiftblade (melee)",
     "class_emberwright": "Emberwright (ranged)",
     "class_other": "Not sure",
-    "area_label": "Where were you? (optional)",
+    "area_label": "Where did you stop, and why? (optional)",
     "area_hint": "For example: the first area, the town, a boss fight, a menu.",
-    "shots_label": "Screenshots (optional)",
-    "shots_hint": "You can add several pictures. PNG, JPG or WebP. Up to {feedback_max_mb} MB in total.",
     "sys_label": "Your computer (optional)",
-    "win_label": "Windows version",
+    "win_label": "Windows or macOS version",
     "win_ph": "Windows 11",
     "gpu_label": "Graphics card",
     "gpu_ph": "For example Intel Arc or GeForce GTX 1650",
     "email_label": "Your email (optional)",
     "email_hint": "Only fill this in if you want a reply.",
     "button": "Send feedback",
-    "too_big": "These pictures are too big. Please keep them under {feedback_max_mb} MB in total.",
-    "subject": "Vowkeepers trial feedback (English page)",
-    "privacy": "We only use this to fix the game. Your email is optional. Please do not send personal information in screenshots."
+    "privacy": "We only use this to fix the game. Your email is optional.",
+    "like_label": "What did you like most? (optional)",
+    "party_label": "Did your party feel alive? What felt fake? (optional)",
+    "keep_label": "Would you keep playing? (optional)",
+    "keep_yes": "Yes",
+    "keep_maybe": "Maybe",
+    "keep_no": "No",
+    "sending": "Sending…",
+    "success": "Thank you. We got your answers.",
+    "error": "That did not work. Please try again in a minute.",
+    "empty": "Please answer the first question.",
+    "noscript": "This form needs JavaScript."
   },
   "thanks": {
     "title": "Thank you",
     "body": "We got your message. It helps us fix the game.",
     "back": "Back to the site"
+  },
+  "privacy_page": {
+    "title": "Privacy",
+    "link": "Privacy",
+    "back": "Back to the game page",
+    "points": [
+      "If you leave your email, we store it with your name (if you wrote one), your language, the date, and which page sent you here.",
+      "We only write about Vowkeepers: when it is on Steam, when it is out, and testing if you ticked the box.",
+      "If you send feedback, we store your answers and use them to fix the game.",
+      "All of this is kept in our own private database, hosted by Supabase. We never sell it or share it.",
+      "This page has no ads and no tracking scripts. GitHub hosts the page and the download, and may keep its own technical logs.",
+      "Want your email or answers deleted? Write it in the feedback form with the same email. We will delete them."
+    ]
   }
 }

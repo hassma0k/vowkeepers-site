@@ -24,3 +24,9 @@ html:lang(ar) .dl-need{line-height:1.7}
 /* phone or tablet (by screen, or as detected); a detected computer never sees the line */
 html.os-mobile .phone-note{display:block;margin:12px 0 0;padding:.6rem .8rem;border:2px solid var(--accent);border-radius:8px;background:rgba(10,11,15,.88);color:var(--text);font-weight:700}
 html.os-win .phone-note,html.os-mac .phone-note{display:none}
+/* phones cannot run the game: the email sign-up comes first there, the downloads stay in the Download part */
+.for-phone{display:none}
+html.os-mobile .sticky-cta .for-phone{display:inline-flex}
+@media (min-width:1100px){html.os-mobile .bar-cta.for-phone{display:inline-flex}}
+html.os-mobile .for-computer,html.os-mobile .hero .dl-pair,html.os-mobile .hero .dl-same{display:none!important}
+html.os-mobile .hero .btn-ghost{background:var(--accent);border-color:var(--accent);color:#0A0B0F;width:100%}
