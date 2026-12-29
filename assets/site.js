@@ -99,6 +99,34 @@
   var cameFrom = (/[?&]from=([a-z0-9-]{1,20})/.exec(location.search) || [])[1] ||
     (/^https:\/\/([a-z0-9-]+\.)*itch\.(io|zone)\//.test(document.referrer) ? "itch" : "site");
 
+  // Adds 1 to a daily total: a visit, a download click, a sign-up or an answer. No cookie, no id, nothing about the person.
+  var noCount = location.hostname !== "hassma0k.github.io" || navigator.doNotTrack === "1" || navigator.globalPrivacyControl || navigator.webdriver;
+  var src = /^(itch|indiedb|igdb|reddit|friends|game|instagram)$/.test(cameFrom) ? cameFrom : "other";
+  if (cameFrom === "site") {
+    if (/^https:\/\/([a-z0-9-]+\.)*(indiedb|moddb)\.com\//.test(document.referrer)) { src = "indiedb"; }
+    else if (/^https:\/\/([a-z0-9-]+\.)*igdb\.com\//.test(document.referrer)) { src = "igdb"; }
+    else if (/^https:\/\/([a-z0-9-]+\.)*reddit\.com\//.test(document.referrer)) { src = "reddit"; }
+    else if (/^https:\/\/([a-z0-9-]+\.)*(google|bing|duckduckgo|yandex)\.[a-z.]+\//.test(document.referrer)) { src = "search"; }
+  }
+  var hit = function (event) {
+    if (noCount || !window.fetch) { return; }
+    var f = document.getElementById("notify-form") || document.getElementById("feedback-form");
+    if (!f) { return; }
+    fetch(f.dataset.endpoint.replace(/[^/]+$/, "site_hit"), {
+      method: "POST", keepalive: true, referrerPolicy: "no-referrer",
+      headers: { "Content-Type": "application/json", "apikey": f.dataset.key },
+      body: JSON.stringify({ p_site: "vowkeepers", p_page: f.dataset.lang, p_source: src, p_event: event })
+    }).catch(function () {});
+  };
+  hit("visit");
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) { return; }
+    if (/_Setup\.exe$/.test(a.pathname)) { hit("windows"); }
+    else if (/_Mac\.zip$/.test(a.pathname)) { hit("mac"); }
+    else if (a.hostname === "store.steampowered.com") { hit("store"); }
+  });
+
   // Notify sign-up: adds one row to our own private list. Answers "ok", "invalid" or "busy".
   var form = document.getElementById("notify-form");
   if (form && window.fetch) {
@@ -106,19 +134,18 @@
     var say = function (cls, key) { status.className = "status " + cls; status.textContent = form.dataset[key]; };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = form.elements.name.value.trim();
       var email = form.elements.email.value.trim();
       if (form.elements.website.value) { say("ok", "success"); return; } // honeypot: pretend success
-      if (name.length > 80 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("err", "invalid"); form.elements.email.focus(); return; }
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("err", "invalid"); form.elements.email.focus(); return; }
       var btn = form.querySelector("button[type=submit]");
       btn.disabled = true; say("", "sending");
       fetch(form.dataset.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json", "apikey": form.dataset.key },
-        body: JSON.stringify({ p_email: email, p_name: name, p_lang: form.dataset.lang, p_source: cameFrom, p_test: form.elements.test.checked })
+        body: JSON.stringify({ p_email: email, p_lang: form.dataset.lang, p_source: cameFrom, p_test: form.elements.test.checked })
       }).then(function (r) { return r.json(); })
         .then(function (d) {
-          if (d === "ok") { say("ok", "success"); form.reset(); }
+          if (d === "ok") { say("ok", "success"); form.reset(); hit("signup"); }
           else if (d === "invalid") { say("err", "invalid"); }
           else { throw new Error("not sent"); }
         })
@@ -143,9 +170,9 @@
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json", "apikey": fb.dataset.key },
         body: JSON.stringify({ p: { what: v("what_happened"), stopped: v("area"), liked: v("like"), party: v("party"), keep: v("keep"),
-          class: v("class"), system: v("system_version"), gpu: v("graphics_card"), email: v("email"), lang: fb.dataset.lang, source: cameFrom } })
+          class: v("class"), system: v("system_version"), gpu: v("graphics_card"), lang: fb.dataset.lang, source: cameFrom } })
       }).then(function (r) { return r.json(); })
-        .then(function (d) { if (d !== "ok") { throw new Error("not sent"); } tell("ok", "success"); fb.reset(); })
+        .then(function (d) { if (d !== "ok") { throw new Error("not sent"); } tell("ok", "success"); fb.reset(); hit("feedback"); })
         .catch(function () { tell("err", "error"); })
         .then(function () { btn.disabled = false; });
     });

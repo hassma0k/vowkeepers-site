@@ -169,7 +169,7 @@
     "buy_steam": "Buy on Steam"
   },
   "closing": {
-    "trust": "Made by a small independent studio. No ads. No tracking on this page."
+    "trust": "Made by a small independent studio. No ads. No cookies."
   },
   "download": {
     "heading": "Download the free trial",
@@ -232,7 +232,7 @@
     "email_label": "Your email (optional)",
     "email_hint": "Only fill this in if you want a reply.",
     "button": "Send feedback",
-    "privacy": "We only use this to fix the game. Your email is optional.",
+    "privacy": "We only use this to fix the game. We do not ask who you are.",
     "like_label": "What did you like most? (optional)",
     "party_label": "Did your party feel alive? What felt fake? (optional)",
     "keep_label": "Would you keep playing? (optional)",
@@ -255,13 +255,13 @@
     "link": "Privacy",
     "back": "Back to the game page",
     "points": [
-      "If you leave your email, we store it with your name (if you wrote one), your language, the date, and which page sent you here.",
+      "If you leave your email, we store it with your language, the date, and which page sent you here. We do not ask for your name.",
       "We only write about Vowkeepers: when it is on Steam, when it is out, and testing if you ticked the box.",
       "If you send feedback, we store your answers and use them to fix the game.",
       "All of this is kept in our own private database, hosted by Supabase. We never sell it or share it.",
       "To stop spam, the forms use a scrambled code made from your internet address, for a short time only. We do not keep the address itself.",
-      "This page has no ads and no tracking scripts. GitHub hosts the page and the download, and may keep its own technical logs.",
-      "Want your email or answers deleted? Write it in the feedback form with the same email. We will delete them."
+      "We count visits and button clicks as daily totals only. No cookies, no ads, nothing about you. If your browser asks not to be tracked, we do not count you. GitHub hosts the page and the download, and may keep its own technical logs.",
+      "Want your email or answers deleted? Write your email or your answer in the feedback form and ask us to delete it. We will."
     ]
   }
 }

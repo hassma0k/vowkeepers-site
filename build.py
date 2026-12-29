@@ -692,8 +692,6 @@ class Page:
 <h2 id="h-notify">{rich(n['heading'])}</h2>
 <p class="section-intro">{rich(n['body'])}</p>
 <form class="signup form-stack" id="notify-form" novalidate data-endpoint="{esc(L['notify_endpoint'])}" data-key="{esc(L['notify_key'])}" data-lang="{self.lang}" {msgs}>
-  <div class="field"><label for="nf-name">{esc(n['name_label'])}</label>
-  <input id="nf-name" name="name" type="text" maxlength="80" autocomplete="name"></div>
   <div class="field"><label for="nf-email">{esc(n['email_label'])}</label>
   <input id="nf-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-required="true" maxlength="254" dir="ltr" placeholder="you@example.com"></div>
   <label class="check"><input name="test" type="checkbox"> <span>{esc(n['test_label'])}</span></label>
@@ -737,9 +735,6 @@ class Page:
   <input id="fb-win" name="{'system_version' if MAC else 'windows_version'}" type="text" maxlength="100" placeholder="{esc(f['win_ph'])}">
   <label for="fb-gpu">{esc(f['gpu_label'])}</label>
   <input id="fb-gpu" name="graphics_card" type="text" maxlength="150" placeholder="{esc(f['gpu_ph'])}"></fieldset>
-  <div class="field"><label for="fb-email">{esc(f['email_label'])}</label>
-  <input id="fb-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" dir="ltr" aria-describedby="fb-email-h">
-  <p class="hint" id="fb-email-h">{rich(f['email_hint'])}</p></div>
   <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
   <div><button class="btn btn-primary" type="submit">{esc(f['button'])}</button></div>
   <p class="status" role="status" aria-live="polite"></p>

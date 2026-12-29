@@ -35,9 +35,9 @@
 <link rel="preload" href="../assets/fonts/notokufiarabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" media="(min-width: 900px)" imagesrcset="../assets/img/hero-keyart-ar-960.webp 960w, ../assets/img/hero-keyart-ar-1200.webp 1200w, ../assets/img/hero-keyart-ar-1440.webp 1440w, ../assets/img/hero-keyart-ar-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" media="(max-width: 899px)" imagesrcset="../assets/img/hero-phone-480.webp 480w, ../assets/img/hero-phone-780.webp 780w, ../assets/img/hero-phone-1170.webp 1170w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="../assets/site.css?v=9f125f83">
+<link rel="stylesheet" href="../assets/site.css?v=e6a6b890">
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/mac.css?v=9f125f83">
+<link rel="stylesheet" href="../assets/mac.css?v=e6a6b890">
 <script>(function(){var n=navigator,u=n.userAgent||"",t=n.maxTouchPoints||0,o=/Android|iPhone|iPad|iPod|Mobi/i.test(u)||(/Macintosh/.test(u)&&t>1)?"mobile":/Windows NT/.test(u)?"win":/Macintosh|Mac OS X/.test(u)?"mac":"other";document.documentElement.className+=" os-"+o;window.vkOs=function(){var l=document.querySelectorAll(".dl-pair:not([data-done])"),i,p,m,c,j,b;for(i=0;i<l.length;i++){p=l[i];p.setAttribute("data-done","");m=p.querySelector('[data-os="'+o+'"]');if(!m)continue;p.insertBefore(m,p.firstElementChild);c=p.children;for(j=0;j<c.length;j++){b=c[j].querySelector(".btn");b.classList.toggle("btn-primary",c[j]===m);b.classList.toggle("btn-ghost",c[j]!==m);}}};})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Vowkeepers", "url": "https://hassma0k.github.io/vowkeepers-site/ar/", "image": "https://hassma0k.github.io/vowkeepers-site/assets/img/og-share.jpg", "description": "ادخل الدنجنات وحدك ومعك فريق يحضر دائمًا. العب تانك أو هيلر أو ضرر. تفادَ المناطق الحمراء، واهزم الوحوش الكبيرة، وخذ اللوت. بالعربية والإنجليزية. تجربة مجانية على ويندوز وماك.", "inLanguage": "ar", "operatingSystem": "Windows 10, Windows 11, macOS", "applicationCategory": "Game", "genre": ["Action RPG"], "playMode": "SinglePlayer", "gamePlatform": ["PC", "Mac"], "availableLanguage": ["en", "ar"], "trailer": {"@type": "VideoObject", "name": "Vowkeepers (حُماة العهد): لعبة أكشن آر بي جي فردية بروح الـMMO | تجربة مجانية", "description": "ادخل الدنجنات وحدك ومعك فريق يحضر دائمًا. العب تانك أو هيلر أو ضرر. تفادَ المناطق الحمراء، واهزم الوحوش الكبيرة، وخذ اللوت. بالعربية والإنجليزية. تجربة مجانية على ويندوز وماك.", "thumbnailUrl": "https://hassma0k.github.io/vowkeepers-site/assets/img/og-share.jpg", "contentUrl": "https://hassma0k.github.io/vowkeepers-site/assets/video/web_trailer_ar.mp4", "uploadDate": "2026-12-24"}}</script>
 </head>
@@ -151,8 +151,6 @@
 <h2 id="h-notify">أخبرني عندما تصدر اللعبة الكاملة</h2>
 <p class="section-intro">اللعبة الكاملة قريبًا على ستيم. اترك بريدك وسنخبرك عندما تصل.</p>
 <form class="signup form-stack" id="notify-form" novalidate data-endpoint="https://znskogxiaywthbthbdmd.supabase.co/rest/v1/rpc/vk_signup" data-key="sb_publishable_ohz5-cGqJgAdSXpe3CRCnw_6Ws2iQ_U" data-lang="ar" data-success="شكرًا لك. تمت إضافتك إلى القائمة." data-exists="أنت موجود في القائمة من قبل." data-error="حدث خطأ. حاول مرة أخرى بعد قليل." data-invalid="اكتب بريدًا إلكترونيًا صحيحًا." data-sending="جارٍ الإرسال">
-  <div class="field"><label for="nf-name">الاسم (اختياري)</label>
-  <input id="nf-name" name="name" type="text" maxlength="80" autocomplete="name"></div>
   <div class="field"><label for="nf-email">البريد الإلكتروني</label>
   <input id="nf-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-required="true" maxlength="254" dir="ltr" placeholder="you@example.com"></div>
   <label class="check"><input name="test" type="checkbox"> <span>أريد أن أساعد في تجربة اللعبة قبل صدورها</span></label>
@@ -197,13 +195,10 @@
   <input id="fb-win" name="system_version" type="text" maxlength="100" placeholder="Windows 11 / macOS 15">
   <label for="fb-gpu">كرت الشاشة</label>
   <input id="fb-gpu" name="graphics_card" type="text" maxlength="150" placeholder="مثلًا Intel Arc أو GeForce GTX 1650 أو Apple M1"></fieldset>
-  <div class="field"><label for="fb-email">بريدك (اختياري)</label>
-  <input id="fb-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" dir="ltr" aria-describedby="fb-email-h">
-  <p class="hint" id="fb-email-h">اكتبه فقط إذا أردت ردًا.</p></div>
   <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
   <div><button class="btn btn-primary" type="submit">أرسل الملاحظات</button></div>
   <p class="status" role="status" aria-live="polite"></p>
-  <p class="small-note">نستخدم هذا فقط لإصلاح اللعبة. البريد اختياري. <a href="privacy/">الخصوصية</a></p>
+  <p class="small-note">نستخدم هذا فقط لإصلاح اللعبة. لا نسألك من أنت. <a href="privacy/">الخصوصية</a></p>
 </form>
 </div></section>
 <section class="closing" id="closing" aria-labelledby="h-closing">
@@ -220,7 +215,7 @@
   
 </div>
 <p class="status" role="status" aria-live="polite"></p></div>
-<p class="trust-line">من صنع استوديو مستقل صغير. بلا إعلانات. ولا تتبّع في هذه الصفحة.</p>
+<p class="trust-line">من صنع استوديو مستقل صغير. بلا إعلانات. ولا ملفات تعريف ارتباط.</p>
 </div></section>
 </main>
 <footer class="site-footer">
@@ -234,6 +229,6 @@
   </div>
 </footer>
 <div class="sticky-cta" role="region" aria-label="الإجراء الرئيسي"><a class="btn btn-primary for-computer" href="#download" data-cta="download-choose">نزّل التجربة المجانية</a><a class="btn btn-primary for-phone" href="#notify" data-cta="notify">أخبرني عند صدور اللعبة الكاملة</a></div>
-<script src="../assets/site.js?v=9f125f83" defer></script>
+<script src="../assets/site.js?v=e6a6b890" defer></script>
 </body>
 </html>
