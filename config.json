@@ -11,8 +11,8 @@
   "site_url": "https://hassma0k.github.io/vowkeepers-site/",
   "links": {
     "download": "https://github.com/hassma0k/vowkeepers-site/releases/download/trial-v1/Vowkeepers_Free_Trial_Setup.exe",
-    "download_mac": "https://github.com/hassma0k/vowkeepers-site/releases/download/trial-v1/Vowkeepers_Free_Trial_Mac.zip",
-    "_download_mac_help": "Mac free trial (phase demo). Empty = nothing about Mac appears on the page. When set, also fill mac_size and set mac_checked_by_apple.",
+    "download_mac": "",
+    "_download_mac_help": "EMPTY SINCE 2026-12-29: the Mac trial 0.2.1 has old forms and texts; put back https://github.com/hassma0k/vowkeepers-site/releases/download/trial-v1/Vowkeepers_Free_Trial_Mac.zip after a fixed Mac build is uploaded. Mac free trial (phase demo). Empty = nothing about Mac appears on the page. When set, also fill mac_size and set mac_checked_by_apple.",
     "steam": "{{STEAM_URL}}",
     "discord": "{{DISCORD_URL}}",
     "polar_checkout": "{{POLAR_CHECKOUT_URL}}",
