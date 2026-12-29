@@ -259,6 +259,7 @@
       "We only write about Vowkeepers: when it is on Steam, when it is out, and testing if you ticked the box.",
       "If you send feedback, we store your answers and use them to fix the game.",
       "All of this is kept in our own private database, hosted by Supabase. We never sell it or share it.",
+      "To stop spam, the forms use a scrambled code made from your internet address, for a short time only. We do not keep the address itself.",
       "This page has no ads and no tracking scripts. GitHub hosts the page and the download, and may keep its own technical logs.",
       "Want your email or answers deleted? Write it in the feedback form with the same email. We will delete them."
     ]

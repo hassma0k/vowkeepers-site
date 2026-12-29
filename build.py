@@ -97,6 +97,20 @@ OS_JS = ("""(function(){var n=navigator,u=n.userAgent||"",t=n.maxTouchPoints||0,
          """for(j=0;j<c.length;j++){b=c[j].querySelector(".btn");b.classList.toggle("btn-primary",c[j]===m);b.classList.toggle("btn-ghost",c[j]!==m);}}};})();""")
 
 
+def protect(page):
+    """Browser rules in every page: only our own files and exactly the small scripts built here may run,
+    and the forms may only talk to our own list."""
+    import base64
+    import hashlib
+    ok = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() + "'"
+                 for s in re.findall(r"<script>(.*?)</script>", page, re.S)})
+    api = "/".join(CFG["links"]["notify_endpoint"].split("/")[:3])
+    rules = ("default-src 'self'; script-src 'self' " + " ".join(ok) + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+             f"connect-src 'self' {api}; form-action 'self'; base-uri 'none'; object-src 'none'")
+    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'
+                        + rules + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">', 1)
+
+
 def esc(s):
     """Escape for attributes and plain text: bidi markers are dropped."""
     return html.escape(str(s).replace(B1, "").replace(B2, ""), quote=True)
@@ -824,7 +838,7 @@ def main():
         path = os.path.join(HERE, out)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(page)
+            fh.write(protect(page))
         print(f"wrote {out} ({len(page.encode('utf-8')) // 1024} KB)")
     write_sitemap()
     if PROBLEMS:
