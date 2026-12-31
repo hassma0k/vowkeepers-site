@@ -654,6 +654,8 @@ class Page:
         fb = f'<p class="dl-feedback"><a href="#feedback">{rich(d["feedback_link"])}</a></p>' if self.fb_ok else ""
         row = f'''<div class="cta-row">{btn}</div>
 <p class="small-note">{rich(d['size_line'])}</p>'''
+        if CFG["links"].get("itch"):
+            row += f'\n<p class="small-note"><a href="{esc(CFG["links"]["itch"])}" rel="noopener">{rich(d["itch_link"])}</a></p>'
         start = ""
         if MAC:
             row = f'<p class="phone-note">{rich(self.c["hero"]["phone_note"])}</p>\n{self.os_pair()}'
