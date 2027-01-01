@@ -86,21 +86,11 @@
     },
     "closing": "closing-bg",
     "_full_game_help": "Pictures that show something the free trial does not have get a Full game label (the hero art shows the Reedmother).",
-    "full_game": ["hero-keyart", "hero-keyart-ar"],
+    "full_game": ["hero-keyart", "hero-keyart-ar", "gallery-ambercrag", "gallery-ambercrag-ar", "gallery-bastion", "gallery-bastion-ar"],
     "og": "og-share",
     "gallery": {
-      "en": [
-        "gallery-bridge",
-        "gallery-street",
-        "gallery-square",
-        "gallery-creator"
-      ],
-      "ar": [
-        "gallery-bridge",
-        "gallery-street",
-        "gallery-square",
-        "gallery-creator-ar"
-      ]
+      "en": ["gallery-bridge", "gallery-ambercrag", "gallery-bastion", "gallery-creator"],
+      "ar": ["gallery-bridge", "gallery-ambercrag-ar", "gallery-bastion-ar", "gallery-creator-ar"]
     }
   },
   "trailer": {

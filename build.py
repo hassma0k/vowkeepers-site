@@ -547,7 +547,7 @@ class Page:
             if not full_btns and self.form_shown:
                 full_btns = self.btn({"label": self.c["cta"]["notify"], "href": "#notify", "kind": "notify"}, "btn-ghost btn-block")
         full_lines = "".join(f"<li>{rich(ea[k])}</li>" for k in ("line_1", "line_2"))
-        trial_lines = "".join(f"<li>{rich(tr[k])}</li>" for k in ("line_1", "line_2") if k in tr)
+        trial_lines = "".join(f"<li>{rich(tr[k])}</li>" for k in (f"line_{i}" for i in range(1, 6)) if k in tr)
         more = "".join(f"<li>{rich(ea[k])}</li>" for k in (f"line_{i}" for i in range(3, 8)) if k in ea)
         if more:
             more = f'<h4 class="in-full">{rich(ea["more_heading"])}</h4><ul class="checks">{more}</ul>'
@@ -639,11 +639,9 @@ class Page:
 <footer class="site-footer">
   <div class="wrap">
     <p class="foot-brand">{esc(ui['brand'])}</p>
-    <p>{rich(f['tagline'])}</p>
     <nav aria-label="{esc(ui['footer_nav_aria'])}"><ul class="foot-links">{lis}{f'<li><a href="#feedback">{esc(ui["nav_feedback"])}</a></li>' if self.fb_ok else ''}<li><a href="#{esc(ui['faq_q9_anchor'])}" data-open="{esc(ui['faq_q9_anchor'])}">{esc(ui['ai_link'])}</a></li></ul></nav>
-    <p class="small">{rich(f['ai_note'])}</p>
     <p class="small">{rich(f['music_credit'])}</p>
-    <p class="small">{rich(f['studio_line'])} {rich(f['copyright'])}</p>
+    <p class="small">{rich(f['copyright'])}</p>
   </div>
 </footer>
 {self.sticky()}
@@ -669,30 +667,18 @@ class Page:
             news = f'\n<div class="newbox"><h3>{rich(d["new_heading"])}</h3><ul class="checks">{news}</ul></div>'
         start = ""
         if MAC:
-            row = f'<p class="phone-note">{rich(self.c["hero"]["phone_note"])}</p>\n{self.os_pair()}{ver}'
+            row = f'<p class="phone-note">{rich(self.c["hero"]["phone_note"])}</p>\n{self.os_pair()}'
             start = "\n" + self.mac_start()
-        return f"""<section class="section" id="download" aria-labelledby="h-download"><div class="wrap narrow">
+        return f"""<section class="section" id="download" aria-labelledby="h-download"><div class="wrap dl-grid"><div>
 <h2 id="h-download">{rich(d['heading'])}</h2>
 <p class="section-intro">{rich(d['intro'])}</p>
 <ul class="checks">{facts}</ul>
-{row}{news}
-<div class="callout" role="note"><h3>{rich(d['warn_title'])}</h3><p>{rich(d['warn_body'])}</p><p>{rich(d['warn_steps'])}</p></div>{start}
+{row}
 <p class="small-note">{rich(d['sysreq'])}</p>
+</div><div>{news}
+<div class="callout" role="note"><h3>{rich(d['warn_title'])}</h3><p>{rich(d['warn_body'])}</p><p>{rich(d['warn_steps'])}</p></div>{start}
 {fb}
-</div></section>
-"""
-
-    def join(self):
-        if not (self.form_shown and self.dl_on and self.fb_ok):
-            return ""
-        j = self.c["join"]
-        cards = "".join(f'<li><a href="#{t}"><strong>{rich(j[k])}</strong><span>{rich(j[k + "b"])}</span></a></li>'
-                        for k, t in (("c1", "download"), ("c2", "notify"), ("c3", "feedback")))
-        return f"""<section class="section join" aria-labelledby="h-join"><div class="wrap">
-<h2 id="h-join">{rich(j['heading'])}</h2>
-<p class="section-intro">{rich(j['body'])}</p>
-<ul class="join-cards">{cards}</ul>
-</div></section>
+</div></div></section>
 """
 
     def notify(self):
@@ -701,7 +687,6 @@ class Page:
         n, L = self.c["notify"], CFG["links"]
         msgs = " ".join(f'data-{k}="{esc(n[k])}"' for k in ("success", "exists", "error", "invalid", "sending"))
         return f"""<section class="section alt" id="notify" aria-labelledby="h-notify"><div class="wrap narrow">
-<p class="soon-badge"><span class="dot" aria-hidden="true"></span>{rich(self.c["hero"]["soon_badge"])}</p>
 <h2 id="h-notify">{rich(n['heading'])}</h2>
 <p class="section-intro">{rich(n['body'])}</p>
 <form class="signup form-stack" id="notify-form" novalidate data-endpoint="{esc(L['notify_endpoint'])}" data-key="{esc(L['notify_key'])}" data-lang="{self.lang}" {msgs}>
@@ -730,10 +715,11 @@ class Page:
 <noscript><p class="small-note">{esc(f['noscript'])}</p></noscript>
 <form class="form-stack" id="feedback-form" method="post" action="#feedback" data-endpoint="{esc(self.fb_action)}" data-key="{esc(L.get('notify_key', ''))}" data-lang="{self.lang}" data-sending="{esc(f['sending'])}" data-success="{esc(f['success'])}" data-error="{esc(f['error'])}" data-empty="{esc(f['empty'])}" novalidate>
   <div class="field"><label for="fb-what">{esc(f['what_label'])} <span class="req">{esc(f['required'])}</span></label>
-  <textarea id="fb-what" name="what_happened" rows="6" required aria-required="true" maxlength="5000" aria-describedby="fb-what-h"></textarea>
+  <textarea id="fb-what" name="what_happened" rows="4" required aria-required="true" maxlength="5000" aria-describedby="fb-what-h"></textarea>
   <p class="hint" id="fb-what-h">{rich(f['what_hint'])}</p></div>
   <div class="field"><label for="fb-class">{esc(f['class_label'])}</label>
   <select id="fb-class" name="class">{opts}</select></div>
+  <details class="more-q"><summary>{esc(f['more'])}</summary><div class="form-stack">
   <div class="field"><label for="fb-area">{esc(f['area_label'])}</label>
   <input id="fb-area" name="area" type="text" maxlength="200" aria-describedby="fb-area-h">
   <p class="hint" id="fb-area-h">{rich(f['area_hint'])}</p></div>
@@ -748,6 +734,7 @@ class Page:
   <input id="fb-win" name="{'system_version' if MAC else 'windows_version'}" type="text" maxlength="100" placeholder="{esc(f['win_ph'])}">
   <label for="fb-gpu">{esc(f['gpu_label'])}</label>
   <input id="fb-gpu" name="graphics_card" type="text" maxlength="150" placeholder="{esc(f['gpu_ph'])}"></fieldset>
+  </div></details>
   <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
   <div><button class="btn btn-primary" type="submit">{esc(f['button'])}</button></div>
   <p class="status" role="status" aria-live="polite"></p>
@@ -789,7 +776,7 @@ class Page:
 """
 
     def build(self):
-        return (self.head() + self.header() + self.hero() + self.trailer() + self.join() + self.download() + self.gallery()
+        return (self.head() + self.header() + self.hero() + self.trailer() + self.download() + self.gallery()
                 + self.features() + self.pricing() + self.notify() + self.faq() + self.feedback() + self.closing() + self.footer())
 
 

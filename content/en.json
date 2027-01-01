@@ -90,7 +90,11 @@
     "trial": {
       "name": "Free trial",
       "price": "Free",
-      "line_1": "4 classes (tank, healer, melee and ranged), the first area, 2 bosses, up to level 10. Your hero stays when you get the full game on the same PC."
+      "line_1": "4 classes: tank, healer, melee and ranged",
+      "line_2": "The first area and 2 bosses",
+      "line_3": "Up to level 10",
+      "line_4": "English and Arabic",
+      "line_5": "Your hero stays when you get the full game on the same PC"
     },
     "early_access": {
       "name": "Full game",
@@ -174,7 +178,7 @@
   },
   "cta": {
     "wishlist": "Wishlist on Steam",
-    "notify": "Tell me when the full game is out",
+    "notify": "Email me at launch",
     "download": "Download the free trial",
     "buy": "Buy the full game: ${price_ea}",
     "demo_steam": "Play the start free on Steam",
@@ -204,16 +208,6 @@
     "sysreq": "What you need: {sysreq_min}.",
     "feedback_link": "Found a bug or have an idea? Tell us here."
   },
-  "join": {
-    "heading": "The full game is coming soon to Steam",
-    "body": "Three things you can do today.",
-    "c1": "Play the free trial",
-    "c1b": "Download it on your computer. No account, no card.",
-    "c2": "Get one email when it is on Steam",
-    "c2b": "Leave your email. We only write about this game.",
-    "c3": "Tell us what you think",
-    "c3b": "Good or bad, your words help us fix the game."
-  },
   "notify": {
     "test_label": "I want to help test the game",
     "heading": "Tell me when the full game is out",
@@ -229,6 +223,7 @@
     "sending": "Sending"
   },
   "feedback": {
+    "more": "More questions (optional)",
     "heading": "Tell us what you think",
     "intro": "A few short questions. Only the first one is needed. Good or bad, it helps us fix the game.",
     "required": "(required)",

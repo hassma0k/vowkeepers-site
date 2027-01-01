@@ -228,57 +228,109 @@
   ],
   "avg": "#715b59"
  },
- "gallery-street": {
-  "source": "marketing/launch_kit/screenshots/site/site_street.png",
+ "gallery-ambercrag": {
+  "source": "marketing/v030/shots/s7_ambercrag.png",
   "files": [
    {
-    "file": "gallery-street-480.webp",
+    "file": "gallery-ambercrag-480.webp",
     "w": 480,
     "h": 270
    },
    {
-    "file": "gallery-street-800.webp",
+    "file": "gallery-ambercrag-800.webp",
     "w": 800,
     "h": 450
    },
    {
-    "file": "gallery-street-1200.webp",
+    "file": "gallery-ambercrag-1200.webp",
     "w": 1200,
     "h": 675
    },
    {
-    "file": "gallery-street-1920.webp",
+    "file": "gallery-ambercrag-1920.webp",
     "w": 1920,
     "h": 1080
    }
   ],
-  "avg": "#a99580"
+  "avg": "#927c5d"
  },
- "gallery-square": {
-  "source": "marketing/launch_kit/screenshots/site/site_square.png",
+ "gallery-ambercrag-ar": {
+  "source": "marketing/v030/shots/s7_ambercrag_ar.png",
   "files": [
    {
-    "file": "gallery-square-480.webp",
+    "file": "gallery-ambercrag-ar-480.webp",
     "w": 480,
     "h": 270
    },
    {
-    "file": "gallery-square-800.webp",
+    "file": "gallery-ambercrag-ar-800.webp",
     "w": 800,
     "h": 450
    },
    {
-    "file": "gallery-square-1200.webp",
+    "file": "gallery-ambercrag-ar-1200.webp",
     "w": 1200,
     "h": 675
    },
    {
-    "file": "gallery-square-1920.webp",
+    "file": "gallery-ambercrag-ar-1920.webp",
     "w": 1920,
     "h": 1080
    }
   ],
-  "avg": "#9f8c7e"
+  "avg": "#917b5d"
+ },
+ "gallery-bastion": {
+  "source": "marketing/v030/shots/s8_bastion.png",
+  "files": [
+   {
+    "file": "gallery-bastion-480.webp",
+    "w": 480,
+    "h": 270
+   },
+   {
+    "file": "gallery-bastion-800.webp",
+    "w": 800,
+    "h": 450
+   },
+   {
+    "file": "gallery-bastion-1200.webp",
+    "w": 1200,
+    "h": 675
+   },
+   {
+    "file": "gallery-bastion-1920.webp",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "avg": "#6e615d"
+ },
+ "gallery-bastion-ar": {
+  "source": "marketing/v030/shots/s8_bastion_ar.png",
+  "files": [
+   {
+    "file": "gallery-bastion-ar-480.webp",
+    "w": 480,
+    "h": 270
+   },
+   {
+    "file": "gallery-bastion-ar-800.webp",
+    "w": 800,
+    "h": 450
+   },
+   {
+    "file": "gallery-bastion-ar-1200.webp",
+    "w": 1200,
+    "h": 675
+   },
+   {
+    "file": "gallery-bastion-ar-1920.webp",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
+  "avg": "#685d5b"
  },
  "gallery-creator": {
   "source": "marketing/v030/shots/s6_hero_creator.png",
