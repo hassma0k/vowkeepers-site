@@ -67,10 +67,6 @@ IMGS = load("assets", "img", "manifest.json")
 TOKEN_RE = re.compile(r"\{([a-z_0-9]+)\}")
 PROBLEMS = []       # things a --release build must not have
 MISSING = set()     # owner values still unfilled (for the report)
-TRIAL_VERSION = str(CFG.get("trial_version", "")).strip()
-TRIAL_SHA = str(CFG.get("trial_sha256", "")).strip().lower()
-if TRIAL_SHA and not re.fullmatch(r"[0-9a-f]{64}", TRIAL_SHA):
-    sys.exit("BUILD FAILED: config.json trial_sha256 must be the 64 characters of a SHA-256 code, or empty")
 
 
 def filled(v):
@@ -154,7 +150,6 @@ class Page:
         d = (1 if lang == "ar" else 0) if depth is None else depth
         self.root = "../" * d
         self.tokens = dict(CFG["text"])
-        self.tokens["trial_version"] = TRIAL_VERSION
         self.tokens.update({f"fg_{k}": str(v) for k, v in CFG["full_game"].items() if not k.startswith("_")})
         self.tokens["steam_url"] = CFG["links"]["steam"]
         self.tokens["discord_url"] = CFG["links"]["discord"]
@@ -589,7 +584,7 @@ class Page:
                 continue
             if not DIRECT and it.get("a_steam"):
                 it = dict(it, a=it["a_steam"])
-            parts = [it.get("a_prelaunch", it["a"]) if PHASE == "prelaunch" else it["a"]] + [it[x] for x in ("a_specs", "a_limit", "a_check" if TRIAL_SHA else "a_nocheck", "a_end") if it.get(x)]
+            parts = [it.get("a_prelaunch", it["a"]) if PHASE == "prelaunch" else it["a"]] + [it[x] for x in ("a_specs", "a_limit", "a_check", "a_end") if it.get(x)]
             if DIRECT and k == "q6":  # keep the sentence order: answer, activation limit, closing line
                 parts = [it["a"]] + ([it["a_limit"]] if it.get("a_limit") else []) + [it["a_end"]]
             body = " ".join(parts)
@@ -665,10 +660,7 @@ class Page:
         btn = self.btn({"label": self.c["cta"]["download"], "href": self.link("download"), "kind": "download", "ext": True}, "btn-primary btn-large")
         facts = "".join(f"<li>{rich(d[k])}</li>" for k in ("fact_1", "fact_2", "fact_3", "fact_4"))
         fb = f'<p class="dl-feedback"><a href="#feedback">{rich(d["feedback_link"])}</a></p>' if self.fb_ok else ""
-        ver = ""
-        if TRIAL_VERSION and TRIAL_SHA:
-            ver = f'\n<p class="small-note ver">{rich(d["version_line"])} <bdi dir="ltr">{TRIAL_SHA}</bdi></p>'
-        row = f'''<div class="cta-row">{btn}</div>{ver}
+        row = f'''<div class="cta-row">{btn}</div>
 <p class="small-note">{rich(d['size_line'])}</p>'''
         if CFG["links"].get("itch"):
             row += f'\n<p class="small-note"><a href="{esc(CFG["links"]["itch"])}" rel="noopener">{rich(d["itch_link"])}</a></p>'
@@ -829,9 +821,6 @@ def main():
     if not filled(CFG["site_url"]):
         MISSING.add(CFG["site_url"])
         PROBLEMS.append("config.json site_url is not set")
-    if TRIAL_VERSION == "0.3.0" and not TRIAL_SHA:
-        PROBLEMS.append("config.json trial_sha256 is empty: upload the final 0.3.0 trial, then put the SHA-256 of that exact file there "
-                        "(also check links.download and text.trial_size)")
     pages = []
     for lang, out in (("en", "index.html"), ("ar", os.path.join("ar", "index.html"))):
         page = Page(lang).build()

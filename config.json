@@ -40,9 +40,6 @@
     "trial_size": "137 MB",
     "feedback_max_mb": "10"
   },
-  "trial_version": "0.3.0",
-  "trial_sha256": "5ae40c36c2717480eed2c0ca745bb8cd07d26403a8ef652102e9734cb9801807",
-  "_trial_help": "trial_version: version of the trial file that links.download gives. trial_sha256: the 64 characters of SHA-256 of that exact file (certutil -hashfile FILE SHA256). Empty = the version line is hidden, and --release fails for 0.3.0. text.trial_size is the file size shown on the page.",
   "full_game": {
     "_help": "Numbers in the Full game card (docs/v3/ship.md, tools/build_how_much_game.py). Change them here only. Arabic nouns fit 3 to 10 (plural) and 11 or more (singular): check ar.json pricing.early_access if a number crosses that line.",
     "chapters": 3,

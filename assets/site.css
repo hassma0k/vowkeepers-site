@@ -385,5 +385,4 @@ body.lb-open{overflow:hidden}
 .newbox{margin:24px 0 0;padding:20px 24px;background:var(--raised);border:1px solid var(--line-strong);border-inline-start:6px solid var(--accent);border-radius:12px}
 .newbox .checks{margin-bottom:0}
 .newbox li:last-child{margin-bottom:0}
-.ver{overflow-wrap:anywhere}
 .tag-full{position:absolute;z-index:3;top:12px;inset-inline-end:12px;padding:.25rem .75rem;border:2px solid var(--accent);border-radius:999px;background:rgba(10,11,15,.94);color:var(--accent-hi);font:800 1rem/1.4 var(--f-body)}

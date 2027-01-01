@@ -51,4 +51,4 @@ Only `index.html`, `ar/`, `assets/`, `favicon.ico` are needed in production; `to
 - Trailer: `ui_*.json` `trailer_link` + `trailer_heading`; set `trailer.upload_date` in `config.json` to the real date.
 
 ## 0.3.0
-- Before `--release`, fill `trial_sha256`, `text.trial_size` and `links.download`. See `docs/v3/website.md`.
+- Before `--release`, fill `text.trial_size` and `links.download`. See `docs/v3/website.md`.
