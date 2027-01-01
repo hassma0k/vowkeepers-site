@@ -392,3 +392,4 @@ body.lb-open{overflow:hidden}
 .plan>.btn,.plan>.cta-row{margin-top:auto}
 @media (min-width:900px){.hero-copy{padding-block:32px}}
 @media (min-width:900px) and (max-height:820px){.hero-copy h1{font-size:clamp(2.25rem,1rem + 2.4vw,3.1rem)}.hero-copy .soon-badge{margin-bottom:8px}}
+.os-ic{flex:none;width:1.3em;height:1.3em;margin-inline-end:0}

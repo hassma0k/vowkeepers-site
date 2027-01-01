@@ -109,6 +109,18 @@ def protect(page):
                         + rules + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">', 1)
 
 
+# small system logos on the download buttons (they only say which computer the file is for; the words are always there too)
+OS_ICON = {
+    "win": '<path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/>',
+    "mac": '<path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>',
+}
+
+
+def os_icon(k):
+    return (f'<svg class="os-ic" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">{OS_ICON[k]}</svg>'
+            if k in OS_ICON else "")
+
+
 def esc(s):
     """Escape for attributes and plain text: bidi markers are dropped."""
     return html.escape(str(s).replace(B1, "").replace(B2, ""), quote=True)
@@ -246,8 +258,10 @@ class Page:
         if not b:
             return ""
         rel = ' rel="noopener"' if b.get("ext") else ""
+        # a direct download always shows its system; with one system only, that is Windows
+        ic = os_icon(b.get("os") or ("win" if b["kind"] == "download" else ""))
         chev = '<span class="chev" aria-hidden="true"></span>' if "btn-large" in cls else ""
-        return f'<a class="btn {cls}" href="{esc(b["href"])}"{rel} data-cta="{b["kind"]}"{extra}>{rich(b["label"])}{chev}</a>'
+        return f'<a class="btn {cls}" href="{esc(b["href"])}"{rel} data-cta="{b["kind"]}"{extra}>{ic}{rich(b["label"])}{chev}</a>'
 
     def phone_btn(self, cls):
         """phones cannot run the game: there the same place offers the email sign-up"""
@@ -259,19 +273,20 @@ class Page:
             return {"label": self.primary["label"], "href": "#download", "kind": "download-choose"}
         return self.primary
 
-    def os_pair(self):
+    def os_pair(self, full=False):
+        """full: every detail (Download part). Everywhere else: one short line under each button."""
         m = self.c["mac"]
         cols = []
         for os_id, link, needs, size in (("win", "download", m["win_need"], m["win_size"]),
                                          ("mac", "download_mac", m["mac_need"], m["size"])):
+            needs = needs if full else m[f"short_{os_id}"]
             lines = "".join(f'<p class="dl-need">{rich(x)}</p>' for x in (needs if isinstance(needs, list) else [needs]))
-            b = self.btn({"label": m[f"button_{os_id}"], "href": self.link(link), "kind": "download", "ext": True},
+            b = self.btn({"label": m[f"button_{os_id}"], "href": self.link(link), "kind": "download", "ext": True, "os": os_id},
                          "btn-primary btn-large")
-            how = f'<p class="dl-need"><a class="dl-how" href="#mac-start">{rich(m["start_heading"])}</a></p>' if os_id == "mac" else ""
+            how = f'<p class="dl-need"><a class="dl-how" href="#mac-start">{rich(m["start_heading"])}</a></p>' if os_id == "mac" and full else ""
             cols.append(f'<div class="dl-os" data-os="{os_id}">{b}{lines}'
-                        f'<p class="dl-need">{rich(size)}</p>{how}</div>')
-        return (f'<div class="cta-row dl-pair">{"".join(cols)}</div><script>vkOs()</script>'
-                f'<p class="dl-same">{rich(m["same"])}</p>')
+                        + (f'<p class="dl-need">{rich(size)}</p>{how}' if full else "") + '</div>')
+        return (f'<div class="cta-row dl-pair">{"".join(cols)}</div><script>vkOs()</script>')
 
     def mac_start(self):
         m = self.c["mac"]
@@ -667,7 +682,7 @@ class Page:
             news = f'\n<div class="newbox"><h3>{rich(d["new_heading"])}</h3><ul class="checks">{news}</ul></div>'
         start = ""
         if MAC:
-            row = f'<p class="phone-note">{rich(self.c["hero"]["phone_note"])}</p>\n{self.os_pair()}'
+            row = f'<p class="phone-note">{rich(self.c["hero"]["phone_note"])}</p>\n{self.os_pair(True)}'
             start = "\n" + self.mac_start()
         return f"""<section class="section" id="download" aria-labelledby="h-download"><div class="wrap dl-grid"><div>
 <h2 id="h-download">{rich(d['heading'])}</h2>
