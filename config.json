@@ -1,6 +1,7 @@
 {
   "_help": "Every owner value for the live site lives here. Replace each {{...}} value, then run: python -I -X utf8 landing/build.py --release (fails while anything the chosen phase needs is still missing). Plain build = preview (noindex, stand-in site URL).",
   "phase": "demo",
+  "zone3_in_launch": true,
   "_phase_help": "prelaunch (until the trial is public) | demo (trial public) | ea (Early Access on sale). One value switches every button, price line, email heading and JSON-LD availability.",
   "direct_store_currency": "usd",
   "_currency_help": "usd shows 'Our own store charges in US dollars'. local shows 'The price is the same on Steam and in our store'. Never both.",
@@ -36,9 +37,24 @@
     "sysreq_min": "Windows 10 or 11 (64-bit), 8 GB RAM, integrated graphics such as Intel Arc or AMD Radeon 780M, 1 GB free space",
     "sysreq_rec": "Windows 11 (64-bit), 16 GB RAM, a graphics card such as GeForce GTX 1650 or better, 1 GB free space",
     "price_ea": "16.99",
-    "price_ea_sar_about": "64",
-    "trial_size": "134 MB",
+    "trial_size": "137 MB",
     "feedback_max_mb": "10"
+  },
+  "trial_version": "0.3.0",
+  "trial_sha256": "5ae40c36c2717480eed2c0ca745bb8cd07d26403a8ef652102e9734cb9801807",
+  "_trial_help": "trial_version: version of the trial file that links.download gives. trial_sha256: the 64 characters of SHA-256 of that exact file (certutil -hashfile FILE SHA256). Empty = the version line is hidden, and --release fails for 0.3.0. text.trial_size is the file size shown on the page.",
+  "full_game": {
+    "_help": "Numbers in the Full game card (docs/v3/ship.md, tools/build_how_much_game.py). Change them here only. Arabic nouns fit 3 to 10 (plural) and 11 or more (singular): check ar.json pricing.early_access if a number crosses that line.",
+    "chapters": 3,
+    "areas": 22,
+    "dungeons": 3,
+    "bosses": 15,
+    "classes": 4,
+    "paths": 8,
+    "path_level": 18,
+    "friends": 6,
+    "party": 3,
+    "max_level": 25
   },
   "mac_size": "144 MB",
   "_mac_help": "mac_size: size of the Mac file, for example 176 MB. mac_checked_by_apple: true only after Apple has checked (notarized) the uploaded file and it opened on a real Mac.",
@@ -72,21 +88,21 @@
       "ar": "feature-night"
     },
     "closing": "closing-bg",
+    "_full_game_help": "Pictures that show something the free trial does not have get a Full game label (the hero art shows the Reedmother).",
+    "full_game": ["hero-keyart", "hero-keyart-ar"],
     "og": "og-share",
     "gallery": {
       "en": [
         "gallery-bridge",
-        "gallery-creator",
-        "gallery-gate",
         "gallery-street",
-        "gallery-square"
+        "gallery-square",
+        "gallery-creator"
       ],
       "ar": [
         "gallery-bridge",
-        "gallery-creator-ar",
-        "gallery-gate",
         "gallery-street",
-        "gallery-square"
+        "gallery-square",
+        "gallery-creator-ar"
       ]
     }
   },

@@ -7,7 +7,7 @@
   "nav_aria": "Main",
   "lang_switch_aria": "العربية: read this page in Arabic",
   "lang_code": "AR",
-  "build_note": "Real pictures from the game. The game is still being made.",
+  "build_note": "Real pictures from the game. Pictures marked \"Full game\" are not in the free trial.",
   "email_label": "Email address",
   "email_privacy": "Our email service stores your address and uses it only for the emails above. No ads. No selling. No sharing. This page has no tracking scripts. See the privacy policy.",
   "email_privacy_link": "Privacy policy",
@@ -43,20 +43,20 @@
   "preview_msg": "Preview build: the email form is not connected yet.",
   "alts": {
     "hero-keyart": "Four heroes fight a giant toad at night. A knight holds up his shield, a fire mage in a red hat shoots fire, a healer in green holds a staff and a fighter jumps in with a blade. A lit tower stands far away.",
-    "feature-team": "The party fights enemies next to a farm. Party health is on the left. The hotbar is at the bottom.",
+    "feature-team": "The party fights enemies in front of the mill. Party health is on the left. The hotbar is at the bottom.",
     "feature-fight": "The party fights Old Mossback in a cave. Red floor areas show where he will hit.",
-    "feature-loot": "The Mossback Tooth drops in a tall purple beam. A label says Upgrade.",
-    "feature-night": "Wickhaven in the evening. A healer runs past the teahouse. Lamps and windows glow.",
-    "gallery-gate": "Four heroes run toward you on a dirt path. A gate and a dark tower stand in purple mist behind them.",
+    "feature-loot": "A blue beam of light marks a dropped ring. The label says New effect, Bramble Ring. The party stands next to it.",
+    "feature-night": "A healer in green runs past the market stalls of Wickhaven in the evening. Lamps and windows glow.",
     "gallery-street": "A healer in green walks down a sunny street in Wickhaven. Villagers sit under string lights.",
     "gallery-square": "Two children run past flowers and a tall lamp in the Wickhaven square.",
-    "gallery-creator": "The hero creator with the four classes and a fire mage.",
-    "feature-team-ar": "The farm fight with the Arabic screen.",
+    "gallery-creator": "The hero creator with the four classes and a healer.",
+    "feature-team-ar": "The fight at the mill with the Arabic screen.",
     "feature-fight-ar": "The Old Mossback fight with the Arabic screen.",
     "feature-loot-ar": "The same drop with the Arabic screen.",
     "gallery-creator-ar": "The hero creator in Arabic.",
-    "gallery-bridge": "The party walks over the mill bridge at sunset."
+    "gallery-bridge": "The party runs over the mill bridge under a purple evening sky."
   },
   "nav_download": "Download",
-  "nav_feedback": "Feedback"
+  "nav_feedback": "Feedback",
+  "full_game_tag": "Full game"
 }

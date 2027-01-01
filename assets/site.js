@@ -101,7 +101,7 @@
 
   // Adds 1 to a daily total: a visit, a download click, a sign-up or an answer. No cookie, no id, nothing about the person.
   var noCount = location.hostname !== "hassma0k.github.io" || navigator.doNotTrack === "1" || navigator.globalPrivacyControl || navigator.webdriver;
-  var src = /^(itch|indiedb|igdb|reddit|friends|game|instagram|tiktok|youtube|linkedin|snapchat|whatsapp)$/.test(cameFrom) ? cameFrom : "other";
+  var src = /^(itch|indiedb|igdb|reddit|friends|game|instagram|tiktok|youtube|linkedin|snapchat|whatsapp|x|creator|steam)$/.test(cameFrom) ? cameFrom : "other";
   if (cameFrom === "site") {
     if (/^https:\/\/([a-z0-9-]+\.)*(indiedb|moddb)\.com\//.test(document.referrer)) { src = "indiedb"; }
     else if (/^https:\/\/([a-z0-9-]+\.)*igdb\.com\//.test(document.referrer)) { src = "igdb"; }

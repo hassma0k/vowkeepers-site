@@ -52,11 +52,9 @@ def apply_pricing(cfg):
         return
     with open(path, encoding="utf-8") as fh:
         cur = json.load(fh)["currencies"]
-    usd, sar, t = cur["USD"], cur.get("SAR", {}), cfg["text"]
+    usd, t = cur["USD"], cfg["text"]
     t["price_ea"] = "%.2f" % usd["ea"]
     t["price_supporter"] = "%.2f" % usd["supporter"]
-    if sar:
-        t["price_ea_sar"] = "%.2f" % sar["ea"]
 
 
 apply_pricing(CFG)
@@ -69,6 +67,10 @@ IMGS = load("assets", "img", "manifest.json")
 TOKEN_RE = re.compile(r"\{([a-z_0-9]+)\}")
 PROBLEMS = []       # things a --release build must not have
 MISSING = set()     # owner values still unfilled (for the report)
+TRIAL_VERSION = str(CFG.get("trial_version", "")).strip()
+TRIAL_SHA = str(CFG.get("trial_sha256", "")).strip().lower()
+if TRIAL_SHA and not re.fullmatch(r"[0-9a-f]{64}", TRIAL_SHA):
+    sys.exit("BUILD FAILED: config.json trial_sha256 must be the 64 characters of a SHA-256 code, or empty")
 
 
 def filled(v):
@@ -119,8 +121,7 @@ def esc(s):
 def rich(s):
     """Escape for body text: bidi markers become <bdi>."""
     out = html.escape(str(s), quote=True).replace(B1, "<bdi>").replace(B2, "</bdi>")
-    # keep "(حوالي 64 ريال)" on one line
-    return re.sub(r"\(حوالي <bdi>([\d.]+)</bdi> ريال\)", r'<span class="nowrap">(حوالي <bdi>\1</bdi> ريال)</span>', out)
+    return out
 
 
 def merge(base, over):
@@ -153,6 +154,8 @@ class Page:
         d = (1 if lang == "ar" else 0) if depth is None else depth
         self.root = "../" * d
         self.tokens = dict(CFG["text"])
+        self.tokens["trial_version"] = TRIAL_VERSION
+        self.tokens.update({f"fg_{k}": str(v) for k, v in CFG["full_game"].items() if not k.startswith("_")})
         self.tokens["steam_url"] = CFG["links"]["steam"]
         self.tokens["discord_url"] = CFG["links"]["discord"]
         copy, self.ui = load("content", f"{lang}.json"), load("content", f"ui_{lang}.json")
@@ -299,6 +302,12 @@ class Page:
         return (f'<img class="{cls}" src="{self.root}assets/img/{mid["file"]}" srcset="{srcset}" sizes="{sizes}" '
                 f'width="{mid["w"]}" height="{mid["h"]}" alt="{esc(alt)}" {attrs} style="background:{m["avg"]}">')
 
+    def full_tag(self, iid):
+        """visible "Full game" label on a picture that shows something the free trial does not have"""
+        if iid not in CFG["images"].get("full_game", []):
+            return ""
+        return f'<span class="tag-full">{esc(self.ui["full_game_tag"])}</span>'
+
     # ---- sections --------------------------------------------------------------------
     def head(self):
         c, ui = self.c, self.ui
@@ -422,7 +431,7 @@ class Page:
         return f"""<main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
   <div class="hero-grid">
-    <figure class="hero-media"><picture>{phone_src}{self.img(iid, ui['alts']['hero-keyart'], '100vw', eager=True)}</picture></figure>
+    <figure class="hero-media"><picture>{phone_src}{self.img(iid, ui['alts']['hero-keyart'], '100vw', eager=True)}</picture>{self.full_tag(iid)}</figure>
     <div class="hero-copy">
       {badge}
       <p class="eyebrow">{rich(h['eyebrow'])}</p>
@@ -492,7 +501,7 @@ class Page:
             thumb = self.img(iid, alt, "(min-width: 1200px) 360px, (min-width: 600px) 50vw, 86vw")
             lbl = ui["gallery_open"].replace("{n}", str(n)).replace("{total}", str(total))
             lis.append(f'<li><a class="shot" href="{self.root}assets/img/{full["file"]}" data-w="{full["w"]}" data-h="{full["h"]}" '
-                       f'data-alt="{esc(alt)}" aria-label="{esc(lbl)}">{thumb}</a></li>')
+                       f'data-alt="{esc(alt)}" aria-label="{esc(lbl)}">{thumb}{self.full_tag(iid)}</a></li>')
         return f"""<section class="section alt" id="gallery" aria-labelledby="h-gallery"><div class="wrap">
 <h2 id="h-gallery">{esc(ui['gallery_heading'])}</h2>
 <p class="section-intro"><span class="hint-tap">{esc(ui['gallery_intro'])}</span><span class="hint-swipe">{esc(ui['gallery_swipe'])}</span></p>
@@ -544,6 +553,9 @@ class Page:
                 full_btns = self.btn({"label": self.c["cta"]["notify"], "href": "#notify", "kind": "notify"}, "btn-ghost btn-block")
         full_lines = "".join(f"<li>{rich(ea[k])}</li>" for k in ("line_1", "line_2"))
         trial_lines = "".join(f"<li>{rich(tr[k])}</li>" for k in ("line_1", "line_2") if k in tr)
+        more = "".join(f"<li>{rich(ea[k])}</li>" for k in (f"line_{i}" for i in range(3, 8)) if k in ea)
+        if more:
+            more = f'<h4 class="in-full">{rich(ea["more_heading"])}</h4><ul class="checks">{more}</ul>'
         soon_badge = f'<p class="soon-badge small"><span class="dot" aria-hidden="true"></span>{rich(self.c["hero"]["soon_badge"])}</p>' if PHASE in ("prelaunch", "demo") else ""
         sub = f'<p class="price-sub">{rich(ea["price_sub"])}</p>' if ea.get("price_sub") else ""
         return f"""<section class="section alt" id="pricing" aria-labelledby="h-pricing"><div class="wrap">
@@ -560,6 +572,7 @@ class Page:
     <h3 id="pl-ea">{rich(ea['name'])}</h3>
     <p class="price">{rich(ea['price'])}</p>{sub}
     <ul class="checks">{full_lines}</ul>
+    {more}
     {full_btns}
   </article>
 </div>
@@ -576,7 +589,7 @@ class Page:
                 continue
             if not DIRECT and it.get("a_steam"):
                 it = dict(it, a=it["a_steam"])
-            parts = [it.get("a_prelaunch", it["a"]) if PHASE == "prelaunch" else it["a"]] + [it[x] for x in ("a_specs", "a_limit", "a_end") if it.get(x)]
+            parts = [it.get("a_prelaunch", it["a"]) if PHASE == "prelaunch" else it["a"]] + [it[x] for x in ("a_specs", "a_limit", "a_check" if TRIAL_SHA else "a_nocheck", "a_end") if it.get(x)]
             if DIRECT and k == "q6":  # keep the sentence order: answer, activation limit, closing line
                 parts = [it["a"]] + ([it["a_limit"]] if it.get("a_limit") else []) + [it["a_end"]]
             body = " ".join(parts)
@@ -652,19 +665,25 @@ class Page:
         btn = self.btn({"label": self.c["cta"]["download"], "href": self.link("download"), "kind": "download", "ext": True}, "btn-primary btn-large")
         facts = "".join(f"<li>{rich(d[k])}</li>" for k in ("fact_1", "fact_2", "fact_3", "fact_4"))
         fb = f'<p class="dl-feedback"><a href="#feedback">{rich(d["feedback_link"])}</a></p>' if self.fb_ok else ""
-        row = f'''<div class="cta-row">{btn}</div>
+        ver = ""
+        if TRIAL_VERSION and TRIAL_SHA:
+            ver = f'\n<p class="small-note ver">{rich(d["version_line"])} <bdi dir="ltr">{TRIAL_SHA}</bdi></p>'
+        row = f'''<div class="cta-row">{btn}</div>{ver}
 <p class="small-note">{rich(d['size_line'])}</p>'''
         if CFG["links"].get("itch"):
             row += f'\n<p class="small-note"><a href="{esc(CFG["links"]["itch"])}" rel="noopener">{rich(d["itch_link"])}</a></p>'
+        news = "".join(f"<li>{rich(d[k])}</li>" for k in (f"new_{i}" for i in range(1, 10)) if k in d)
+        if news:
+            news = f'\n<div class="newbox"><h3>{rich(d["new_heading"])}</h3><ul class="checks">{news}</ul></div>'
         start = ""
         if MAC:
-            row = f'<p class="phone-note">{rich(self.c["hero"]["phone_note"])}</p>\n{self.os_pair()}'
+            row = f'<p class="phone-note">{rich(self.c["hero"]["phone_note"])}</p>\n{self.os_pair()}{ver}'
             start = "\n" + self.mac_start()
         return f"""<section class="section" id="download" aria-labelledby="h-download"><div class="wrap narrow">
 <h2 id="h-download">{rich(d['heading'])}</h2>
 <p class="section-intro">{rich(d['intro'])}</p>
 <ul class="checks">{facts}</ul>
-{row}
+{row}{news}
 <div class="callout" role="note"><h3>{rich(d['warn_title'])}</h3><p>{rich(d['warn_body'])}</p><p>{rich(d['warn_steps'])}</p></div>{start}
 <p class="small-note">{rich(d['sysreq'])}</p>
 {fb}
@@ -810,6 +829,9 @@ def main():
     if not filled(CFG["site_url"]):
         MISSING.add(CFG["site_url"])
         PROBLEMS.append("config.json site_url is not set")
+    if TRIAL_VERSION == "0.3.0" and not TRIAL_SHA:
+        PROBLEMS.append("config.json trial_sha256 is empty: upload the final 0.3.0 trial, then put the SHA-256 of that exact file there "
+                        "(also check links.download and text.trial_size)")
     pages = []
     for lang, out in (("en", "index.html"), ("ar", os.path.join("ar", "index.html"))):
         page = Page(lang).build()

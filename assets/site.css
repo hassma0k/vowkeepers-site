@@ -377,3 +377,13 @@ body.lb-open{overflow:hidden}
 .check input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
 .plain-list{text-align:start;margin:1.5rem 0;padding-inline-start:1.25rem}
 .plain-list li{margin-bottom:12px}
+
+/* ---- 0.3.0: Full game list, New in box, version line, Full game label on pictures ---- */
+.plan .checks{flex:0 0 auto}
+.in-full{margin:12px 0 0;font:700 1.125rem/1.5 var(--f-body);color:var(--accent-hi)}
+.plan>.btn{margin-top:auto}
+.newbox{margin:24px 0 0;padding:20px 24px;background:var(--raised);border:1px solid var(--line-strong);border-inline-start:6px solid var(--accent);border-radius:12px}
+.newbox .checks{margin-bottom:0}
+.newbox li:last-child{margin-bottom:0}
+.ver{overflow-wrap:anywhere}
+.tag-full{position:absolute;z-index:3;top:12px;inset-inline-end:12px;padding:.25rem .75rem;border:2px solid var(--accent);border-radius:999px;background:rgba(10,11,15,.94);color:var(--accent-hi);font:800 1rem/1.4 var(--f-body)}

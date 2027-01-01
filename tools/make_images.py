@@ -20,25 +20,24 @@ SOURCES = {
     "hero-keyart":    ("marketing/steam_assets/_plates/cap3_site_2880x1310.png", [960, 1200, 1440, 1920]),
     "hero-keyart-ar": ("marketing/steam_assets/_plates/cap3_site_2880x1310.png", [960, 1200, 1440, 1920]),
     "hero-phone":     ("marketing/steam_assets/_plates/cap3_phone_1560x975.png", [480, 780, 1170]),
-    "feature-team": ("marketing/launch_kit/screenshots/09_party_fight_in_the_vale.png", [480, 800, 1200, 1920]),
-    "feature-team-ar": ("marketing/launch_kit/screenshots/ar_02_party_fight_in_the_vale.png", [480, 800, 1200, 1920]),
-    "feature-fight": ("marketing/launch_kit/screenshots/05_boss_old_mossback.png", [480, 800, 1200, 1920]),
-    "feature-fight-ar": ("marketing/launch_kit/screenshots/trial/trial_boss_ar.png", [480, 800, 1200, 1920]),
-    "feature-loot": ("marketing/launch_kit/screenshots/trial/trial_loot_en.png", [480, 800, 1200, 1920]),
-    "feature-night": ("marketing/launch_kit/screenshots/06_town_wickhaven_evening.png", [480, 800, 1200, 1920]),
-    "gallery-gate":   ("marketing/screenshots/v2/01_hero_party_gate.png", [480, 800, 1200, 1920]),
+    "feature-team": ("marketing/v030/shots/s1_party_fight.png", [480, 800, 1200, 1920]),
+    "feature-team-ar": ("marketing/v030/shots/s1_party_fight_ar.png", [480, 800, 1200, 1920]),
+    "feature-fight": ("marketing/v030/shots/s2_boss_mossback.png", [480, 800, 1200, 1920]),
+    "feature-fight-ar": ("marketing/v030/shots/s2_boss_mossback_ar.png", [480, 800, 1200, 1920]),
+    "feature-loot": ("marketing/v030/shots/s3_loot_effect.png", [480, 800, 1200, 1920]),
+    "feature-night": ("marketing/v030/shots/s5_wickhaven.png", [480, 800, 1200, 1920]),
     "gallery-street": ("marketing/launch_kit/screenshots/site/site_street.png", [480, 800, 1200, 1920]),
     "gallery-square": ("marketing/launch_kit/screenshots/site/site_square.png", [480, 800, 1200, 1920]),
-    "gallery-creator": ("marketing/launch_kit/screenshots/08_character_creator.png", [480, 800, 1200, 1920]),
-    "feature-loot-ar": ("marketing/launch_kit/screenshots/trial/trial_loot_ar.png", [480, 800, 1200, 1920]),
-    "gallery-creator-ar": ("marketing/launch_kit/screenshots/ar_04_character_creator.png", [480, 800, 1200, 1920]),
-    "gallery-bridge": ("marketing/launch_kit/screenshots/02_view_mill_bridge.png", [480, 800, 1200, 1920]),
+    "gallery-creator": ("marketing/v030/shots/s6_hero_creator.png", [480, 800, 1200, 1920]),
+    "feature-loot-ar": ("marketing/v030/shots/s3_loot_effect_ar.png", [480, 800, 1200, 1920]),
+    "gallery-creator-ar": ("marketing/v030/shots/s6_hero_creator_ar.png", [480, 800, 1200, 1920]),
+    "gallery-bridge": ("marketing/v030/shots/s4_mill_bridge.png", [480, 800, 1200, 1920]),
     "closing-bg":     ("marketing/steam_assets/page_background_1438x810.png", [720, 1438]),
 }
 CROPS = {}   # id -> (l, t, r, b) in source pixels
 FLIP = {"hero-keyart-ar"}   # mirrored left-right
 MAX_KB = {"hero-keyart": {1200: 150}, "hero-keyart-ar": {1200: 150}, "hero-phone": {480: 60, 780: 60, 1170: 60}}   # first-picture weight limits
-OG_SOURCE = "marketing/screenshots/v2/01_hero_party_gate.png"
+OG_SOURCE = "marketing/v030/shots/s4_mill_bridge.png"
 
 manifest = {}
 for iid, (src, widths) in SOURCES.items():

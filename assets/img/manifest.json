@@ -73,7 +73,7 @@
   "avg": "#564a54"
  },
  "feature-team": {
-  "source": "marketing/launch_kit/screenshots/09_party_fight_in_the_vale.png",
+  "source": "marketing/v030/shots/s1_party_fight.png",
   "files": [
    {
     "file": "feature-team-480.webp",
@@ -96,10 +96,10 @@
     "h": 1080
    }
   ],
-  "avg": "#968863"
+  "avg": "#98835a"
  },
  "feature-team-ar": {
-  "source": "marketing/launch_kit/screenshots/ar_02_party_fight_in_the_vale.png",
+  "source": "marketing/v030/shots/s1_party_fight_ar.png",
   "files": [
    {
     "file": "feature-team-ar-480.webp",
@@ -122,10 +122,10 @@
     "h": 1080
    }
   ],
-  "avg": "#8d845a"
+  "avg": "#98835a"
  },
  "feature-fight": {
-  "source": "marketing/launch_kit/screenshots/05_boss_old_mossback.png",
+  "source": "marketing/v030/shots/s2_boss_mossback.png",
   "files": [
    {
     "file": "feature-fight-480.webp",
@@ -148,10 +148,10 @@
     "h": 1080
    }
   ],
-  "avg": "#415e51"
+  "avg": "#4e5548"
  },
  "feature-fight-ar": {
-  "source": "marketing/launch_kit/screenshots/trial/trial_boss_ar.png",
+  "source": "marketing/v030/shots/s2_boss_mossback_ar.png",
   "files": [
    {
     "file": "feature-fight-ar-480.webp",
@@ -174,10 +174,10 @@
     "h": 1080
    }
   ],
-  "avg": "#495541"
+  "avg": "#4c5647"
  },
  "feature-loot": {
-  "source": "marketing/launch_kit/screenshots/trial/trial_loot_en.png",
+  "source": "marketing/v030/shots/s3_loot_effect.png",
   "files": [
    {
     "file": "feature-loot-480.webp",
@@ -200,10 +200,10 @@
     "h": 1080
    }
   ],
-  "avg": "#4f7869"
+  "avg": "#9a8d61"
  },
  "feature-night": {
-  "source": "marketing/launch_kit/screenshots/06_town_wickhaven_evening.png",
+  "source": "marketing/v030/shots/s5_wickhaven.png",
   "files": [
    {
     "file": "feature-night-480.webp",
@@ -226,33 +226,7 @@
     "h": 1080
    }
   ],
-  "avg": "#5e5154"
- },
- "gallery-gate": {
-  "source": "marketing/screenshots/v2/01_hero_party_gate.png",
-  "files": [
-   {
-    "file": "gallery-gate-480.webp",
-    "w": 480,
-    "h": 270
-   },
-   {
-    "file": "gallery-gate-800.webp",
-    "w": 800,
-    "h": 450
-   },
-   {
-    "file": "gallery-gate-1200.webp",
-    "w": 1200,
-    "h": 675
-   },
-   {
-    "file": "gallery-gate-1920.webp",
-    "w": 1920,
-    "h": 1080
-   }
-  ],
-  "avg": "#a4a49a"
+  "avg": "#715b59"
  },
  "gallery-street": {
   "source": "marketing/launch_kit/screenshots/site/site_street.png",
@@ -307,7 +281,7 @@
   "avg": "#9f8c7e"
  },
  "gallery-creator": {
-  "source": "marketing/launch_kit/screenshots/08_character_creator.png",
+  "source": "marketing/v030/shots/s6_hero_creator.png",
   "files": [
    {
     "file": "gallery-creator-480.webp",
@@ -330,10 +304,10 @@
     "h": 1080
    }
   ],
-  "avg": "#726b4d"
+  "avg": "#716d4f"
  },
  "feature-loot-ar": {
-  "source": "marketing/launch_kit/screenshots/trial/trial_loot_ar.png",
+  "source": "marketing/v030/shots/s3_loot_effect_ar.png",
   "files": [
    {
     "file": "feature-loot-ar-480.webp",
@@ -356,10 +330,10 @@
     "h": 1080
    }
   ],
-  "avg": "#4f7968"
+  "avg": "#998d61"
  },
  "gallery-creator-ar": {
-  "source": "marketing/launch_kit/screenshots/ar_04_character_creator.png",
+  "source": "marketing/v030/shots/s6_hero_creator_ar.png",
   "files": [
    {
     "file": "gallery-creator-ar-480.webp",
@@ -382,10 +356,10 @@
     "h": 1080
    }
   ],
-  "avg": "#716a4d"
+  "avg": "#706c4f"
  },
  "gallery-bridge": {
-  "source": "marketing/launch_kit/screenshots/02_view_mill_bridge.png",
+  "source": "marketing/v030/shots/s4_mill_bridge.png",
   "files": [
    {
     "file": "gallery-bridge-480.webp",
@@ -408,7 +382,7 @@
     "h": 1080
    }
   ],
-  "avg": "#9d8367"
+  "avg": "#a58763"
  },
  "closing-bg": {
   "source": "marketing/steam_assets/page_background_1438x810.png",

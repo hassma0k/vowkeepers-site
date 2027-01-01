@@ -24,11 +24,11 @@
       "q3": {
         "a": "You can download the free trial now. It has 4 classes, the first area, 2 bosses and levels 1 to 10. Your hero stays when you get the full game on the same computer."
       },
-      "q8": {
+      "q10": {
         "q": "Is my save the same on Windows and Mac?",
         "a": "Not with the trial from this page: each computer keeps its own save."
       },
-      "q9": {
+      "q11": {
         "q": "The F keys change my sound or light. What now?",
         "a": "You do not need them. On a Mac, U opens photo mode and Y takes a picture. You can change keys in Settings."
       }

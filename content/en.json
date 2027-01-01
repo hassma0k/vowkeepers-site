@@ -74,11 +74,11 @@
     },
     "block_2": {
       "title": "Dodge the red",
-      "body": "Red floor areas show what hurts. Move, then hit back."
+      "body": "Red floor areas show what hurts. Dodge in time and your next hit is a sure critical."
     },
     "block_3": {
       "title": "Loot that bursts out",
-      "body": "Big wins drop loot in tall beams of light. A badge shows what is better."
+      "body": "Big wins drop loot in tall beams of light. Some items change how you play."
     },
     "block_4": {
       "title": "Towns that glow at night",
@@ -97,6 +97,12 @@
       "price": "${price_ea}",
       "line_1": "One price unlocks the full game.",
       "line_2": "No subscription. No microtransactions.",
+      "more_heading": "In the full game",
+      "line_3": "{fg_chapters} chapters and {fg_areas} areas to explore",
+      "line_4": "{fg_dungeons} dungeons and {fg_bosses} bosses",
+      "line_5": "{fg_classes} classes and {fg_paths} paths. From level {fg_path_level}, keep two paths and change at a lantern",
+      "line_6": "{fg_friends} friends to meet. Up to {fg_party} fight beside you",
+      "line_7": "Level up to {fg_max_level}",
       "soon_line": "Coming soon to Steam.",
       "cta": "Buy on our store",
       "cta_steam": "Buy on Steam"
@@ -131,7 +137,14 @@
     },
     "q7": {
       "q": "Windows says \"protected your PC\". Is that bad?",
-      "a": "No. The game is new and not signed yet, so Windows shows a blue box. Click \"More info\", then \"Run anyway\"."
+      "a": "Windows shows this box for new games that are not signed. Download only from this page or our itch.io page.",
+      "a_check": "You can check the file first with your antivirus, or compare its SHA-256 code below the button.",
+      "a_nocheck": "You can check the file first with your antivirus.",
+      "a_end": "To start it, click \"More info\", then \"Run anyway\"."
+    },
+    "q8": {
+      "q": "How do the three friends work?",
+      "a": "The game plays them. They tank, heal and deal damage by rules written for the game. They step out of red areas and help you when you are low. They are not chatbots and not real people."
     }
   },
   "email": {
@@ -155,7 +168,7 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "credits": "Credits and licenses",
-    "studio_line": "Made by a small independent studio.",
+    "studio_line": "Made by one person.",
     "copyright": "© Vowkeepers. All rights reserved.",
     "ai_note": "AI tools helped build the game. See the FAQ for details.",
     "music_credit": "Music by Kevin MacLeod (incompetech.com), CC BY 4.0. Other art and sounds are credited in the game."
@@ -169,7 +182,7 @@
     "buy_steam": "Buy on Steam"
   },
   "closing": {
-    "trust": "Made by a small independent studio. No ads. No cookies."
+    "trust": "Made by one person. No ads. No cookies."
   },
   "download": {
     "heading": "Download the free trial",
@@ -180,8 +193,15 @@
     "fact_4": "English and Arabic.",
     "itch_link": "Also on itch.io",
     "size_line": "Windows installer, {trial_size}. Windows 10 or 11, 64-bit.",
+    "version_line": "Version {trial_version}. SHA-256:",
+    "new_heading": "New in the free trial ({trial_version})",
+    "new_1": "New skies and new fire.",
+    "new_2": "Light, heavy and critical hits look and sound different.",
+    "new_3": "Dodge in time and the enemy opens up.",
+    "new_4": "New items that change how you play.",
+    "new_5": "Play with an Xbox controller: party orders and your big skill now have buttons.",
     "warn_title": "Windows may show a blue box",
-    "warn_body": "You may see \"Windows protected your PC\". This is because the game is new and not signed yet. The file is safe to run.",
+    "warn_body": "You may see \"Windows protected your PC\". This is because the game is new and not signed yet.",
     "warn_steps": "Click \"More info\". Then click \"Run anyway\".",
     "sysreq": "What you need: {sysreq_min}.",
     "feedback_link": "Found a bug or have an idea? Tell us here."
